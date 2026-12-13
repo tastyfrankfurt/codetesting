@@ -20,7 +20,10 @@ Finish by running the validator your instructions name, and fix every error.
 
 ## Running modes
 
-Pick the first mode the harness supports.
+Pick the first mode the harness supports. `setup/harnesses/README.md` says which mode each
+supported harness gets. Every supported harness ships a hunter subagent named
+`sast-hunter` (generated from `shared/hunter-agent.md`): start that agent with the brief.
+If the harness has no named agents, start a general agent with the same brief.
 
 | Mode | When | How |
 |------|------|-----|
@@ -29,6 +32,20 @@ Pick the first mode the harness supports.
 | Single agent | No subagents at all | Run each hunter yourself in turn. Before each one, drop the previous hunter's knowledge from your working notes and load only the new hunter's Inputs. Write each output file before starting the next |
 
 Single-agent mode is slower and leaks context between hunters. Say so in the summary.
+
+### Falling back
+
+Never stall because a mode is missing. Step down one mode at a time:
+
+1. Start the first hunter (the one with the most work) as a subagent. If the harness has
+   no tool to start one, or the start errors, or the agent cannot read files or run
+   `python3`, drop to the next mode and record why in the plan's `notes`.
+2. If a parallel batch fails to start but a single agent works, run the rest in sequence.
+3. In single-agent mode, write each output file before starting the next hunter, then run
+   `collect.py`. It reports which planned files exist, so a run cut short resumes from the
+   first missing hunter instead of starting over.
+4. Whatever the mode, the brief, the output paths and `collect.py` stay the same, so the
+   triage and report stages never know which mode ran.
 
 ## Ordering and dependencies
 
