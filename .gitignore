@@ -1,0 +1,11 @@
+# Code under review is never committed
+targets/*
+!targets/.gitkeep
+
+# Stage outputs are per-run artifacts
+stages/*/output/*
+!stages/*/output/.gitkeep
+
+__pycache__/
+*.pyc
+.venv/

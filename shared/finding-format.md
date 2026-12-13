@@ -1,0 +1,41 @@
+# Finding Format
+
+Hunters write candidate findings. Triage turns them into verified findings. Both use this shape.
+
+## Candidate finding (Stage 03 output)
+
+```json
+{"id": "inj-001", "hunter": "injection", "cwe": "CWE-78", "title": "OS command built from network input",
+ "file": "src/cmd.c", "line": 40, "flow": "flow-3",
+ "evidence": "system(buf) where buf comes from recv() at src/net.c:88 with no sanitiser",
+ "severity": "high", "confidence": "medium", "reasoning": "short chain of why this is reachable and unsafe"}
+```
+
+## Verified finding (Stage 04 output)
+
+All candidate fields, plus:
+
+```json
+{"status": "confirmed", "merged_from": ["inj-001"], "fix": "one or two sentences", "verifier_notes": "..."}
+```
+
+`status` is `confirmed`, `likely`, `rejected` or `needs-human`. Rejected findings stay in the
+triage file with a reason, so false-positive patterns can feed back into `knowledge/`.
+
+## Severity scale
+
+| Level | Meaning |
+|-------|---------|
+| critical | Remote, unauthenticated, leads to code execution or full data exposure |
+| high | Exploitable with realistic preconditions, serious impact |
+| medium | Exploitable with significant preconditions, or moderate impact |
+| low | Hard to exploit, or minor impact |
+| info | Not a vulnerability, but worth knowing (dead code, risky pattern) |
+
+## Confidence scale
+
+| Level | Meaning |
+|-------|---------|
+| high | Full source-to-sink path traced, no effective sanitiser |
+| medium | Path traced with one assumption the hunter states in `reasoning` |
+| low | Pattern match only, path not traced |
