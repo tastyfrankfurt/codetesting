@@ -33,4 +33,4 @@ Agents load single files from here, never the whole folder.
 | `cwe/` injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls | Written (first pass) |
 | `cwe/` web-output, info-exposure, resource-and-errors, access-control, deserialization | Not written yet. Next pass |
 | `languages/porting-guide.md` | Written. How to carry the patterns to any language |
-| `languages/` c-cpp, java, python, javascript, go, csharp | Written. Only C/C++ and Java are Juliet-backed |
+| `languages/` c-cpp, java, python, javascript, go, csharp, rust | Written. Only C/C++ and Java are Juliet-backed |

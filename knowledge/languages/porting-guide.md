@@ -41,7 +41,7 @@ Only the concrete API names change. A language file maps kinds to APIs.
 | injection, path-and-files, crypto-and-secrets, external-calls, malicious-code, dead-code | all languages | Same shapes, different APIs |
 | web-output | any language that serves HTTP | Template auto-escaping changes the safe shapes |
 | numeric | all, harm differs | C: memory harm. Managed: logic, money, allocation size |
-| memory-buffers, memory-lifetime | C, C++, and native or unsafe code elsewhere | `ctypes`, N-API, cgo, `unsafe` blocks, `Span<T>` with `unsafe`, JNI |
+| memory-buffers, memory-lifetime | C, C++, and native or unsafe code elsewhere | `ctypes`, N-API, cgo, Rust `unsafe` and FFI, C# `unsafe` blocks, `Span<T>` with `unsafe`, JNI |
 | deserialization | all | `pickle`, `yaml.load`, `BinaryFormatter`, Java `readObject`, `node-serialize` |
 
 ## Writing a new language file
