@@ -83,6 +83,6 @@ Safe Rust removes most of the memory families. They come back inside `unsafe` an
 ## Not covered by Juliet
 
 All of it. For the memory families, start from every `unsafe` block and `extern` item
-and apply `knowledge/cwe/memory-buffers.md` and `memory-lifetime.md` inside them.
+and apply `knowledge/cwe/memory-buffers/` and `memory-lifetime/` inside them.
 Integer overflow panics in debug builds and wraps in release by default
 (`overflow-checks`), so say which profile you assumed.

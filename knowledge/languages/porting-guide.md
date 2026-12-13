@@ -13,7 +13,7 @@ file yet, or when writing one.
 | Source, sink, sanitiser kinds | `knowledge/juliet/source-sink-kinds.md` | Kinds name operations, not APIs |
 | Good and bad pairs | `knowledge/juliet/good-bad-pairs.md` | Every language has safe sources and safe sinks |
 | Flow patterns | `knowledge/juliet/flow-patterns.md` | Every language copies, calls, stores and dispatches |
-| Family files | `knowledge/cwe/*.md` | Written by sink kind with C and Java as examples |
+| Family files | `knowledge/cwe/*/` | Written by sink kind with C and Java as examples |
 
 Only the concrete API names change. A language file maps kinds to APIs.
 

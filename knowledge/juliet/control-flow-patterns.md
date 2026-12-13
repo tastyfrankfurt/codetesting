@@ -94,4 +94,4 @@ public void bad() throws Throwable {
   one-line change. The dead-code hunter reports it as `info`, not as a vulnerability.
 - A guard that looks constant but reads a value from a file, env var or network is not
   constant. That is often how backdoors and logic bombs hide. See
-  `knowledge/cwe/malicious-code.md`.
+  `knowledge/cwe/malicious-code/`.

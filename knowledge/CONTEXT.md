@@ -10,14 +10,18 @@ Agents load single files from here, never the whole folder.
 | Folder | Holds | Loaded By |
 |--------|-------|-----------|
 | `juliet/` | How Juliet structures a test case: CWE grouping, bad and good variants, flow-variant patterns, node kinds | Stage 02 mapper, Stage 03 hunter selection, research |
-| `cwe/` | One file per CWE family: sources, sinks, sanitisers, safe and unsafe shapes, common false positives | The matching hunter only |
+| `cwe/` | One folder per CWE family: `index.md` plus one sub-file per sub-topic (sinks, sanitisers, safe and unsafe shapes, false positives) | The matching hunter: index first, then only the sub-files its worklist names |
 | `languages/` | One file per language: source and sink APIs, idioms that hide flows | Stage 02 mapper, hunters that need it |
 
 ## File rules
 
 - 150 lines or fewer per file. Split rather than grow.
-- Each `cwe/` file uses the same headings: Scope, Sources, Sinks, Sanitisers, Unsafe Shapes,
-  Safe Shapes, False Positive Traps, Juliet Cases Studied.
+- Each `cwe/<family>/index.md` has: Scope, Sources, Sub-files, Juliet Cases Studied, and
+  optional Rules across sub-files. The Sub-files table has columns Sub-file, CWEs, Sink
+  kinds, Covers; `skills/hunter-kit/scripts/families.py` parses it.
+- Each sub-file has: Sinks, Sanitisers, Unsafe Shapes, Safe Shapes, False Positive Traps.
+- Knowledge two families share lives in one sub-file, owned by one family. The other
+  family's index lists it with a `../<owner>/<file>.md` path. Never copy it.
 - Teach the pattern, not a single example. Each pattern lists the flow shapes it can hide behind.
 
 ## Status
@@ -30,7 +34,7 @@ Agents load single files from here, never the whole folder.
 | `juliet/good-bad-pairs.md` | Written. bad, goodG2B, goodB2G decision method |
 | `juliet/source-sink-kinds.md` | Written. `kind` vocabulary for map nodes |
 | `juliet/cwe-taxonomy.md` | Written. Family proposal, awaiting human review |
-| `cwe/` injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls | Written (first pass) |
+| `cwe/` injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls | Written (first pass), split into index plus sub-files |
 | `cwe/` web-output, info-exposure, resource-and-errors, access-control, deserialization | Not written yet. Next pass |
 | `languages/porting-guide.md` | Written. How to carry the patterns to any language |
 | `languages/` c-cpp, java, python, javascript, go, csharp, rust | Written. Only C/C++ and Java are Juliet-backed |
