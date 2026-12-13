@@ -1,11 +1,8 @@
 # Hunter: Resource and Errors
 
-Resources and error paths handled badly: unchecked return values (CWE-252, 253), swallowed or over-broad exceptions (390, 391, 396, 397), exhaustion and uncontrolled allocation (400, 770 note, 789), leaks and missing release (404, 459, 772, 775), locks and threads (366, 364, 667, 764, 765, 833), loops and recursion (606, 674, 835) and reachable assertions (617). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Resources and error paths handled badly: unchecked return values (CWE-252, 253), swallowed, generic or uncaught exceptions (390, 391, 396, 397, 248, 755) and reachable assertions (617), exhaustion from input-sized allocations, loops, recursion and regexes (400, 770, 789, 606, 674, 834, 835, 1333), handles not released (404, 459, 772, 775), and locks (667, 764, 765, 832, 833, 366, 364). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
-
-Knowledge gap: `knowledge/cwe/resource-and-errors/` is not written yet (taxonomy priority 2). Use the
-interim table below and the shared sub-files listed in Inputs, and cap confidence at medium.
 
 ## Inputs
 
@@ -14,21 +11,9 @@ interim table below and the shared sub-files listed in Inputs, and cap confidenc
 | Method | `skills/hunter-kit/SKILL.md` | Full file | Shared steps, scripts, output rules |
 | Worklist | `python3 skills/hunter-kit/scripts/select_flows.py <map> resource-and-errors -o /tmp/resource-and-errors-worklist.json` | Read the whole output file | Flows, lone nodes and the knowledge to load |
 | Data-flow map | `stages/02-dataflow/output/<target-slug>-dataflow.json` | Ids the worklist names | Paths to read |
-| Kinds | `knowledge/juliet/source-sink-kinds.md` | Sink kinds, Sanitiser kinds | Vocabulary until the family folder exists |
-| Shared sub-files | `knowledge/cwe/numeric/size-arithmetic.md` | Full file | Sizes from input |
-| Shared sub-files | `knowledge/cwe/memory-lifetime/release.md` | Full file | Release pairing |
+| Knowledge | `knowledge/cwe/resource-and-errors/index.md`, then each sub-file in the worklist's `knowledge.load` | Full files | What bad and good look like, per language |
 | Pairs | `knowledge/juliet/good-bad-pairs.md`, `skills/hunter-kit/rules/pair-verdict.md` | Decision method, full rule | Cut false positives |
 | Target | `targets/<project>/` | Files on worklist paths | Confirm each path |
-
-## Interim knowledge
-
-| Sink | Unsafe when | Real guard |
-|------|-------------|------------|
-| return value | Ignored result of `read`, `write`, `setuid`, `malloc`, `fgets`, file and lock calls | Result checked and the failure path handled |
-| exception | Empty `catch`, `except: pass`, catching `Exception` or `Throwable` around security checks | Specific exception, logged, fail closed |
-| allocation | Size, count or loop bound from input with no cap (`malloc(n)`, `new byte[n]`, `range(n)`) | Upper bound checked before use |
-| release | File, socket, lock or connection not closed on error paths | `with`, `try-with-resources`, `defer`, RAII |
-| `lock-or-thread` | Unlock missing on a path, double lock, lock order inversion, shared data without a lock | Scoped lock, consistent order |
 
 ## Family checks
 

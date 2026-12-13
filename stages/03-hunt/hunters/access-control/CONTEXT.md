@@ -1,11 +1,8 @@
 # Hunter: Access Control
 
-Missing or broken checks on who may do what: improper access control and authorisation (CWE-284, 285), privilege handling (250, 266, 269, 272, 273) and logic that can be skipped (620, unverified password change). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Missing or broken checks on who may do what: missing authentication or authorisation on entry points (CWE-306, 862, 863, 284, 285), unverified password change (620), records chosen by a request key with no ownership check (639, 566), and privilege handling and file permissions (250, 266, 269, 271, 272, 273, 732). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
-
-Knowledge gap: `knowledge/cwe/access-control/` is not written yet (taxonomy priority 2). Use the
-interim table below and the shared sub-files listed in Inputs, and cap confidence at medium.
 
 ## Inputs
 
@@ -14,25 +11,16 @@ interim table below and the shared sub-files listed in Inputs, and cap confidenc
 | Method | `skills/hunter-kit/SKILL.md` | Full file | Shared steps, scripts, output rules |
 | Worklist | `python3 skills/hunter-kit/scripts/select_flows.py <map> access-control -o /tmp/access-control-worklist.json` | Read the whole output file | Flows, lone nodes and the knowledge to load |
 | Data-flow map | `stages/02-dataflow/output/<target-slug>-dataflow.json` | Ids the worklist names | Paths to read |
-| Kinds | `knowledge/juliet/source-sink-kinds.md` | Sink kinds, Sanitiser kinds | Vocabulary until the family folder exists |
-| Shared sub-files | `knowledge/cwe/malicious-code/backdoors.md` | Full file | Bypass credentials |
+| Knowledge | `knowledge/cwe/access-control/index.md`, then each sub-file in the worklist's `knowledge.load` | Full files | What bad and good look like, per language |
 | Pairs | `knowledge/juliet/good-bad-pairs.md`, `skills/hunter-kit/rules/pair-verdict.md` | Decision method, full rule | Cut false positives |
 | Target | `targets/<project>/` | Files on worklist paths | Confirm each path |
-
-## Interim knowledge
-
-| Sink | Unsafe when | Real guard |
-|------|-------------|------------|
-| route without auth | HTTP routes, RPC handlers or admin actions with no authentication or role check where siblings have one | Decorator, middleware or explicit check on every path |
-| object access | Record fetched by a request id with no ownership check (IDOR) | Query scoped to the current user, or ownership checked |
-| privilege | Running as root, `setuid` without drop, drop without checking the result, privileged call after input parsing | Least privilege, checked drop, privileged step isolated |
-| password change | Change or reset without the old password or a verified token | Old password or token verified first |
 
 ## Family checks
 
 - **Compare siblings.** List every entry point from the map. A route that lacks the check its neighbours have is the strongest signal.
 - **Check placement.** A check must run before the action on every path, including error and alternate content types. A check that only hides a UI element is not a guard.
 - **Client-side trust.** Roles, prices or user ids taken from the request body or a cookie the client can edit.
+- **IDOR.** A prepared statement keyed only by a request id is still 566: binding stops injection, not access. Look for the owner or tenant in the same query.
 - **Hand-offs.** Hard-coded bypass users or magic tokens go to malicious-code as a note.
 
 ## Pair check in this family

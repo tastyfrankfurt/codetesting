@@ -36,6 +36,7 @@ def main():
     expect(table.get("CWE-319") == ["crypto-and-secrets", "external-calls"], "taxonomy table parses")
     for name in fam.family_names():
         expect(fam.hunter_context(name) is not None, f"hunter folder exists: {name}")
+        expect(fam.knowledge_file(name) is not None, f"knowledge index exists: {name}")
         for row in fam.subfiles(name):
             expect(row["exists"], f"{name} index row resolves: {row['path']}")
     got = [h["hunter"] for h in plan(dmap, str(MAP), "targets/sample-app")["hunters"]]

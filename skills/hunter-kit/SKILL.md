@@ -77,9 +77,9 @@ index references it (a `../` row), which is how shared knowledge reaches you.
 
 - The CWE grouping in `knowledge/juliet/cwe-taxonomy.md` is followed as written. It is a
   proposal awaiting human review; when it changes, the scripts follow without edits.
-- Five families (web-output, info-exposure, resource-and-errors, access-control,
-  deserialization) have no knowledge folder yet. Their hunters carry an interim table and
-  cap confidence at medium until research writes the file.
+- Every family in the taxonomy has a knowledge folder. A new family added without one
+  carries an interim table in its hunter and caps confidence at medium (the validator
+  enforces this) until research writes the folder.
 - CWEs the mapper hints but the table does not list are placed by `families.UNPLACED`.
 
 ## Pitfalls

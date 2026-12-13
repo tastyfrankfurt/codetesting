@@ -40,9 +40,9 @@ it reads the code again instead of trusting a hunter's reasoning.
 ## Settling a dispute
 
 Load the family's `knowledge/cwe/<family>/index.md` and the sub-file for the finding's
-CWE (False Positive Traps) only when a verdict is unclear. For the five families with no
-knowledge folder, use the hunter's interim
-table and prefer `needs-human` over `confirmed`.
+CWE (False Positive Traps) only when a verdict is unclear. For a new family with no
+knowledge folder yet, use the hunter's interim table and prefer `needs-human` over
+`confirmed`.
 
 ## Feeding back
 
