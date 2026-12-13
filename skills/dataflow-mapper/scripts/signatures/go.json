@@ -1,0 +1,44 @@
+{
+  "language": "go",
+  "extensions": [".go"],
+  "comment": ["//", "/*", "*"],
+  "function_def": ["^func\\s+(?:\\([^)]*\\)\\s*)?(?P<name>\\w+)\\s*[\\[(]"],
+  "entry_points": [
+    {"kind": "cli", "attach": "self", "re": "^func\\s+main\\s*\\("},
+    {"kind": "init", "attach": "self", "re": "^func\\s+init\\s*\\("},
+    {"kind": "http-route", "attach": "here", "re": "\\.(?:HandleFunc|Handle)\\(\\s*\"[^\"]*\"(?:\\s*,\\s*(?P<name>[A-Za-z_][\\w.]*)\\s*\\))?|\\.(?:GET|POST|PUT|DELETE|PATCH|Any|Group)\\(\\s*\""},
+    {"kind": "http-route", "attach": "self", "re": "^func\\s+\\([^)]*\\)\\s*ServeHTTP\\("}
+  ],
+  "sources": [
+    {"kind": "http-input", "re": "\\br\\.(?:URL\\.Query|FormValue|PostFormValue|PostForm|Form|Header\\.Get|Cookie|Body|URL\\.Path)\\b|\\bmux\\.Vars\\(|\\bc\\.(?:Query|Param|PostForm|Bind\\w*|ShouldBind\\w*|GetHeader|FormValue)\\("},
+    {"kind": "network-read", "re": "\\bconn\\.Read\\(|\\bbufio\\.NewReader\\(\\s*conn|\\bresp\\.Body\\b"},
+    {"kind": "console-read", "re": "\\bos\\.Stdin\\b|\\bfmt\\.Scan\\w*\\("},
+    {"kind": "file-read", "re": "\\b(?:os|ioutil)\\.ReadFile\\(|\\bos\\.Open\\(|\\bio\\.ReadAll\\("},
+    {"kind": "env-read", "re": "\\bos\\.(?:Getenv|LookupEnv|Environ)\\("},
+    {"kind": "cli-arg", "re": "\\bos\\.Args\\b|\\bflag\\.(?:String|Int|Bool|Parse|Arg|Args)\\w*\\("},
+    {"kind": "db-read", "re": "\\brows?\\.Scan\\("},
+    {"kind": "random", "re": "\"math/rand(?:/v2)?\"|\\brand\\.(?:Int|Intn|Int63|Float64|Read)\\w*\\("}
+  ],
+  "sinks": [
+    {"kind": "os-command", "re": "\\bexec\\.Command(?:Context)?\\(|\\bsyscall\\.(?:Exec|ForkExec)\\("},
+    {"kind": "sql-query", "re": "(?<!URL)\\.(?:Query|QueryRow|Exec|QueryContext|QueryRowContext|ExecContext|Raw|Where)\\("},
+    {"kind": "http-response", "re": "\\bw\\.Write\\(|\\bfmt\\.Fprint\\w*\\(\\s*w\\b|\\bhttp\\.Redirect\\(|\\bio\\.WriteString\\(\\s*w\\b|\\btemplate\\.(?:HTML|JS|URL|HTMLAttr|CSS)\\("},
+    {"kind": "format-string", "re": "\\bfmt\\.(?:Sprintf|Printf|Errorf)\\(\\s*[a-z]\\w*\\s*[,)]"},
+    {"kind": "template-render", "re": "\"text/template\""},
+    {"kind": "file-path", "re": "\\bos\\.(?:Open|OpenFile|Create|Remove|RemoveAll|ReadFile|WriteFile|Mkdir|MkdirAll|Rename)\\(|\\bhttp\\.ServeFile\\(|\\bfilepath\\.Join\\("},
+    {"kind": "crypto-call", "re": "\"crypto/(?:md5|sha1|des|rc4)\"|\\b(?:md5|sha1)\\.(?:New|Sum)\\w*\\(|\\bdes\\.New\\w*\\(|\\brc4\\.NewCipher\\("},
+    {"kind": "memory-copy", "re": "\\bunsafe\\.Pointer\\b|\\bC\\.memcpy\\(|\\breflect\\.SliceHeader\\b"},
+    {"kind": "allocation", "re": "\\bmake\\(\\s*\\[\\]\\w+\\s*,\\s*[a-z]\\w*"},
+    {"kind": "deserialise", "re": "\\bgob\\.NewDecoder\\(|\\byaml\\.Unmarshal\\("},
+    {"kind": "credential-use", "re": "(?i:\\b(?:password|secret|apikey|token)\\s*:?=\\s*\"[^\"]{4,}\")"},
+    {"kind": "http-request", "re": "\\bhttp\\.(?:Get|Post|PostForm|Head|NewRequest\\w*)\\(|\\b(?:client|c|httpClient)\\.(?:Get|Post|Do)\\(|\\bgrpc\\.(?:Dial|DialContext|NewClient)\\("},
+    {"kind": "socket-connect", "re": "\\bnet\\.(?:Dial|DialTimeout|DialTCP|DialUDP|LookupHost|LookupIP|LookupAddr|ResolveTCPAddr)\\(|\\btls\\.Dial\\("}
+  ],
+  "sanitisers": [
+    {"kind": "parameterise", "re": "\\.(?:Query|QueryRow|Exec)\\w*\\(\\s*\"[^\"]*(?:\\?|\\$\\d)[^\"]*\"\\s*,|\\bexec\\.Command\\(\\s*\"(?!sh\"|bash\"|cmd\")[^\"]+\"\\s*,"},
+    {"kind": "encode", "re": "\\bhtml\\.EscapeString\\(|\\burl\\.(?:Query|Path)Escape\\(|\\btemplate\\.HTMLEscapeString\\(|\"html/template\""},
+    {"kind": "canonicalise", "re": "\\bfilepath\\.(?:Clean|Abs|EvalSymlinks|Rel|IsLocal)\\(|\\bstrings\\.HasPrefix\\(|\\bos\\.OpenRoot\\("},
+    {"kind": "type-convert", "re": "\\bstrconv\\.(?:Atoi|ParseInt|ParseUint|ParseFloat|ParseBool)\\(|\\buuid\\.Parse\\("},
+    {"kind": "length-check", "re": "\\blen\\([^)]*\\)\\s*[<>]=?"}
+  ]
+}

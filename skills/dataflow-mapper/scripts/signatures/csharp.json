@@ -1,0 +1,47 @@
+{
+  "language": "csharp",
+  "extensions": [".cs"],
+  "comment": ["//", "/*", "*"],
+  "function_def": ["^\\s*(?:\\[[^\\]]*\\]\\s*)*(?:(?:public|private|protected|internal|static|async|virtual|override|sealed|abstract|extern|unsafe|partial|new)\\s+)+[\\w<>\\[\\],?. ]+?\\s+(?P<name>\\w+)\\s*(?:<[^>]*>)?\\s*\\([^;]*$"],
+  "entry_points": [
+    {"kind": "cli", "attach": "self", "re": "\\bstatic\\s+(?:async\\s+)?[\\w<>]+\\s+Main\\s*\\("},
+    {"kind": "http-route", "attach": "next-def", "re": "^\\s*\\[(?:Http(?:Get|Post|Put|Delete|Patch)|Route)\\b"},
+    {"kind": "http-route", "attach": "here", "re": "\\.Map(?:Get|Post|Put|Delete|Patch|Methods|Fallback)\\(\\s*\""},
+    {"kind": "serverless", "attach": "next-def", "re": "^\\s*\\[(?:Function|FunctionName)\\("}
+  ],
+  "sources": [
+    {"kind": "http-input", "re": "\\bRequest\\.(?:Query|Form|Headers|Cookies|Body|QueryString|Params|RouteValues)\\b|\\[From(?:Query|Body|Route|Form|Header)\\]"},
+    {"kind": "network-read", "re": "\\.Receive(?:Async|From)?\\(|\\bNetworkStream\\b|\\.GetStream\\(\\)|\\.ReadAs(?:String|ByteArray|Stream)Async\\("},
+    {"kind": "console-read", "re": "\\bConsole\\.(?:ReadLine|Read|In)\\b"},
+    {"kind": "file-read", "re": "\\bFile\\.(?:ReadAllText|ReadAllLines|ReadAllBytes|OpenRead|OpenText)\\w*\\(|\\bnew\\s+StreamReader\\("},
+    {"kind": "env-read", "re": "\\bEnvironment\\.GetEnvironmentVariable\\w*\\("},
+    {"kind": "property-read", "re": "\\bConfigurationManager\\.AppSettings\\b|\\b[cC]onfiguration\\[|\\.GetConnectionString\\("},
+    {"kind": "cli-arg", "re": "\\bGetCommandLineArgs\\(|\\bstring\\[\\]\\s+args\\b"},
+    {"kind": "db-read", "re": "\\breader\\.Get\\w+\\(|\\breader\\[\\s*\""},
+    {"kind": "random", "re": "\\bnew\\s+Random\\("}
+  ],
+  "sinks": [
+    {"kind": "os-command", "re": "\\bProcess\\.Start\\(|\\bnew\\s+ProcessStartInfo\\b|\\bUseShellExecute\\s*=\\s*true"},
+    {"kind": "sql-query", "re": "\\bnew\\s+(?:Sql|OleDb|Odbc|Npgsql|MySql|Sqlite)Command\\(|\\.CommandText\\s*=|\\b(?:FromSqlRaw|ExecuteSqlRaw\\w*|SqlQueryRaw)\\("},
+    {"kind": "ldap-query", "re": "\\bDirectorySearcher\\b|\\.Filter\\s*="},
+    {"kind": "xpath-query", "re": "\\.(?:SelectNodes|SelectSingleNode|Evaluate)\\(|\\bXPathNavigator\\b.*\\.Select\\("},
+    {"kind": "download-exec", "re": "\\bAssembly\\.Load\\w*\\(\\s*\\w*\\.?(?:DownloadData|GetByteArrayAsync)"},
+    {"kind": "reflection", "re": "\\bType\\.GetType\\(|\\bActivator\\.CreateInstance\\(|\\bAssembly\\.Load\\w*\\(|\\.InvokeMember\\("},
+    {"kind": "log-write", "re": "\\b_?[lL]ogger\\.Log\\w*\\("},
+    {"kind": "http-response", "re": "\\bHtml\\.Raw\\(|\\bnew\\s+HtmlString\\(|\\bResponse\\.Write\\w*\\(|(?<![\\w.])Redirect\\(|\\bResponse\\.Headers\\["},
+    {"kind": "file-path", "re": "\\bFile\\.(?:Open|Create|Delete|Copy|Move|WriteAll\\w*|ReadAll\\w*|AppendAll\\w*)\\(|\\bPath\\.Combine\\(|\\bPhysicalFile\\(|\\.ExtractToDirectory\\(|\\bnew\\s+FileStream\\("},
+    {"kind": "crypto-call", "re": "\\b(?:MD5|SHA1)\\.Create\\(|\\b(?:DES|TripleDES|RC2)\\.Create\\(|\\bCipherMode\\.ECB\\b|\\bnew\\s+(?:MD5|SHA1)CryptoServiceProvider\\("},
+    {"kind": "credential-use", "re": "(?i:(?:password|pwd)\\s*=\\s*[^;\"\\s]{4,}[;\"]|\\b(?:password|secret|apikey)\\s*=\\s*\"[^\"]{4,}\")"},
+    {"kind": "deserialise", "re": "\\b(?:BinaryFormatter|NetDataContractSerializer|LosFormatter|SoapFormatter|ObjectStateFormatter)\\b|\\bTypeNameHandling\\.(?:All|Auto|Objects|Arrays)\\b"},
+    {"kind": "memory-copy", "re": "\\bunsafe\\s*\\{|\\bstackalloc\\b|\\bMarshal\\.Copy\\(|\\[DllImport\\("},
+    {"kind": "http-request", "re": "\\bnew\\s+HttpClient\\(|\\.(?:GetAsync|PostAsync|PutAsync|DeleteAsync|SendAsync|GetStringAsync|GetByteArrayAsync|GetStreamAsync)\\(|\\bnew\\s+WebClient\\(|\\bWebRequest\\.Create\\w*\\(|\\.Download(?:String|Data|File)\\w*\\("},
+    {"kind": "socket-connect", "re": "\\bnew\\s+TcpClient\\(|\\.Connect(?:Async)?\\(|\\bDns\\.(?:GetHostEntry|GetHostAddresses|Resolve)\\w*\\(|\\bnew\\s+Socket\\("}
+  ],
+  "sanitisers": [
+    {"kind": "parameterise", "re": "\\.Parameters\\.(?:Add|AddWithValue)\\w*\\(|\\bFromSqlInterpolated\\(|\\bnew\\s+SqlParameter\\(|\\.ArgumentList\\.Add\\("},
+    {"kind": "encode", "re": "\\bHtmlEncoder\\b|\\b(?:HttpUtility|WebUtility)\\.(?:HtmlEncode|UrlEncode)\\(|\\bUri\\.EscapeDataString\\("},
+    {"kind": "canonicalise", "re": "\\bPath\\.GetFullPath\\(|\\.StartsWith\\(|\\bPath\\.GetFileName\\("},
+    {"kind": "type-convert", "re": "\\b(?:int|long|Guid|Int32|Int64|decimal)\\.(?:Try)?Parse\\("},
+    {"kind": "length-check", "re": "\\.Length\\s*[<>]=?"}
+  ]
+}

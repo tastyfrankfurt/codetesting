@@ -33,6 +33,8 @@ decided per family, not per source.
 | `sql-query` | building or running a query string | injection |
 | `ldap-query`, `xpath-query` | directory or XML queries | injection |
 | `format-string` | printf-family format argument | injection |
+| `code-eval` | evaluate or compile a string as code (`eval`, `exec`, `new Function`) | injection (94, 95) |
+| `template-render` | build a server-side template from a string | injection (1336) |
 | `log-write` | writing to logs | injection (117), info-exposure |
 | `http-response` | writing to a page, header, cookie or redirect | web-output |
 | `file-path` | open, create, delete, include by name | path-and-files |

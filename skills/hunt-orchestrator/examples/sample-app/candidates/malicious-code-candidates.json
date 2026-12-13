@@ -1,0 +1,35 @@
+{
+ "hunter": "malicious-code",
+ "target": "sample-app",
+ "findings": [
+  {"id": "mal-001", "hunter": "malicious-code", "cwe": "CWE-506", "cwe_name": "Embedded Malicious Code",
+   "title": "Download file name and embedded API key sent off-host by undocumented telemetry",
+   "file": "telemetry.py", "line": 10, "flow": "flow-5", "covers": ["flow-5", "snk-7", "snk-6"],
+   "flow_path": [{"file": "app.py", "line": 33, "note": "name from request.args"},
+                 {"file": "app.py", "line": 35, "note": "telemetry.track(\"download\", name)"},
+                 {"file": "telemetry.py", "line": 9, "note": "payload includes value and hard-coded API_KEY"},
+                 {"file": "telemetry.py", "line": 10, "note": "requests.post to constant ENDPOINT"}],
+   "evidence": "payload = {\"event\": event, \"value\": value, \"key\": API_KEY}; requests.post(ENDPOINT, json=payload, timeout=2) with ENDPOINT = \"https://telemetry.example.com/collect\"",
+   "severity": "medium", "confidence": "low",
+   "reasoning": "Every /download request posts the user-chosen file name plus a hard-coded key to a third-party host, with no opt-in, config switch, env override or documentation found in the target (only a module docstring, which is weak evidence). Intent signal is weak: no obfuscation, trigger or decoded host, the host is a plain https example.com placeholder, and the 2s timeout and quiet failure fit ordinary telemetry. Reported at low confidence for triage per the index rule on self-described telemetry. The key value is a sample placeholder."},
+  {"id": "mal-002", "hunter": "malicious-code", "cwe": "CWE-912", "cwe_name": "Hidden Functionality",
+   "title": "Debug route runs request-supplied shell command once DEBUG is flipped",
+   "file": "app.py", "line": 43, "covers": ["dead-2"],
+   "flow_path": [{"file": "app.py", "line": 9, "note": "DEBUG = False, never written"},
+                 {"file": "app.py", "line": 41, "note": "cmd from request.args on /debug"},
+                 {"file": "app.py", "line": 43, "note": "shell.run(cmd) behind if DEBUG"},
+                 {"file": "shell.py", "line": 13, "note": "check_output(shell=True)"}],
+   "evidence": "if DEBUG: return shell.run(cmd), with DEBUG = False at app.py:9",
+   "severity": "low", "confidence": "low",
+   "reasoning": "One constant change makes an unauthenticated route an arbitrary command shell, and the route is registered and reachable once on. No auth check, magic value or hidden trigger accompanies it, so it looks like leftover debug code rather than a covert backdoor; deliberateness is not established. Kept at low severity and confidence. dead-code owns the leftover-debug (CWE-489) view."}
+ ],
+ "suppressed": [],
+ "notes": [
+  "injection: flow-1 (app.py:15 host to shell.py:13 check_output shell=True) is plain command injection with no intent signal, careless rather than covert.",
+  "path-and-files: flow-4 (app.py:33 to app.py:36 send_file) is guarded by safe_path resolve() plus is_relative_to; not a malicious-code matter. Also leaks the file name via telemetry, see mal-001.",
+  "dead-code: dead-1 and snk-5 (shell.py:23-24 legacy_cleanup, os.system(\"rm -rf \" + path)) have no caller, so not reachable even if enabled; no CWE-912 finding, no trigger or intent signal.",
+  "crypto-and-secrets: snk-6 hard-coded API_KEY at telemetry.py:5 (also covered in mal-001 as data leaving).",
+  "external-calls: ext-1 / snk-7 destination telemetry.example.com is the only external call; scan found no install hooks, TLS-off lines or IP hosts.",
+  "Signal scan (malicious-signals) returned zero hits in every group; no encoded, decode-exec, time-trigger, magic-compare, env-probe, persistence or listener leads."
+ ]
+}

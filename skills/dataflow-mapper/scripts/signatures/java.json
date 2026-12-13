@@ -1,0 +1,47 @@
+{
+  "language": "java",
+  "extensions": [".java", ".kt"],
+  "comment": ["//", "/*", "*"],
+  "function_def": ["^\\s*(?:@\\w+\\s+)*(?:(?:public|private|protected|static|final|synchronized|abstract|native|default)\\s+)+[\\w<>\\[\\],.? ]+\\s+(?P<name>\\w+)\\s*\\([^;]*$", "^\\s*(?:(?:public|private|protected|override|suspend)\\s+)*fun\\s+(?P<name>\\w+)\\s*\\("],
+  "entry_points": [
+    {"kind": "cli", "attach": "self", "re": "\\bpublic\\s+static\\s+void\\s+main\\s*\\("},
+    {"kind": "http-route", "attach": "next-def", "re": "^\\s*@(?:Get|Post|Put|Delete|Patch|Request)Mapping\\b|^\\s*@(?:GET|POST|PUT|DELETE|PATCH)\\b"},
+    {"kind": "http-route", "attach": "self", "re": "\\bvoid\\s+(?:doGet|doPost|doPut|doDelete|service)\\s*\\("},
+    {"kind": "task", "attach": "next-def", "re": "^\\s*@(?:Scheduled|KafkaListener|RabbitListener|JmsListener|EventListener)\\b"}
+  ],
+  "sources": [
+    {"kind": "http-input", "re": "\\.(?:getParameter|getParameterValues|getParameterMap|getQueryString|getHeader|getHeaders|getCookies|getPathInfo|getRequestURI|getReader)\\(|@(?:RequestParam|PathVariable|RequestBody|RequestHeader|CookieValue|QueryParam|PathParam|FormParam)\\b"},
+    {"kind": "network-read", "re": "\\.getInputStream\\(|\\bServerSocket\\b|\\.accept\\(\\)|\\bDatagramSocket\\b"},
+    {"kind": "console-read", "re": "\\bSystem\\.in\\b|\\bSystem\\.console\\(\\)"},
+    {"kind": "file-read", "re": "\\bnew\\s+File(?:InputStream|Reader)\\(|\\bFiles\\.(?:readAllLines|readString|readAllBytes|newBufferedReader|lines)\\("},
+    {"kind": "env-read", "re": "\\bSystem\\.getenv\\("},
+    {"kind": "property-read", "re": "\\bSystem\\.getProperty\\(|\\.getProperty\\(|@Value\\("},
+    {"kind": "db-read", "re": "\\b(?:rs|resultSet|results?)\\.get\\w+\\("},
+    {"kind": "random", "re": "\\bnew\\s+Random\\(|\\bMath\\.random\\("},
+    {"kind": "deserialised", "re": "\\.readObject\\("}
+  ],
+  "sinks": [
+    {"kind": "os-command", "re": "\\bRuntime\\.getRuntime\\(\\)\\.exec\\(|\\.exec\\(|\\bnew\\s+ProcessBuilder\\("},
+    {"kind": "sql-query", "re": "\\.(?:execute|executeQuery|executeUpdate|executeLargeUpdate|addBatch|prepareStatement|prepareCall|createQuery|createNativeQuery)\\(|\\bjdbcTemplate\\.\\w+\\("},
+    {"kind": "ldap-query", "re": "\\b(?:ctx|dirContext|context)\\.search\\(|\\bDirContext\\b.*\\.search\\("},
+    {"kind": "xpath-query", "re": "\\bxpath\\w*\\.(?:evaluate|compile)\\(|\\bXPath\\b.*\\.(?:evaluate|compile)\\("},
+    {"kind": "code-eval", "re": "\\bScriptEngine\\b.*\\.eval\\(|\\bengine\\.eval\\(|\\bGroovyShell\\b"},
+    {"kind": "reflection", "re": "\\bClass\\.forName\\(|\\.getMethod\\(|\\.invoke\\(|\\bURLClassLoader\\b"},
+    {"kind": "log-write", "re": "\\b(?:log|logger|LOG|LOGGER)\\.(?:info|warn|warning|error|debug|fine|severe|trace)\\("},
+    {"kind": "http-response", "re": "\\.getWriter\\(\\)\\.(?:print|println|write|format)\\(|\\.addCookie\\(|\\.setHeader\\(|\\.addHeader\\(|\\.sendRedirect\\("},
+    {"kind": "file-path", "re": "\\bnew\\s+File(?:InputStream|OutputStream|Reader|Writer)?\\(|\\bPaths\\.get\\(|\\bPath\\.of\\(|\\bFile\\.createTempFile\\("},
+    {"kind": "crypto-call", "re": "\\bCipher\\.getInstance\\(\\s*\"(?:DES|RC4|RC2|[^\"]*ECB)|\\bMessageDigest\\.getInstance\\(\\s*\"(?:MD5|SHA-?1)\"|\\.setSeed\\("},
+    {"kind": "credential-use", "re": "\\bDriverManager\\.getConnection\\([^)]*,\\s*\"[^\"]*\"\\s*\\)|\\bnew\\s+PasswordAuthentication\\(|(?i:\\b(?:password|secret|apikey)\\s*=\\s*\"[^\"]{4,}\")"},
+    {"kind": "deserialise", "re": "\\.readObject\\(|\\bXMLDecoder\\b|\\benableDefaultTyping\\(|\\bnew\\s+Yaml\\(\\)"},
+    {"kind": "http-request", "re": "\\.openConnection\\(|\\.openStream\\(|\\bHttpClient\\b|\\.send(?:Async)?\\(\\s*\\w+\\s*,\\s*HttpResponse|\\bRestTemplate\\b|\\bWebClient\\.(?:create|builder)\\(|\\bOkHttpClient\\b"},
+    {"kind": "socket-connect", "re": "\\bnew\\s+Socket\\(|\\.lookup\\(|\\bInetAddress\\.getByName\\(|\\bSocketChannel\\.open\\(|\\bTransport\\.send\\("}
+  ],
+  "sanitisers": [
+    {"kind": "parameterise", "re": "\\.set(?:String|Int|Long|Object|Date)\\(\\s*\\d|\\bprepareStatement\\(\\s*\"[^\"]*\\?"},
+    {"kind": "encode", "re": "\\b(?:Encode\\.for\\w+|StringEscapeUtils\\.escape\\w+|URLEncoder\\.encode|HtmlUtils\\.htmlEscape)\\(|\\bESAPI\\.encoder\\(\\)"},
+    {"kind": "canonicalise", "re": "\\.getCanonicalPath\\(|\\.normalize\\(\\)|\\.toRealPath\\(|\\.startsWith\\("},
+    {"kind": "type-convert", "re": "\\b(?:Integer\\.parseInt|Long\\.parseLong|Integer\\.valueOf|UUID\\.fromString)\\("},
+    {"kind": "allowlist", "re": "\\b(?:ALLOWED|WHITELIST|VALID)\\w*\\.contains\\(|\\.matches\\(\\s*\""},
+    {"kind": "length-check", "re": "\\.length\\(\\)\\s*[<>]=?|\\.length\\s*[<>]=?"}
+  ]
+}

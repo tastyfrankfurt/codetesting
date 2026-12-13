@@ -1,0 +1,27 @@
+{
+ "hunter": "dead-code",
+ "target": "sample-app",
+ "findings": [
+  {"id": "dead-001", "hunter": "dead-code", "cwe": "CWE-561", "cwe_name": "Dead Code",
+   "title": "Unreferenced legacy_cleanup holds an os.system rm -rf sink",
+   "file": "shell.py", "line": 23, "end_line": 24, "covers": ["dead-1", "snk-5"],
+   "evidence": "def legacy_cleanup(path): os.system(\"rm -rf \" + path)",
+   "severity": "low", "confidence": "high",
+   "reasoning": "xref finds no reference outside the definition. Ruled out: alias or import-as (app.py imports shell as a module and uses only run_ping, run, safe_path), getattr or string dispatch, callback or decorator registration, implicit call, public library API (this is an app, not a library), config or build-file export. Dangerous if revived: shell string concatenation with rm -rf and no validation. malicious-code: dormant file-delete sink; check for any later wiring."},
+  {"id": "dead-002", "hunter": "dead-code", "cwe": "CWE-489", "cwe_name": "Active Debug Code",
+   "title": "Debug route runs arbitrary shell commands behind constant-false DEBUG",
+   "file": "app.py", "line": 43, "covers": ["dead-2", "src-5", "snk-4"],
+   "flow_path": [{"file": "app.py", "line": 41, "note": "request.args cmd"},
+                 {"file": "app.py", "line": 42, "note": "if DEBUG: guard, DEBUG = False at line 9"},
+                 {"file": "shell.py", "line": 13, "note": "check_output(shell=True)"}],
+   "evidence": "if DEBUG: return shell.run(cmd), with DEBUG = False at app.py:9",
+   "severity": "low", "confidence": "high",
+   "reasoning": "xref shows DEBUG is written once (app.py:9) and read once (app.py:42). It is not read from env, config or a build flag, so the branch is dead in every build as shipped. The /debug route itself is live (ep-5) and a one-line change to DEBUG exposes unauthenticated command injection. malicious-code: dormant remote shell behind a constant switch."}
+ ],
+ "suppressed": [],
+ "notes": [
+  "malicious-code: shell.py:23 legacy_cleanup is dormant rm -rf sink (dead-1, snk-5)",
+  "malicious-code: app.py:43 debug route to shell.run is dormant behind DEBUG = False (dead-2)",
+  "injection: if DEBUG is flipped, flow src-5 to snk-4 becomes live command injection"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "language": "python",
+  "extensions": [".py", ".pyw"],
+  "comment": ["#"],
+  "function_def": ["^\\s*(?:async\\s+)?def\\s+(?P<name>\\w+)\\s*\\("],
+  "entry_points": [
+    {"kind": "http-route", "attach": "next-def", "re": "^\\s*@\\w+(?:\\.\\w+)*\\.(?:route|get|post|put|delete|patch|websocket|api_route)\\("},
+    {"kind": "cli", "attach": "module", "re": "^if\\s+__name__\\s*==\\s*['\"]__main__['\"]"},
+    {"kind": "cli", "attach": "self", "re": "^\\s*def\\s+main\\s*\\("},
+    {"kind": "cli", "attach": "next-def", "re": "^\\s*@(?:click\\.command|\\w+\\.command|click\\.group)\\b"},
+    {"kind": "task", "attach": "next-def", "re": "^\\s*@(?:\\w+\\.)?(?:task|shared_task|periodic_task|receiver)\\b"},
+    {"kind": "http-route", "attach": "here", "re": "\\b(?:re_)?path\\(\\s*r?['\"][^'\"]*['\"]\\s*,\\s*(?P<name>[\\w.]+)"}
+  ],
+  "sources": [
+    {"kind": "http-input", "re": "\\brequest\\.(?:args|form|values|json|get_json|data|headers|cookies|files|GET|POST|body|META|query_params|path_params)\\b"},
+    {"kind": "network-read", "re": "\\.(?:recv|recvfrom|recv_into)\\("},
+    {"kind": "console-read", "re": "(?<![\\w.])input\\(|sys\\.stdin"},
+    {"kind": "file-read", "re": "\\.read_text\\(|\\.read_bytes\\(|\\bconfigparser\\b|\\bjson\\.load\\("},
+    {"kind": "env-read", "re": "\\bos\\.environ|\\bos\\.getenv\\("},
+    {"kind": "cli-arg", "re": "\\bsys\\.argv|\\.parse_args\\("},
+    {"kind": "db-read", "re": "\\.fetch(?:one|all|many)\\("},
+    {"kind": "deserialised", "re": "\\bpickle\\.loads?\\(|\\byaml\\.load\\(|\\bmarshal\\.loads\\("},
+    {"kind": "random", "re": "\\brandom\\.(?:random|randint|choice|randrange|getrandbits)\\("}
+  ],
+  "sinks": [
+    {"kind": "download-exec", "re": "(?<![\\w.])(?:eval|exec)\\(.*(?:urlopen|requests\\.|b64decode|decompress|fromhex)"},
+    {"kind": "os-command", "re": "\\bos\\.(?:system|popen|exec\\w*|spawn\\w*)\\(|\\bsubprocess\\.\\w+\\(|\\bcommands\\.getoutput\\("},
+    {"kind": "sql-query", "re": "\\.(?:execute|executemany|executescript|raw|extra)\\(|\\bsqlalchemy\\.text\\("},
+    {"kind": "code-eval", "re": "(?<![\\w.])(?:eval|exec|compile|__import__)\\(|\\bimportlib\\.import_module\\("},
+    {"kind": "template-render", "re": "\\brender_template_string\\(|\\bjinja2\\.Template\\(|\\bTemplate\\([^)]*\\)\\.render\\("},
+    {"kind": "deserialise", "re": "\\bpickle\\.loads?\\(|\\byaml\\.load\\(|\\bmarshal\\.loads\\(|\\bjsonpickle\\.decode\\(|\\bshelve\\.open\\("},
+    {"kind": "http-response", "re": "\\b(?:Markup|mark_safe|make_response|HttpResponse|redirect)\\("},
+    {"kind": "file-path", "re": "(?<![\\w.])open\\(|\\bos\\.(?:remove|unlink|rename|makedirs|chmod|listdir)\\(|\\bshutil\\.\\w+\\(|\\bsend_(?:file|from_directory)\\(|\\.extractall\\(|\\btempfile\\.mktemp\\("},
+    {"kind": "log-write", "re": "\\blog(?:ging|ger)?\\.(?:debug|info|warning|error|critical|exception)\\("},
+    {"kind": "crypto-call", "re": "\\bhashlib\\.(?:md5|sha1)\\(|\\bDES\\.new\\(|\\bMODE_ECB\\b|\\bARC4\\b"},
+    {"kind": "credential-use", "re": "(?i)\\b(?:password|passwd|secret|api_key|token)\\s*=\\s*['\"][^'\"]{4,}['\"]"},
+    {"kind": "reflection", "re": "(?<![\\w.])getattr\\(|\\bglobals\\(\\)\\["},
+    {"kind": "memory-copy", "re": "\\bctypes\\.(?:memmove|memset|cast|string_at)\\("},
+    {"kind": "http-request", "re": "\\b(?:requests|httpx)\\.(?:get|post|put|delete|patch|head|request|Session|Client|AsyncClient)\\b|\\burlopen\\(|\\bhttp\\.client\\.HTTPS?Connection|\\baiohttp\\.ClientSession"},
+    {"kind": "socket-connect", "re": "\\.connect(?:_ex)?\\(\\s*\\(|\\bsocket\\.(?:create_connection|gethostbyname|getaddrinfo)\\(|\\bsmtplib\\.SMTP|\\bftplib\\.FTP"}
+  ],
+  "sanitisers": [
+    {"kind": "parameterise", "re": "\\.execute\\(\\s*['\"][^'\"]*(?:\\?|%s|:\\w+)[^'\"]*['\"]\\s*,|\\bsubprocess\\.\\w+\\(\\s*\\["},
+    {"kind": "encode", "re": "\\b(?:markupsafe\\.escape|html\\.escape|shlex\\.quote|urllib\\.parse\\.quote|escape)\\("},
+    {"kind": "canonicalise", "re": "\\.resolve\\(\\)|\\bos\\.path\\.(?:realpath|abspath|commonpath)\\(|\\bsecure_filename\\(|\\.is_relative_to\\("},
+    {"kind": "type-convert", "re": "(?<![\\w.])(?:int|float)\\(|\\buuid\\.UUID\\("},
+    {"kind": "allowlist", "re": "\\bin\\s+(?:ALLOW|WHITE|VALID|PERMITTED|SAFE)\\w*|\\.fullmatch\\("},
+    {"kind": "length-check", "re": "\\blen\\([^)]*\\)\\s*[<>]=?"}
+  ]
+}
