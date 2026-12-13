@@ -8,10 +8,12 @@ Traps.
 
 How the program proves who a caller is, and the secrets that proof rests on. Improper
 authentication and bypass by an alternate path (CWE-287, 288, 290), no limit on failed
-attempts (307), weak, default or hard-wired credentials accepted at login (521, 1391),
+attempts (307), a skippable second factor (308), weak, default or hard-wired credentials
+accepted at login (521, 1391),
 user enumeration (204), weak recovery and unverified credential changes (640, 620),
 session fixation, expiry and CSRF (384, 613, 352), and tokens whose signature, expiry or
-audience is not checked, or whose signing secret is weak (347, 345, 294).
+audience is not checked, or whose signing secret is weak (347, 345, 294), and single
+sign-on callbacks that skip state, issuer or assertion checks (346, 303).
 
 Where a session or token is missing on a route, access-control reports it
 (`routes.md`). Where a secret is a literal in code or stored in plaintext,
@@ -29,9 +31,10 @@ headers. Untrusted inputs are credentials, tokens, reset codes and identity head
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `login.md` | 287, 288, 290, 307, 521, 1391, 204, 620, 640 | credential-use | Login, credential checks, lockout, recovery and change flows |
+| `login.md` | 287, 288, 290, 307, 308, 521, 1391, 204, 620, 640 | credential-use | Login, credential checks, lockout, recovery and change flows |
 | `sessions.md` | 384, 613, 352 | http-response | Session ids, rotation, expiry, logout and CSRF |
 | `tokens.md` | 347, 345, 294 | credential-use | JWT and signed-token verification, API keys, replay |
+| `sso.md` | 346, 303 | credential-use | OAuth 2.0, OIDC and SAML callbacks: state, PKCE, redirect_uri, ID token and assertion checks |
 | `../crypto-and-secrets/secrets.md` | 259, 798, 256 | credential-use | Hard-coded and plaintext secrets. Owned by crypto-and-secrets |
 | `../crypto-and-secrets/algorithms.md` | 759, 760 | crypto-call | Password hashing and salts. Owned by crypto-and-secrets |
 | `../web-output/cookies.md` | 614, 1004 | http-response | Session cookie flags. Owned by web-output |
@@ -53,5 +56,6 @@ Juliet touches this family only lightly: CWE256, 259 and 321 (owned by
 crypto-and-secrets), CWE620_Unverified_Password_Change (C), CWE523_Unprotected_Cred_
 Transport (J, crypto-and-secrets) and CWE614 (J, web-output). Login, session and token
 shapes come from CWE guidance, the OWASP Authentication, Session Management and JWT
-cheat sheets, and framework documentation, written in Juliet's bad, goodG2B and goodB2G
-form. Read as text for shape only.
+cheat sheets, the OAuth 2.0 Security Best Current Practice (RFC 9700), and framework
+documentation, written in Juliet's bad, goodG2B and goodB2G form. Worked twins in seven
+languages: `skills/dataflow-mapper/examples/relay-app/`. Read as text for shape only.

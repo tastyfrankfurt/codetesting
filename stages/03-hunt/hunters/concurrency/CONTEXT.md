@@ -2,7 +2,7 @@
 
 Shared state touched by two paths with no ordering between them: race conditions and check-then-act on shared data or stored records (CWE-362, 366, 820, 821), unsafe singletons and lazy init (543, 609, 567), signal handler races and non-reentrant calls (364, 479, 663, 828), thread API misuse (572, 383), and file check-then-use (367, reviewed as a race). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
-Paths are relative to the repository root. The CWE grouping awaits human review; this family was added to reach about 16 and awaits confirmation.
+Paths are relative to the repository root. The CWE grouping awaits human review; the family itself is confirmed.
 
 ## Inputs
 
@@ -39,7 +39,7 @@ goodG2B: the state is local to one thread, request or task. goodB2G: the check a
 ## Process
 
 1. Run hunter-kit steps 1 to 4, applying the Family checks at steps 3 and 4.
-2. Step 5 sweep: globals and statics written in handlers, `threading`, `go`, `Thread`, `Task.Run`, `signal` and `sigaction` registrations, and read-then-update DB code in the files the worklist touches. Most findings here come from this sweep.
+2. Step 5 sweep: globals and statics written in handlers (Go package-level maps, Java static and servlet fields, Rust `static mut`), `threading`, `go`, `Thread`, `Task.Run`, `pthread_create`, `signal` and `sigaction` registrations, and read-then-update DB code in the files the worklist touches. Most findings here come from this sweep.
 3. Write `stages/03-hunt/output/concurrency-candidates.json` with id prefix `conc`, then run the validator.
 
 ## Audit

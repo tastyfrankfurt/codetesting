@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Regression checks for the hunter scripts against the saved sample-app run.
+"""Regression checks for the hunter scripts against the saved sample-app, portal-app and
+relay-app runs.
 
 Usage: python3 skills/hunt-orchestrator/scripts/test_hunt.py
 Uses only the committed example files and the mapper's sample app. Exit 0 when all pass.
@@ -17,6 +18,7 @@ from validate_candidates import load, validate  # noqa: E402
 from plan_hunters import plan  # noqa: E402
 from dedupe import group, load_all  # noqa: E402
 from check_triage import check  # noqa: E402
+import test_relay  # noqa: E402
 
 EX = ROOT / "skills" / "hunt-orchestrator" / "examples" / "sample-app"
 MAP = ROOT / "skills" / "dataflow-mapper" / "examples" / "sample-app-dataflow.json"
@@ -70,6 +72,7 @@ def main():
     suppressed = {s.get("ref") for p in files for s in load(p).get("suppressed", [])}
     expect({"flow-3", "flow-4"} <= suppressed, "good twins flow-3 and flow-4 suppressed")
     portal()
+    test_relay.run(expect)
     print(f"{len(FAILS)} failed")
     return 1 if FAILS else 0
 

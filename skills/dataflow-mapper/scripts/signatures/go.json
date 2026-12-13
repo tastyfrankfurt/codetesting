@@ -32,7 +32,9 @@
     {"kind": "deserialise", "re": "\\bgob\\.NewDecoder\\(|\\byaml\\.Unmarshal\\("},
     {"kind": "credential-use", "re": "(?i:\\b(?:password|secret|apikey|token)\\s*:?=\\s*\"[^\"]{4,}\")"},
     {"kind": "http-request", "re": "\\bhttp\\.(?:Get|Post|PostForm|Head|NewRequest\\w*)\\(|\\b(?:client|c|httpClient)\\.(?:Get|Post|Do)\\(|\\bgrpc\\.(?:Dial|DialContext|NewClient)\\("},
-    {"kind": "socket-connect", "re": "\\bnet\\.(?:Dial|DialTimeout|DialTCP|DialUDP|LookupHost|LookupIP|LookupAddr|ResolveTCPAddr)\\(|\\btls\\.Dial\\("}
+    {"kind": "socket-connect", "re": "\\bnet\\.(?:Dial|DialTimeout|DialTCP|DialUDP|LookupHost|LookupIP|LookupAddr|ResolveTCPAddr)\\(|\\btls\\.Dial\\("},
+    {"kind": "lock-or-thread", "re": "^\\s*go\\s+(?:func\\b|[\\w.]+\\()|\\bsync\\.(?:Mutex|RWMutex|WaitGroup|Once|Map)\\b|\\.R?Lock\\(\\)|\\bsignal\\.Notify\\("},
+    {"kind": "credential-use", "re": "\\bjwt\\.(?:Parse|ParseWithClaims)\\(|\\.ParseUnverified\\(|\\bbcrypt\\.CompareHashAndPassword\\("}
   ],
   "sanitisers": [
     {"kind": "parameterise", "re": "\\.(?:Query|QueryRow|Exec)\\w*\\(\\s*\"[^\"]*(?:\\?|\\$\\d)[^\"]*\"\\s*,|\\bexec\\.Command\\(\\s*\"(?!sh\"|bash\"|cmd\")[^\"]+\"\\s*,"},

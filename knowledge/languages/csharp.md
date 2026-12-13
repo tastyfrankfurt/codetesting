@@ -34,6 +34,8 @@ mapped from Juliet's Java cases and .NET documentation, so review before trustin
 | crypto | `crypto-call` | `MD5.Create`, `SHA1.Create` for passwords, `DES`, `TripleDES`, `RC2`, `CipherMode.ECB`, `System.Random` for tokens |
 | deserialization | `deserialise` | `BinaryFormatter`, `NetDataContractSerializer`, `LosFormatter`, Json.NET `TypeNameHandling` other than `None` |
 | memory (unsafe) | `memory-copy` | `unsafe` blocks, `stackalloc`, `Marshal.Copy`, P/Invoke |
+| concurrency | `lock-or-thread` | Static fields and `Dictionary` in singleton services, `async void`, unobserved `Task.Run`, `new Thread` in request code |
+| auth-and-secrets | `credential-use` | `ReadJwtToken` (no validation), `TokenValidationParameters` with `Validate*` false, `PasswordSignInAsync(..., lockoutOnFailure: false)`, `[IgnoreAntiforgeryToken]` |
 | external-calls | `http-request`, `socket-connect` | `HttpClient.*Async`, `WebClient`, `WebRequest.Create`, `TcpClient.Connect`, `Dns.GetHostEntry` |
 
 ## Sanitisers
@@ -47,6 +49,8 @@ mapped from Juliet's Java cases and .NET documentation, so review before trustin
 | path-and-files | `Path.GetFullPath` then `StartsWith(base + separator)`, `Path.GetFileName` | `Path.Combine` alone (rooted `data` wins) |
 | crypto | `RandomNumberGenerator`, `Rfc2898DeriveBytes` with high iterations, `AesGcm` | `new Random()` |
 | deserialization | `System.Text.Json` without polymorphic type names | `SerializationBinder` with a blocklist |
+| concurrency | `lock`, `Interlocked`, `ConcurrentDictionary.GetOrAdd`, `Lazy<T>`, `BackgroundService` | `volatile` on a compound update |
+| auth-and-secrets | `ValidateToken` with key, algorithm, issuer, audience and lifetime checks, `lockoutOnFailure: true`, `[ValidateAntiForgeryToken]` | `ValidateLifetime = true` with `RequireExpirationTime = false` |
 
 ## Flow idioms
 

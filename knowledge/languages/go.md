@@ -32,6 +32,8 @@ Go documentation, so review before trusting.
 | numeric | `arithmetic` | `int32(x)`, `uint(x)` conversions, `make([]T, n)` with input `n`, silent wrap |
 | crypto | `crypto-call` | `crypto/md5`, `crypto/sha1` for passwords, `crypto/des`, `crypto/rc4`, `math/rand` for tokens |
 | memory (unsafe) | `memory-copy` | `unsafe.Pointer` arithmetic, cgo `C.memcpy`, `reflect.SliceHeader` |
+| concurrency | `lock-or-thread` | Package-level maps written in handlers (each request is a goroutine; concurrent map writes abort the process), `go` without bound or `WaitGroup.Add` first |
+| auth-and-secrets | `credential-use` | `jwt.ParseUnverified`, `jwt.Parse` with a key func that ignores `token.Method`, `==` on HMACs or API keys, `gorilla/sessions` with a literal key |
 | external-calls | `http-request`, `socket-connect` | `http.Get`, `http.Post`, `http.Client.Do`, `net.Dial`, `net.LookupHost`, `grpc.Dial` |
 
 ## Sanitisers
@@ -45,6 +47,8 @@ Go documentation, so review before trusting.
 | numeric | explicit bound checks before conversion, `math/bits` overflow helpers | relying on panics |
 | crypto | `crypto/rand`, `golang.org/x/crypto/bcrypt` or `argon2` | `math/rand` seeded with time |
 | external-calls | default `tls.Config` | `InsecureSkipVerify: true` |
+| concurrency | `sync.Mutex` held across check and act, `sync.Map`, `atomic`, channels, `errgroup` with a limit | A mutex taken for the read but not the write |
+| auth-and-secrets | `jwt.WithValidMethods`, `WithAudience`, `WithExpirationRequired`, `subtle.ConstantTimeCompare`, `hmac.Equal` | `bytes.Equal` on MACs |
 
 ## Flow idioms
 

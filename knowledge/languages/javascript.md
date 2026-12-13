@@ -34,6 +34,8 @@ browser documentation, so review before trusting.
 | path-and-files | `file-path` | `fs.*(path)`, `res.sendFile(path)`, `path.join(base, data)` without a check, archive extract |
 | crypto | `crypto-call` | `crypto.createHash("md5")` for passwords, `createCipheriv("des-...")`, `aes-*-ecb`, `Math.random` for tokens |
 | deserialization | `deserialise` | `node-serialize.unserialize`, `js-yaml` `load` with unsafe schema (old versions) |
+| concurrency | `lock-or-thread` | Module state changed across `await` in handlers, `SharedArrayBuffer` without `Atomics`, read-then-write on stored rows |
+| auth-and-secrets | `credential-use` | `jwt.decode` (no verify), `jwt.verify` without `algorithms`, `req.session.user = ...` without `regenerate`, `express-session` secret literals |
 | external-calls | `http-request`, `socket-connect` | `fetch`, `http.request`, `https.request`, `axios`, `got`, `node-fetch`, `net.connect`, `dns.lookup`, WebSocket clients |
 
 ## Sanitisers
@@ -46,6 +48,8 @@ browser documentation, so review before trusting.
 | prototype pollution | `Object.create(null)`, `Map`, key allowlist, `Object.hasOwn` checks | blocking only `__proto__` |
 | path-and-files | `path.resolve(base, data)` then `startsWith(base + path.sep)` | `path.normalize` alone |
 | crypto | `crypto.randomBytes`, `crypto.scrypt`, `bcrypt`, AES-GCM | `Math.random().toString(36)` |
+| concurrency | Per-request state, `Atomics`, conditional DB updates, async mutex libraries | A boolean `busy` flag checked before an `await` |
+| auth-and-secrets | `jwt.verify(t, key, { algorithms, audience })`, `jose` `jwtVerify`, `req.session.regenerate`, `crypto.timingSafeEqual` | `===` on HMAC strings |
 
 ## Flow idioms
 

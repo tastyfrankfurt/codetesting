@@ -29,7 +29,9 @@
     {"kind": "file-path", "re": "(?<![\\w.>])(?:fopen|_wfopen|open|_open|remove|rename|unlink|tmpnam|mktemp|access|chmod)\\s*\\(|\\bCreateFile\\w*\\("},
     {"kind": "crypto-call", "re": "\\bCALG_(?:MD5|SHA1|DES|RC4|RC2)\\b|\\bEVP_(?:des|rc4|md5|sha1)\\w*|_ecb\\b|\\bMD5_Init\\b"},
     {"kind": "http-request", "re": "\\bcurl_easy_(?:setopt|perform)\\(|\\bWinHttp\\w+\\(|\\bInternetOpenUrl\\w*\\(|\\bHttpSendRequest\\w*\\("},
-    {"kind": "socket-connect", "re": "(?<![\\w.>])(?:connect|WSAConnect|sendto)\\s*\\(|\\b(?:getaddrinfo|gethostbyname)\\s*\\("}
+    {"kind": "socket-connect", "re": "(?<![\\w.>])(?:connect|WSAConnect|sendto)\\s*\\(|\\b(?:getaddrinfo|gethostbyname)\\s*\\("},
+    {"kind": "lock-or-thread", "re": "\\b(?:pthread_(?:create|mutex_lock|mutex_unlock|detach|join)|signal|sigaction|EnterCriticalSection|CreateThread|_beginthreadex)\\s*\\(|\\bstd::(?:thread|jthread|mutex|async)\\b"},
+    {"kind": "credential-use", "re": "\\bjwt_decode\\s*\\(|\\bpam_authenticate\\s*\\(|\\bLogonUser\\w*\\s*\\(|(?i:\\b(?:password|secret|apikey)\\s*=\\s*\\\"[^\\\"]{4,}\\\")"}
   ],
   "sanitisers": [
     {"kind": "length-check", "re": "\\b(?:strlen|wcslen|sizeof)\\b[^;]*[<>]=?|[<>]=?[^;]*\\bsizeof\\b"},

@@ -34,6 +34,8 @@ sink kinds using Python documentation and common practice, so review before trus
 | crypto | `crypto-call` | `hashlib.md5` or `sha1` for passwords, `random` for tokens, `Crypto.Cipher.DES`, `AES.MODE_ECB` |
 | deserialization | `deserialise` | `pickle.loads`, `yaml.load` without `SafeLoader`, `jsonpickle.decode` |
 | memory (native) | `memory-copy` | `ctypes.memmove`, `ctypes.create_string_buffer` misuse, C extensions |
+| concurrency | `lock-or-thread` | Module globals updated by threads or across `await`, `signal.signal` handlers doing real work, `threading.Thread(target=f())` |
+| auth-and-secrets | `credential-use` | `jwt.decode(..., options={"verify_signature": False})`, `get_unverified_claims`, `@csrf_exempt`, `app.secret_key = "dev"`, identity headers trusted from any caller |
 | external-calls | `http-request`, `socket-connect` | `requests.*`, `httpx.*`, `urllib.request.urlopen`, `http.client`, `socket.connect`, `aiohttp`, `smtplib`, `ftplib` |
 
 ## Sanitisers
@@ -46,6 +48,8 @@ sink kinds using Python documentation and common practice, so review before trus
 | path-and-files | `Path(base, data).resolve()` then `is_relative_to(base)`, `werkzeug.utils.secure_filename` | `os.path.join` alone (absolute `data` wins) |
 | crypto | `secrets` module, `hashlib.scrypt`, `bcrypt`, `argon2` | `random.choice` for tokens |
 | deserialization | `json`, `yaml.safe_load` | `pickle` with a "trusted" comment |
+| concurrency | `threading.Lock` or `asyncio.Lock` around check and act, `queue.Queue`, `SELECT ... FOR UPDATE` | The GIL (it does not make `x += 1` sequences atomic) |
+| auth-and-secrets | `jwt.decode(t, key, algorithms=[...], audience=...)`, Django `login()`, `CsrfViewMiddleware`, `hmac.compare_digest` | `==` on tokens, `algorithms` read from the token |
 
 ## Flow idioms
 

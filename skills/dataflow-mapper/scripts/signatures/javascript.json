@@ -37,7 +37,9 @@
     {"kind": "log-write", "re": "\\blogger\\.(?:info|warn|error|debug|log)\\("},
     {"kind": "reflection", "re": "\\[\\s*(?:req|key|name|prop)\\w*\\s*\\]\\s*\\("},
     {"kind": "http-request", "re": "(?<![\\w.])fetch\\(|\\baxios(?:\\.\\w+)?\\(|\\bgot(?:\\.\\w+)?\\(|\\bhttps?\\.(?:request|get)\\(|\\bnew\\s+WebSocket\\(|\\bXMLHttpRequest\\b|\\bsendBeacon\\(|\\bnew\\s+EventSource\\("},
-    {"kind": "socket-connect", "re": "\\bnet\\.(?:connect|createConnection)\\(|\\bdns\\.(?:lookup|resolve\\w*)\\(|\\btls\\.connect\\(|\\bdgram\\.createSocket\\("}
+    {"kind": "socket-connect", "re": "\\bnet\\.(?:connect|createConnection)\\(|\\bdns\\.(?:lookup|resolve\\w*)\\(|\\btls\\.connect\\(|\\bdgram\\.createSocket\\("},
+    {"kind": "lock-or-thread", "re": "\\bnew\\s+(?:Worker|SharedArrayBuffer)\\(|\\bAtomics\\.\\w+\\(|\\bprocess\\.on\\(\\s*['\\\"]SIG\\w+"},
+    {"kind": "credential-use", "re": "\\bjwt\\.(?:decode|verify)\\(|\\bjwtVerify\\(|\\bbcrypt\\.compare\\w*\\(|\\breq\\.session\\.\\w+\\s*=\\s*\\w"}
   ],
   "sanitisers": [
     {"kind": "parameterise", "re": "\\.query\\(\\s*['\"`][^'\"`]*(?:\\$\\d|\\?)[^'\"`]*['\"`]\\s*,|\\b(?:execFile|spawn)\\(\\s*['\"][^'\"]+['\"]\\s*,\\s*\\["},

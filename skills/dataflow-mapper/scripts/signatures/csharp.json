@@ -35,7 +35,9 @@
     {"kind": "deserialise", "re": "\\b(?:BinaryFormatter|NetDataContractSerializer|LosFormatter|SoapFormatter|ObjectStateFormatter)\\b|\\bTypeNameHandling\\.(?:All|Auto|Objects|Arrays)\\b"},
     {"kind": "memory-copy", "re": "\\bunsafe\\s*\\{|\\bstackalloc\\b|\\bMarshal\\.Copy\\(|\\[DllImport\\("},
     {"kind": "http-request", "re": "\\bnew\\s+HttpClient\\(|\\.(?:GetAsync|PostAsync|PutAsync|DeleteAsync|SendAsync|GetStringAsync|GetByteArrayAsync|GetStreamAsync)\\(|\\bnew\\s+WebClient\\(|\\bWebRequest\\.Create\\w*\\(|\\.Download(?:String|Data|File)\\w*\\("},
-    {"kind": "socket-connect", "re": "\\bnew\\s+TcpClient\\(|\\.Connect(?:Async)?\\(|\\bDns\\.(?:GetHostEntry|GetHostAddresses|Resolve)\\w*\\(|\\bnew\\s+Socket\\("}
+    {"kind": "socket-connect", "re": "\\bnew\\s+TcpClient\\(|\\.Connect(?:Async)?\\(|\\bDns\\.(?:GetHostEntry|GetHostAddresses|Resolve)\\w*\\(|\\bnew\\s+Socket\\("},
+    {"kind": "lock-or-thread", "re": "\\block\\s*\\(|\\bMonitor\\.(?:Enter|Exit)\\(|\\bnew\\s+(?:Thread|Mutex|SemaphoreSlim)\\(|\\bTask\\.Run\\(|\\basync\\s+void\\b|\\bInterlocked\\.\\w+\\(|\\bPosixSignalRegistration\\.Create\\("},
+    {"kind": "credential-use", "re": "\\.ReadJwtToken\\(|\\.ValidateToken\\(|\\bnew\\s+TokenValidationParameters\\b|\\.PasswordSignInAsync\\(|\\.VerifyHashedPassword\\("}
   ],
   "sanitisers": [
     {"kind": "parameterise", "re": "\\.Parameters\\.(?:Add|AddWithValue)\\w*\\(|\\bFromSqlInterpolated\\(|\\bnew\\s+SqlParameter\\(|\\.ArgumentList\\.Add\\("},

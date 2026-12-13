@@ -36,6 +36,8 @@ Safe Rust removes most of the memory families. They come back inside `unsafe` an
 | resource-and-errors | panic | `unwrap()`, `expect()`, indexing `v[i]`, `slice[a..b]`, integer division by zero on input. Denial of service when reachable from input |
 | crypto | `crypto-call` | `md5`, `sha1` crates for passwords, `des` or `rc4` crates, ECB block modes, non-crypto RNG for tokens |
 | deserialization | `deserialise` | Large or deeply nested input to `serde` without limits, `bincode` with no size limit |
+| concurrency | `lock-or-thread` | `static mut` in `unsafe`, logic races between two `Mutex` sections, raw `libc::signal` handlers that allocate |
+| auth-and-secrets | `credential-use` | `dangerous_insecure_decode`, `insecure_disable_signature_validation`, `Validation` with `validate_exp = false`, session stores with a literal key |
 | external-calls | `http-request`, `socket-connect` | `reqwest::get`, `reqwest::Client::*`, `hyper::Client` or `hyper_util` client `request`, `ureq`, `TcpStream::connect`, `tokio::net::TcpStream::connect`, `ToSocketAddrs` DNS |
 
 ## Sanitisers
@@ -50,6 +52,8 @@ Safe Rust removes most of the memory families. They come back inside `unsafe` an
 | panic | `?`, `match`, `get()`, `ok_or` | `unwrap` with a comment saying it cannot fail, unverified |
 | crypto | `rand::rngs::OsRng`, `argon2`, `bcrypt`, `ring` or `aes-gcm` | `SmallRng` for tokens |
 | external-calls | default rustls or native-tls config | `danger_accept_invalid_certs(true)`, custom verifier that accepts all |
+| concurrency | Atomics, one `Mutex` guard across check and act, `OnceLock`, `signal_hook::flag` | `unsafe impl Sync` on a type with interior mutability |
+| auth-and-secrets | `decode` with `DecodingKey` and `Validation::new(alg)` plus `set_audience`, `subtle::ConstantTimeEq` | `==` on MAC bytes |
 
 ## Flow idioms
 

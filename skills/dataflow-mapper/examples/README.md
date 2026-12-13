@@ -59,3 +59,14 @@ resource-and-errors, access-control, deserialization, concurrency and auth-and-s
 (11 flows); the map's notes record the structural cases no sink kind fits (the coupon
 race, the webhook check, routes without decorators). The hunter run is in
 `skills/hunt-orchestrator/examples/portal-app/`.
+
+## Third sample: relay-app
+
+`relay-app/` (seven files, one per language: C, Java, C#, Go, JS, Rust, Python) plants
+bad and good twins for concurrency and auth-and-secrets: signal handler races and
+non-reentrant calls, unlocked counters, double-checked locking, `run()` for `start()`, a
+check-then-act on a shared Go map, JWTs decoded without verification, a spoofable
+identity header, an unthrottled login, session fixation and a sample session secret.
+`relay-app-dataflow.json` is the confirmed map (8 flows); its notes record the cases no
+sink kind fits. The seed is not saved: `test_relay.py` re-seeds the app and checks every
+planted line is marked. The hunter run is in `skills/hunt-orchestrator/examples/relay-app/`.

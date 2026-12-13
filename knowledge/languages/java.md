@@ -34,6 +34,8 @@ from general knowledge and marked (fw).
 | crypto | `crypto-call` | `Cipher.getInstance("DES" or ".../ECB/...")`, `MessageDigest.getInstance("MD5")`, `new Random()` for tokens, `SecureRandom.setSeed(const)` |
 | crypto | `credential-use` | `DriverManager.getConnection(url, user, literal)`, `PasswordAuthentication` |
 | deserialization | `deserialise` | `ObjectInputStream.readObject`, `XMLDecoder.readObject`, Jackson default typing, SnakeYAML `load` |
+| concurrency | `lock-or-thread` | Static or servlet fields written per request, double-checked locking without `volatile`, `thread.run()`, `new Thread` in servlets |
+| auth-and-secrets | `credential-use` | `JWT.decode` (no verify), `parseUnsecured`, `csrf().disable()`, `request.getSession()` kept across login, custom filters setting `SecurityContextHolder` |
 | external-calls | `http-request`, `socket-connect` | `URL.openConnection`, `openStream`, `HttpClient.send`, `new Socket(host, port)`, `InitialContext.lookup(url)` |
 
 ## Sanitisers
@@ -46,6 +48,8 @@ from general knowledge and marked (fw).
 | numeric | `Math.addExact`, `multiplyExact`, range checks | checking after the operation |
 | path-and-files | `getCanonicalPath()` or `toRealPath()` then `startsWith(base + separator)` | `startsWith` on the raw path |
 | deserialization | `ObjectInputFilter`, look-ahead allowlist, no native serialisation | catching `ClassCastException` after `readObject` |
+| concurrency | `synchronized`, `volatile` DCL field, holder idiom, `ConcurrentHashMap`, `AtomicInteger`, managed executors | `Collections.synchronizedMap` with check-then-act outside the lock |
+| auth-and-secrets | `JWT.require(alg).build().verify`, jjwt `verifyWith(key)`, `changeSessionId()`, `PasswordEncoder.matches` | Checking `alg` from the token header |
 
 ## Flow idioms
 

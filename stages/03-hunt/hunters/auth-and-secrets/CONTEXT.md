@@ -1,8 +1,8 @@
 # Hunter: Authentication and Secrets
 
-How the program proves who a caller is: improper authentication and alternate paths (CWE-287, 288, 290), brute force and weak or default credentials (307, 521, 1391), user enumeration (204), unverified change and weak recovery (620, 640), session fixation, expiry and CSRF (384, 613, 352), and token verification and replay (347, 345, 294). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+How the program proves who a caller is: improper authentication and alternate paths (CWE-287, 288, 290), brute force and weak or default credentials (307, 521, 1391), user enumeration (204), unverified change and weak recovery (620, 640), session fixation, expiry and CSRF (384, 613, 352), token verification and replay (347, 345, 294), skippable MFA (308), and single sign-on callbacks (346, 303). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
-Paths are relative to the repository root. The CWE grouping awaits human review; this family was added to reach about 16 and awaits confirmation.
+Paths are relative to the repository root. The CWE grouping awaits human review; the family itself is confirmed.
 
 ## Inputs
 
@@ -38,7 +38,7 @@ goodG2B: the code path is not an authentication decision (a public page, a displ
 ## Process
 
 1. Run hunter-kit steps 1 to 4, applying the Family checks at steps 3 and 4.
-2. Step 5 sweep: login and token handlers, `secret_key` and session settings, `jwt.decode` and verify calls, CSRF exemptions and reset-token code in the files the worklist touches and the settings they import.
+2. Step 5 sweep: login and token handlers, `secret_key` and session settings, token decode and verify calls (`jwt.decode`, `ParseUnverified`, `ReadJwtToken`, `dangerous_insecure_decode`), identity headers, OAuth and SAML callbacks, CSRF exemptions and reset-token code in the files the worklist touches and the settings they import.
 3. Write `stages/03-hunt/output/auth-and-secrets-candidates.json` with id prefix `auth`, then run the validator.
 
 ## Audit

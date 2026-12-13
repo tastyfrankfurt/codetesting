@@ -46,13 +46,13 @@ decided per family, not per source.
 | `deref` | dereference of a pointer or reference | memory-lifetime |
 | `arithmetic` | add, subtract, multiply, cast, divide | numeric |
 | `crypto-call` | cipher, hash, key, random for security | crypto-and-secrets |
-| `credential-use` | password or key passed to an auth API | crypto-and-secrets |
+| `credential-use` | password, key or token passed to an auth API; token decode or verify; session login | crypto-and-secrets, auth-and-secrets |
 | `deserialise` | decode bytes into objects | deserialization |
 | `reflection` | load a class or call a method by name | injection (470) |
 | `http-request` | outbound HTTP or HTTPS call | external-calls |
 | `socket-connect` | outbound TCP, UDP or DNS | external-calls |
 | `download-exec` | fetch code or data and run or load it | external-calls, malicious-code |
-| `lock-or-thread` | lock, unlock, thread start | resource-and-errors, concurrency |
+| `lock-or-thread` | lock, unlock, thread start, signal handler registration, shared static | resource-and-errors, concurrency |
 
 ## Sanitiser kinds
 

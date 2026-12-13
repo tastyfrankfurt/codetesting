@@ -32,7 +32,9 @@
     {"kind": "credential-use", "re": "(?i:\\b(?:password|secret|api_key|token)\\s*[:=]\\s*\"[^\"]{4,}\")"},
     {"kind": "deserialise", "re": "\\bbincode::deserialize\\(|\\bserde_yaml::from_\\w+\\("},
     {"kind": "http-request", "re": "\\breqwest::(?:get|Client|blocking)\\b|\\bureq::(?:get|post|request|agent)\\b|\\bhyper::Client\\b|\\bClient::builder\\(\\)"},
-    {"kind": "socket-connect", "re": "\\bTcpStream::connect\\(|\\bUdpSocket::bind\\(|\\.to_socket_addrs\\(|\\blookup_host\\("}
+    {"kind": "socket-connect", "re": "\\bTcpStream::connect\\(|\\bUdpSocket::bind\\(|\\.to_socket_addrs\\(|\\blookup_host\\("},
+    {"kind": "lock-or-thread", "re": "\\bstatic\\s+mut\\b|\\bthread::spawn\\(|\\b(?:Mutex|RwLock)::new\\(|\\bAtomic\\w+::new\\(|\\bsignal_hook::|\\blibc::signal\\("},
+    {"kind": "credential-use", "re": "\\bdangerous_insecure_decode\\w*(?:::<[^>]*>)?\\(|\\binsecure_disable_signature_validation\\(|\\bdecode::<|\\bValidation::new\\(|\\bbcrypt::verify\\(|\\.verify_password\\("}
   ],
   "sanitisers": [
     {"kind": "parameterise", "re": "\\.bind\\(|\\bquery(?:_as)?!\\(|\\bCommand::new\\(\\s*\"(?!sh\"|bash\"|cmd\")[^\"]+\"\\s*\\)"},

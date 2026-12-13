@@ -18,11 +18,11 @@
   "deref": ["CWE-476", "CWE-416"],
   "arithmetic": ["CWE-190", "CWE-191", "CWE-369", "CWE-197"],
   "crypto-call": ["CWE-327", "CWE-328", "CWE-338"],
-  "credential-use": ["CWE-259", "CWE-798"],
+  "credential-use": ["CWE-259", "CWE-798", "CWE-347", "CWE-1391"],
   "deserialise": ["CWE-502"],
   "reflection": ["CWE-470"],
   "http-request": ["CWE-918", "CWE-319"],
   "socket-connect": ["CWE-918", "CWE-319"],
   "download-exec": ["CWE-494", "CWE-829", "CWE-506"],
-  "lock-or-thread": ["CWE-667", "CWE-833", "CWE-362"]
+  "lock-or-thread": ["CWE-667", "CWE-833", "CWE-362", "CWE-364"]
 }

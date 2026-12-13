@@ -33,7 +33,7 @@ adding a family. The grouping is a proposal awaiting human review (Research Chec
 | `resource-and-errors/` | resource-and-errors | 252, 253, 390, 391, 396, 397, 248 (J), 755, 617, 400, 770, 789, 606, 674, 834, 835, 1333, 404, 459, 772, 775, 667, 764, 765, 832, 833 (J) |
 | `concurrency/` | concurrency | 362, 366, 364, 479, 663, 828, 543 (J), 567 (J), 609 (J), 572 (J), 383 (J), 820, 821, 367 |
 | `access-control/` | access-control | 284, 285, 306, 862, 863, 639, 566 (J), 250, 266, 269, 271, 272, 273, 732 |
-| `auth-and-secrets/` | auth-and-secrets | 287, 288, 290, 307, 521, 1391, 204, 620, 640, 384, 613, 352, 347, 345, 294 |
+| `auth-and-secrets/` | auth-and-secrets | 287, 288, 290, 307, 308, 521, 1391, 204, 620, 640, 384, 613, 352, 347, 345, 294, 346, 303 |
 | `deserialization/` | deserialization | 502, 499 (J), 498 (J), 470 (J) when driven by data, 915, 1321, 611, 776 |
 | `dead-code/` | dead-code (existing hunter) | 561, 563, 570, 571, 398, 478, 481, 482, 483, 484, 480, 467, 468, 469 |
 | `malicious-code/` | malicious-code (existing hunter) | 506, 510, 511, 912, 507 |
@@ -64,7 +64,7 @@ the table now has a knowledge folder.
 |----------|----------|
 | 1 (first pass) | injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls |
 | 2 (second pass) | web-output, info-exposure, resource-and-errors, access-control, deserialization |
-| 3 (added) | concurrency, auth-and-secrets. Suggested to reach about 16 families; awaiting human confirmation |
+| 3 (added) | concurrency, auth-and-secrets. Confirmed by the user on 2026-12-13 and brought to the same standard (language rows, mapper signatures, relay-app twins) |
 
 CWE-566 moved from web-output to access-control in the second pass: it is an
 authorisation flaw that only happens to use SQL, and access-control owns `objects.md`.
