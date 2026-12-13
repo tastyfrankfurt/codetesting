@@ -1,0 +1,87 @@
+{
+ "target": "portal-app",
+ "languages": [
+   "python"
+ ],
+ "entry_points": [
+   {"id": "ep-1", "file": "app.py", "line": 22, "function": "search", "kind": "http-route"},
+   {"id": "ep-2", "file": "app.py", "line": 28, "function": "search_safe", "kind": "http-route"},
+   {"id": "ep-3", "file": "app.py", "line": 34, "function": "go", "kind": "http-route"},
+   {"id": "ep-4", "file": "app.py", "line": 39, "function": "go_safe", "kind": "http-route"},
+   {"id": "ep-5", "file": "app.py", "line": 47, "function": "login", "kind": "http-route"},
+   {"id": "ep-6", "file": "app.py", "line": 61, "function": "order", "kind": "http-route"},
+   {"id": "ep-7", "file": "app.py", "line": 67, "function": "order_safe", "kind": "http-route"},
+   {"id": "ep-8", "file": "app.py", "line": 75, "function": "admin_purge", "kind": "http-route"},
+   {"id": "ep-9", "file": "app.py", "line": 83, "function": "admin_report", "kind": "http-route"},
+   {"id": "ep-10", "file": "app.py", "line": 89, "function": "import_prefs", "kind": "http-route"},
+   {"id": "ep-11", "file": "app.py", "line": 96, "function": "import_prefs_safe", "kind": "http-route"},
+   {"id": "ep-12", "file": "app.py", "line": 103, "function": "redeem", "kind": "http-route"},
+   {"id": "ep-13", "file": "app.py", "line": 109, "function": "redeem_safe", "kind": "http-route"},
+   {"id": "ep-14", "file": "app.py", "line": 115, "function": "export", "kind": "http-route"},
+   {"id": "ep-15", "file": "app.py", "line": 123, "function": "export_safe", "kind": "http-route"},
+   {"id": "ep-16", "file": "app.py", "line": 130, "function": "webhook", "kind": "http-route"},
+   {"id": "ep-17", "file": "app.py", "line": 137, "function": "<module>", "kind": "cli"}
+ ],
+ "sources": [
+   {"id": "src-1", "kind": "http-input", "file": "app.py", "line": 23, "function": "search", "expr": "q = request.args.get(\"q\", \"\")", "cwe_hints": ["CWE-113", "CWE-209", "CWE-601", "CWE-79"]},
+   {"id": "src-2", "kind": "http-input", "file": "app.py", "line": 29, "function": "search_safe", "expr": "q = request.args.get(\"q\", \"\")", "cwe_hints": ["CWE-113", "CWE-209", "CWE-601", "CWE-79"]},
+   {"id": "src-3", "kind": "http-input", "file": "app.py", "line": 35, "function": "go", "expr": "return redirect(request.args.get(\"next\", \"/\"))", "cwe_hints": ["CWE-113", "CWE-209", "CWE-601", "CWE-79"]},
+   {"id": "src-4", "kind": "http-input", "file": "app.py", "line": 40, "function": "go_safe", "expr": "target = request.args.get(\"next\", \"/\")", "cwe_hints": ["CWE-113", "CWE-209", "CWE-601", "CWE-79"]},
+   {"id": "src-5", "kind": "http-input", "file": "app.py", "line": 48, "function": "login", "expr": "user = request.form.get(\"user\", \"\")", "cwe_hints": ["CWE-113", "CWE-209", "CWE-601", "CWE-79"]},
+   {"id": "src-6", "kind": "http-input", "file": "app.py", "line": 49, "function": "login", "expr": "password = request.form.get(\"password\", \"\")", "cwe_hints": ["CWE-117", "CWE-532"]},
+   {"id": "src-7", "kind": "deserialised", "file": "app.py", "line": 90, "function": "import_prefs", "expr": "prefs = pickle.loads(base64.b64decode(request.get_data()))", "cwe_hints": []},
+   {"id": "src-8", "kind": "http-input", "file": "app.py", "line": 104, "function": "redeem", "expr": "return json.dumps(coupons.redeem(request.form.get(\"code\", \"\"), session[\"uid\"]))", "cwe_hints": []},
+   {"id": "src-9", "kind": "http-input", "file": "app.py", "line": 110, "function": "redeem_safe", "expr": "return json.dumps(coupons.redeem_locked(request.form.get(\"code\", \"\"), session[\"uid\"]))", "cwe_hints": []},
+   {"id": "src-10", "kind": "http-input", "file": "app.py", "line": 116, "function": "export", "expr": "rows = int(request.args.get(\"rows\", \"10\"))", "cwe_hints": ["CWE-190", "CWE-789"]},
+   {"id": "src-11", "kind": "http-input", "file": "app.py", "line": 124, "function": "export_safe", "expr": "rows = min(int(request.args.get(\"rows\", \"10\")), 500)", "cwe_hints": ["CWE-190", "CWE-789"]},
+   {"id": "src-12", "kind": "http-input", "file": "app.py", "line": 131, "function": "webhook", "expr": "if not auth.verify_webhook(request.get_data(), request.headers.get(\"X-Sig\", \"\"), b\"k\"):", "cwe_hints": []},
+   {"id": "src-18", "kind": "http-input", "file": "app.py", "line": 61, "function": "order", "expr": "order_id path parameter of /orders/<int:order_id>", "cwe_hints": ["CWE-639", "CWE-89"]},
+   {"id": "src-19", "kind": "http-input", "file": "app.py", "line": 67, "function": "order_safe", "expr": "order_id path parameter of /orders/safe/<int:order_id>", "cwe_hints": ["CWE-639", "CWE-89"]},
+   {"id": "src-20", "kind": "http-input", "file": "app.py", "line": 90, "function": "import_prefs", "expr": "request.get_data()", "cwe_hints": ["CWE-502"]}
+ ],
+ "sinks": [
+   {"id": "snk-1", "kind": "credential-use", "file": "app.py", "line": 16, "function": "<module>", "expr": "app.secret_key = \"dev\"", "cwe_hints": ["CWE-259", "CWE-798"]},
+   {"id": "snk-2", "kind": "http-response", "file": "app.py", "line": 24, "function": "search", "expr": "return make_response(\"<h1>Results for \" + q + \"</h1>\")", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
+   {"id": "snk-3", "kind": "http-response", "file": "app.py", "line": 30, "function": "search_safe", "expr": "return make_response(\"<h1>Results for \" + str(escape(q)) + \"</h1>\")", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
+   {"id": "snk-4", "kind": "http-response", "file": "app.py", "line": 35, "function": "go", "expr": "return redirect(request.args.get(\"next\", \"/\"))", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
+   {"id": "snk-5", "kind": "http-response", "file": "app.py", "line": 43, "function": "go_safe", "expr": "return redirect(target)", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
+   {"id": "snk-6", "kind": "log-write", "file": "app.py", "line": 50, "function": "login", "expr": "log.info(\"login attempt user=%s password=%s\", user, password)", "cwe_hints": ["CWE-117", "CWE-532"]},
+   {"id": "snk-7", "kind": "http-response", "file": "app.py", "line": 54, "function": "login", "expr": "return make_response(\"login failed: \" + repr(exc), 500)", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
+   {"id": "snk-9", "kind": "deserialise", "file": "app.py", "line": 90, "function": "import_prefs", "expr": "prefs = pickle.loads(base64.b64decode(request.get_data()))", "cwe_hints": ["CWE-502"]},
+   {"id": "snk-10", "kind": "allocation", "file": "app.py", "line": 117, "function": "export", "expr": "buf = bytearray(rows * 1024)", "cwe_hints": ["CWE-789", "CWE-190"]},
+   {"id": "snk-12", "kind": "allocation", "file": "app.py", "line": 125, "function": "export_safe", "expr": "buf = bytearray(rows * 1024)", "cwe_hints": ["CWE-789", "CWE-190"]},
+   {"id": "snk-14", "kind": "lock-or-thread", "file": "coupons.py", "line": 5, "function": "<module>", "expr": "LOCK = threading.Lock()", "cwe_hints": ["CWE-667", "CWE-833", "CWE-362"]},
+   {"id": "snk-17", "kind": "sql-query", "file": "store.py", "line": 20, "function": "get_order", "expr": "return db().execute(\"SELECT * FROM orders WHERE id = ?\", (order_id,)).fetchone()", "cwe_hints": ["CWE-89", "CWE-639"]},
+   {"id": "snk-18", "kind": "sql-query", "file": "store.py", "line": 25, "function": "get_order_for", "expr": "return db().execute(sql, (order_id, uid)).fetchone()", "cwe_hints": ["CWE-89", "CWE-639"]}
+ ],
+ "sanitisers": [
+   {"id": "san-1", "kind": "encode", "file": "app.py", "line": 30, "function": "search_safe", "expr": "return make_response(\"<h1>Results for \" + str(escape(q)) + \"</h1>\")", "cwe_hints": []},
+   {"id": "san-2", "kind": "allowlist", "file": "app.py", "line": 41, "function": "go_safe", "expr": "if urlparse(target).netloc not in ALLOWED_HOSTS:", "cwe_hints": []},
+   {"id": "san-4", "kind": "range-check", "file": "app.py", "line": 124, "function": "export_safe", "expr": "rows = min(int(request.args.get(\"rows\", \"10\")), 500)", "cwe_hints": []},
+   {"id": "san-9", "kind": "parameterise", "file": "store.py", "line": 20, "function": "get_order", "expr": "return db().execute(\"SELECT * FROM orders WHERE id = ?\", (order_id,)).fetchone()", "cwe_hints": []},
+   {"id": "san-10", "kind": "parameterise", "file": "store.py", "line": 25, "function": "get_order_for", "expr": "db().execute(sql, (order_id, uid))", "cwe_hints": []}
+ ],
+ "flows": [
+   {"id": "flow-1", "source": "src-1", "sink": "snk-2", "sanitisers": [], "path": [{"file": "app.py", "line": 23}, {"file": "app.py", "line": 24}], "pattern": "direct", "confidence": "high", "notes": ["q concatenated into an HTML string"]},
+   {"id": "flow-2", "source": "src-2", "sink": "snk-3", "sanitisers": ["san-1"], "path": [{"file": "app.py", "line": 29}, {"file": "app.py", "line": 30}], "pattern": "direct", "confidence": "high"},
+   {"id": "flow-3", "source": "src-3", "sink": "snk-4", "sanitisers": [], "path": [{"file": "app.py", "line": 35}], "pattern": "direct", "confidence": "high"},
+   {"id": "flow-4", "source": "src-4", "sink": "snk-5", "sanitisers": ["san-2"], "path": [{"file": "app.py", "line": 40}, {"file": "app.py", "line": 41}, {"file": "app.py", "line": 42}, {"file": "app.py", "line": 43}], "pattern": "direct", "confidence": "high", "notes": ["target replaced with / when its host is not allowed"]},
+   {"id": "flow-5", "source": "src-6", "sink": "snk-6", "sanitisers": [], "path": [{"file": "app.py", "line": 49}, {"file": "app.py", "line": 50}], "pattern": "direct", "confidence": "high"},
+   {"id": "flow-6", "source": "src-5", "sink": "snk-7", "sanitisers": [], "path": [{"file": "app.py", "line": 48}, {"file": "app.py", "line": 52}, {"file": "auth.py", "line": 14}, {"file": "auth.py", "line": 17}, {"file": "app.py", "line": 53}, {"file": "app.py", "line": 54}], "pattern": "cross-file", "confidence": "high", "notes": ["user placed in exception text by check_login, returned through repr(exc)"]},
+   {"id": "flow-7", "source": "src-20", "sink": "snk-9", "sanitisers": [], "path": [{"file": "app.py", "line": 90}], "pattern": "direct", "confidence": "high", "notes": ["request body base64-decoded then unpickled"]},
+   {"id": "flow-8", "source": "src-18", "sink": "snk-17", "sanitisers": ["san-9"], "path": [{"file": "app.py", "line": 61}, {"file": "app.py", "line": 62}, {"file": "store.py", "line": 20}], "pattern": "cross-file", "confidence": "high", "notes": ["order_id bound as a parameter; query has no owner condition"]},
+   {"id": "flow-9", "source": "src-19", "sink": "snk-18", "sanitisers": ["san-10"], "path": [{"file": "app.py", "line": 67}, {"file": "app.py", "line": 68}, {"file": "store.py", "line": 24}, {"file": "store.py", "line": 25}], "pattern": "cross-file", "confidence": "high", "notes": ["order_id and session uid both bound"]},
+   {"id": "flow-10", "source": "src-10", "sink": "snk-10", "sanitisers": [], "path": [{"file": "app.py", "line": 116}, {"file": "app.py", "line": 117}], "pattern": "direct", "confidence": "high", "notes": ["int() rejects syntax but sets no bound; rejected as a sanitiser for allocation"]},
+   {"id": "flow-11", "source": "src-11", "sink": "snk-12", "sanitisers": ["san-4"], "path": [{"file": "app.py", "line": 124}, {"file": "app.py", "line": 125}], "pattern": "direct", "confidence": "high"}
+ ],
+ "external_calls": [],
+ "unreached": [],
+ "notes": [
+   "db-read candidates in store.py dropped: no table writer from user input is in scope.",
+   "src-8 and src-9 (coupon code) reach coupons.redeem and coupons.redeem_locked, which read and write module-level USED. No sink kind fits; the app runs with threaded=True (app.py:138). snk-14 is the lock redeem_locked uses.",
+   "src-12 (webhook body and X-Sig header) reaches auth.verify_webhook (auth.py:21), whose result gates store.purge_orders (app.py:133). No sink kind fits.",
+   "snk-1 app.secret_key literal signs Flask session cookies.",
+   "Most routes carry @auth.login_required; admin_purge (app.py:75) and webhook (app.py:130) do not.",
+   "make_response(bytes(buf)) at app.py:118 and 126 and redirect('/orders') at app.py:56 dropped as http-response sinks: no input reaches them."
+ ]
+}
