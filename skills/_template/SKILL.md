@@ -29,7 +29,7 @@ One or two sentences. Name the stage or hunter that calls this skill.
 
 | File | Section | Why |
 |------|---------|-----|
-| `knowledge/cwe/<family>.md` | Sinks, Sanitisers | What to look for |
+| `knowledge/cwe/<family>/index.md`, then the sub-files it lists | Sinks, Sanitisers | What to look for |
 
 ## Output
 

@@ -20,7 +20,7 @@ its documentation and sample cases to understand intent.
    cross-file, via-container, via-global, guarded-by-constant) with a one-line description each.
 3. Propose CWE families that group well for hunters (for example injection, memory safety,
    numeric errors, crypto and secrets, resource handling). Note which CWEs fall in each.
-4. For each family, study sample cases and draft `knowledge/cwe/<family>.md` using the
+4. For each family, study sample cases and draft `knowledge/cwe/<family>/` (an `index.md` plus sub-files) using the
    standard headings.
 5. Write `knowledge/juliet/flow-patterns.md` and `knowledge/juliet/test-case-anatomy.md`.
 6. Update the Status table in `knowledge/CONTEXT.md`.

@@ -3,7 +3,9 @@
 How the lead agent runs hunters as subagents. Harness: {{AGENT_HARNESS}}.
 
 The protocol is harness-neutral. A harness only needs to start an agent with a prompt,
-let it read files, and collect what it writes.
+let it read files, and collect what it writes. `skills/hunt-orchestrator/` automates the
+plan, the brief and the collection, and `rules/fan-out.md` there covers harnesses with no
+subagents.
 
 ## Briefing a hunter
 
@@ -21,7 +23,8 @@ Inputs table decides what it loads. This keeps each subagent's context small and
 
 - Stay inside your focus area. If you notice something outside it, add it to `notes`
   in your output file instead of investigating.
-- Write findings in the candidate shape in `finding-format.md`.
+- Write findings in the candidate shape in `finding-format.md`, wrapped as
+  `skills/hunter-kit/rules/candidate-file.md` describes.
 - Never run, compile or fetch anything from the target.
 - Finish with an empty findings list rather than a guess when nothing is found.
 

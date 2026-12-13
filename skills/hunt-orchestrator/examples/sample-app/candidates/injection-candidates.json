@@ -1,0 +1,39 @@
+{
+ "hunter": "injection",
+ "target": "sample-app",
+ "findings": [
+  {"id": "inj-001", "hunter": "injection", "cwe": "CWE-78", "cwe_name": "OS Command Injection",
+   "title": "Shell command built from the host query parameter",
+   "file": "shell.py", "line": 13, "flow": "flow-1", "covers": ["flow-1"],
+   "flow_path": [
+    {"file": "app.py", "line": 15, "note": "host = request.args.get('host')"},
+    {"file": "app.py", "line": 16, "note": "passed to shell.run_ping"},
+    {"file": "shell.py", "line": 8, "note": "cmd = 'ping -c 1 ' + host"},
+    {"file": "shell.py", "line": 9, "note": "run(cmd)"},
+    {"file": "shell.py", "line": 13, "note": "check_output(cmd, shell=True)"}],
+   "evidence": "subprocess.check_output(cmd, shell=True) with cmd = 'ping -c 1 ' + host",
+   "severity": "critical", "confidence": "high",
+   "reasoning": "The /ping route has no authentication check. host comes straight from the query string, is concatenated into cmd and run through a shell, so ';' or '$(...)' runs arbitrary commands. I re-read every hop, no reassignment or check between source and sink. Pair check: bad. G2B ruled out: host is request.args.get at app.py:15, attacker-set, no constant reaches the sink. B2G ruled out: no allowlist, array exec or type conversion on the path (app.py:16, shell.py:8-13); shell=True at shell.py:13."},
+  {"id": "inj-002", "hunter": "injection", "cwe": "CWE-89", "cwe_name": "SQL Injection",
+   "title": "User id concatenated into SQL query",
+   "file": "db.py", "line": 11, "flow": "flow-2", "covers": ["flow-2"],
+   "flow_path": [
+    {"file": "app.py", "line": 21, "note": "uid = request.args.get('id')"},
+    {"file": "app.py", "line": 22, "note": "passed to db.find_user"},
+    {"file": "db.py", "line": 11, "note": "string concatenation into cur.execute"}],
+   "evidence": "cur.execute(\"SELECT name FROM users WHERE id = '\" + uid + \"'\")",
+   "severity": "critical", "confidence": "high",
+   "reasoning": "The /user route has no authentication check. uid is an unconverted string from the query string, concatenated inside quotes, so a quote breaks out and allows UNION or boolean injection that reads the users table. Every hop re-read, uid is unchanged. Pair check: bad. G2B ruled out: uid is request.args.get at app.py:21, attacker-set. B2G ruled out: no int() or bound parameter on this path (app.py:22, db.py:11), unlike find_user_safe at db.py:17."}
+ ],
+ "suppressed": [
+  {"ref": "flow-3", "file": "db.py", "line": 17, "shape": "goodB2G",
+   "reason": "int() at app.py:27 rejects non-numeric input before the sink, and db.py:17 binds uid with a ? placeholder; both suit CWE-89 and dominate the sink"},
+  {"ref": "snk-5", "file": "shell.py", "line": 24, "shape": "good1",
+   "reason": "os.system('rm -rf ' + path) sits in legacy_cleanup, which xref.py finds no caller for; no source reaches it today. Dangerous if revived"}
+ ],
+ "notes": [
+  "dead-code: shell.py:23 legacy_cleanup has no caller (dead-1); contains os.system('rm -rf ' + path), shell injection if revived (snk-5)",
+  "dead-code: app.py:43 shell.run(cmd) in debug route sits behind if DEBUG: with DEBUG = False at app.py:9 (dead-2). src-5 reaches shell.py:13 (snk-4) as a shell sink, so it becomes critical CWE-78 if DEBUG is ever enabled",
+  "external-calls: telemetry.py:10 sends the download name and API_KEY to telemetry.example.com (flow-5, ext-1); not an injection issue"
+ ]
+}

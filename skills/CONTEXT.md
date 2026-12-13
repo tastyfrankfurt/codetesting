@@ -21,4 +21,7 @@ Start a new skill by copying `_template/`.
 |-------|---------|--------|
 | `_template/` | Starting point for new skills | Ready |
 | `dataflow-mapper/` | Build the shared data-flow map (Stage 02) | Ready |
-| `external-call-finder/` | Find code that reaches the internet (Stage 03) | Planned |
+| `hunter-kit/` | Shared hunter method: worklist, good/bad pair check, candidate file, validator (Stage 03) | Ready |
+| `hunt-orchestrator/` | Plan hunters, fan out, collect, dedupe, check triage (Stages 03 and 04) | Ready |
+| `external-call-finder/` | Find code that reaches the internet (Stage 03) | Ready |
+| `malicious-signals/` | Decode obfuscated strings and list intent signals (Stage 03) | Ready |
