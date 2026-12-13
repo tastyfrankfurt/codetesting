@@ -39,10 +39,13 @@ The data-flow map is the single shared artifact every hunter reads. Stage 02 wri
  "pattern": "cross-function", "confidence": "medium"}
 ```
 
-- `pattern` names the control or data-flow shape, using the flow-pattern vocabulary in
-  `knowledge/juliet/` once it exists (for example `direct`, `cross-function`, `cross-file`,
-  `via-container`, `via-global`, `guarded-by-constant`).
+- `pattern` names the control or data-flow shape, from `knowledge/juliet/flow-patterns.md`
+  (for example `direct`, `cross-function`, `cross-file`, `via-container`, `via-global`,
+  `guarded-by-constant`).
 - `confidence` is `high`, `medium` or `low`, and reflects how sure the mapper is that the path is real.
+- `notes` (optional) lists extra patterns, assumptions and sanitisers rejected for this sink.
+- `sink` may name a `sinks` id or an `external_calls` id. A sanitiser listed in a flow
+  is on the path, dominates the sink and suits its family.
 
 ## ENTRY
 
@@ -55,3 +58,8 @@ The data-flow map is the single shared artifact every hunter reads. Stage 02 wri
 - Every node has a file and line. No line, no node.
 - Keep ids stable within a run so hunters and triage can cite them.
 - Unreached functions and branches go in `unreached`. The dead-code hunter starts there.
+  Their `kind` is `unreferenced-function` or `unreachable-branch`.
+- Entry `kind` is one of `cli`, `http-route`, `serverless`, `task`, `event`, `init`, `library-export`.
+- Write one list item per line, as `skills/dataflow-mapper/scripts/finalise_map.py` does,
+  so ids can be found with grep and cited by line.
+- `skills/dataflow-mapper/scripts/validate_map.py` checks every rule above.

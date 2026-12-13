@@ -9,7 +9,7 @@ Every hunter reads this map instead of re-reading the whole codebase.
 |--------|--------------|---------------|-----|
 | Previous stage | `../01-intake/output/<target-slug>-intake.md` | Full file | Scope and entry points |
 | Format | `../../shared/dataflow-map-format.md` | Full file | Exact output shape |
-| Skill | `../../skills/dataflow-mapper/SKILL.md` | Full file, once it exists | How to build the map |
+| Skill | `../../skills/dataflow-mapper/SKILL.md` | Full file | How to build the map. It loads its own `rules/` on demand |
 | Knowledge | `../../knowledge/languages/<lang>.md` | Sources, Sinks | APIs to treat as sources and sinks |
 | Knowledge | `../../knowledge/juliet/flow-patterns.md` | Pattern list | Vocabulary for the `pattern` field |
 | Knowledge | `../../knowledge/juliet/source-sink-kinds.md` | Kind tables | Vocabulary for node `kind` fields |
@@ -17,6 +17,8 @@ Every hunter reads this map instead of re-reading the whole codebase.
 | Target | `targets/<project>/` | Files in scope only | The code |
 
 ## Process
+
+Follow `skills/dataflow-mapper/SKILL.md`. It covers these steps with scripts and rules:
 
 1. Find sources from each entry point: network, file, environment, CLI, IPC and database reads.
 2. Find sinks: command execution, queries, memory copies, file paths, deserialisation, crypto calls, outbound network calls.
@@ -41,3 +43,4 @@ Every hunter reads this map instead of re-reading the whole codebase.
 |----------|----------|--------|
 | Data-flow map | `output/<target-slug>-dataflow.json` | JSON per the shared format |
 | Map summary | `output/<target-slug>-dataflow.md` | Markdown: counts, notable flows, gaps |
+| Seed and working map | `output/<target-slug>-seed.json`, `-working.json` | Kept for audit |

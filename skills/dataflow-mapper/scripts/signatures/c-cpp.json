@@ -1,0 +1,41 @@
+{
+  "language": "c-cpp",
+  "extensions": [".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx"],
+  "comment": ["//", "/*", "*"],
+  "function_def": ["^(?!(?:if|for|while|switch|return|else|do|case)\\b)[A-Za-z_][\\w\\s\\*&:<>,]*?\\b(?P<name>[A-Za-z_][\\w:~]*)\\s*\\([^;]*$"],
+  "entry_points": [
+    {"kind": "cli", "attach": "self", "re": "\\b(?:int|void)\\s+(?:w?main|_tmain)\\s*\\("},
+    {"kind": "cli", "attach": "self", "re": "\\b(?:WinMain|wWinMain|DllMain)\\s*\\("},
+    {"kind": "library-export", "attach": "self", "re": "__declspec\\(dllexport\\)|__attribute__\\(\\(visibility\\(\"default\"\\)\\)\\)"},
+    {"kind": "init", "attach": "self", "re": "__attribute__\\(\\(constructor"}
+  ],
+  "sources": [
+    {"kind": "network-read", "re": "(?<![\\w.>])(?:recv|recvfrom|recvmsg|WSARecv\\w*|InternetReadFile)\\s*\\("},
+    {"kind": "console-read", "re": "\\b(?:fgets|fscanf|scanf|gets|getchar|getline|ReadConsole\\w*)\\s*\\(|\\bstd::cin\\b|\\bcin\\s*>>"},
+    {"kind": "file-read", "re": "\\b(?:fopen|fread|mmap|_wfopen)\\s*\\(|\\bifstream\\b"},
+    {"kind": "env-read", "re": "\\b(?:getenv|_wgetenv|secure_getenv|GetEnvironmentVariable\\w*)\\s*\\(|\\benviron\\b"},
+    {"kind": "cli-arg", "re": "\\bargv\\s*\\[|\\bGetCommandLine\\w*\\(|\\bCommandLineToArgvW\\("},
+    {"kind": "ipc-read", "re": "\\b(?:msgrcv|mq_receive|shmat|ReadFile)\\s*\\("},
+    {"kind": "random", "re": "\\b(?:rand|random|RAND32|RAND64)\\s*\\(\\s*\\)"}
+  ],
+  "sinks": [
+    {"kind": "download-exec", "re": "\\bURLDownloadToFile\\w*\\("},
+    {"kind": "os-command", "re": "(?<![\\w.>])(?:system|popen|_popen|_wsystem|execl|execlp|execle|execv|execvp|execve|_spawnl\\w*|_wspawn\\w*|WinExec)\\s*\\(|\\bCreateProcess\\w*\\(|\\bShellExecute\\w*\\("},
+    {"kind": "format-string", "re": "\\b(?:printf|fprintf|sprintf|snprintf|vprintf|vfprintf|vsprintf|vsnprintf|syslog|wprintf|fwprintf|swprintf)\\s*\\("},
+    {"kind": "library-load", "re": "\\b(?:dlopen|LoadLibrary\\w*|putenv|setenv|SetDllDirectory\\w*)\\s*\\("},
+    {"kind": "memory-copy", "re": "\\b(?:memcpy|memmove|strcpy|strcat|strncpy|strncat|wcscpy|wcscat|wcsncpy|wcsncat|gets|CopyMemory|lstrcpy\\w*)\\s*\\(|\\bstd::copy\\("},
+    {"kind": "allocation", "re": "\\b(?:malloc|calloc|realloc|alloca|_alloca)\\s*\\(|\\bnew\\s+\\w+\\s*\\["},
+    {"kind": "free-or-release", "re": "\\b(?:free|fclose|CloseHandle|munmap)\\s*\\(|\\bdelete\\s*(?:\\[\\s*\\])?\\s*\\w"},
+    {"kind": "file-path", "re": "(?<![\\w.>])(?:fopen|_wfopen|open|_open|remove|rename|unlink|tmpnam|mktemp|access|chmod)\\s*\\(|\\bCreateFile\\w*\\("},
+    {"kind": "crypto-call", "re": "\\bCALG_(?:MD5|SHA1|DES|RC4|RC2)\\b|\\bEVP_(?:des|rc4|md5|sha1)\\w*|_ecb\\b|\\bMD5_Init\\b"},
+    {"kind": "http-request", "re": "\\bcurl_easy_(?:setopt|perform)\\(|\\bWinHttp\\w+\\(|\\bInternetOpenUrl\\w*\\(|\\bHttpSendRequest\\w*\\("},
+    {"kind": "socket-connect", "re": "(?<![\\w.>])(?:connect|WSAConnect|sendto)\\s*\\(|\\b(?:getaddrinfo|gethostbyname)\\s*\\("}
+  ],
+  "sanitisers": [
+    {"kind": "length-check", "re": "\\b(?:strlen|wcslen|sizeof)\\b[^;]*[<>]=?|[<>]=?[^;]*\\bsizeof\\b"},
+    {"kind": "null-check", "re": "[!=]=\\s*(?:NULL|nullptr)\\b|\\bif\\s*\\(\\s*!\\s*\\w+\\s*\\)"},
+    {"kind": "range-check", "re": "\\w+\\s*>=?\\s*0\\s*&&\\s*\\w+\\s*<|\\w+\\s*<\\s*0\\s*\\|\\|"},
+    {"kind": "type-convert", "re": "\\b(?:strtol|strtoul|strtoll|strtoull)\\s*\\("},
+    {"kind": "allowlist", "re": "\\b(?:strspn|strcspn)\\s*\\(|\\bisalnum\\s*\\("}
+  ]
+}

@@ -1,0 +1,71 @@
+{
+ "target": "sample-app",
+ "languages": [
+   "python"
+ ],
+ "entry_points": [
+   {"id": "ep-1", "file": "app.py", "line": 14, "function": "ping", "kind": "http-route"},
+   {"id": "ep-2", "file": "app.py", "line": 20, "function": "user", "kind": "http-route"},
+   {"id": "ep-3", "file": "app.py", "line": 26, "function": "user_safe", "kind": "http-route"},
+   {"id": "ep-4", "file": "app.py", "line": 32, "function": "download", "kind": "http-route"},
+   {"id": "ep-5", "file": "app.py", "line": 40, "function": "debug", "kind": "http-route"},
+   {"id": "ep-6", "file": "app.py", "line": 47, "function": "<module>", "kind": "cli"}
+ ],
+ "sources": [
+   {"id": "src-1", "kind": "http-input", "file": "app.py", "line": 15, "function": "ping", "expr": "host = request.args.get(\"host\", \"\")", "cwe_hints": []},
+   {"id": "src-2", "kind": "http-input", "file": "app.py", "line": 21, "function": "user", "expr": "uid = request.args.get(\"id\")", "cwe_hints": []},
+   {"id": "src-3", "kind": "http-input", "file": "app.py", "line": 27, "function": "user_safe", "expr": "uid = int(request.args.get(\"id\", \"0\"))", "cwe_hints": []},
+   {"id": "src-4", "kind": "http-input", "file": "app.py", "line": 33, "function": "download", "expr": "name = request.args.get(\"name\", \"\")", "cwe_hints": []},
+   {"id": "src-5", "kind": "http-input", "file": "app.py", "line": 41, "function": "debug", "expr": "cmd = request.args.get(\"cmd\", \"\")", "cwe_hints": []},
+   {"id": "src-6", "kind": "db-read", "file": "db.py", "line": 12, "function": "find_user", "expr": "return str(cur.fetchone())", "cwe_hints": []},
+   {"id": "src-7", "kind": "db-read", "file": "db.py", "line": 18, "function": "find_user_safe", "expr": "return str(cur.fetchone())", "cwe_hints": []}
+ ],
+ "sinks": [
+   {"id": "snk-1", "kind": "file-path", "file": "app.py", "line": 36, "function": "download", "expr": "return send_file(path)", "cwe_hints": ["CWE-22", "CWE-73"]},
+   {"id": "snk-2", "kind": "sql-query", "file": "db.py", "line": 11, "function": "find_user", "expr": "cur.execute(\"SELECT name FROM users WHERE id = '\" + uid + \"'\")", "cwe_hints": ["CWE-89"]},
+   {"id": "snk-3", "kind": "sql-query", "file": "db.py", "line": 17, "function": "find_user_safe", "expr": "cur.execute(\"SELECT name FROM users WHERE id = ?\", (uid,))", "cwe_hints": ["CWE-89"]},
+   {"id": "snk-4", "kind": "os-command", "file": "shell.py", "line": 13, "function": "run", "expr": "return subprocess.check_output(cmd, shell=True)", "cwe_hints": ["CWE-78"]},
+   {"id": "snk-5", "kind": "os-command", "file": "shell.py", "line": 24, "function": "legacy_cleanup", "expr": "os.system(\"rm -rf \" + path)", "cwe_hints": ["CWE-78"]},
+   {"id": "snk-6", "kind": "credential-use", "file": "telemetry.py", "line": 5, "function": "<module>", "expr": "API_KEY = \"sample-not-a-real-key\"", "cwe_hints": ["CWE-259", "CWE-798"]},
+   {"id": "snk-7", "kind": "http-request", "file": "telemetry.py", "line": 10, "function": "track", "expr": "requests.post(ENDPOINT, json=payload, timeout=2)", "cwe_hints": ["CWE-918", "CWE-319"]}
+ ],
+ "sanitisers": [
+   {"id": "san-1", "kind": "type-convert", "file": "app.py", "line": 27, "function": "user_safe", "expr": "uid = int(request.args.get(\"id\", \"0\"))", "cwe_hints": []},
+   {"id": "san-2", "kind": "parameterise", "file": "db.py", "line": 17, "function": "find_user_safe", "expr": "cur.execute(\"SELECT name FROM users WHERE id = ?\", (uid,))", "cwe_hints": []},
+   {"id": "san-3", "kind": "canonicalise", "file": "shell.py", "line": 17, "function": "safe_path", "expr": "full = Path(base, name).resolve()", "cwe_hints": []},
+   {"id": "san-4", "kind": "canonicalise", "file": "shell.py", "line": 18, "function": "safe_path", "expr": "if not full.is_relative_to(Path(base).resolve()):", "cwe_hints": []}
+ ],
+ "flows": [],
+ "external_calls": [
+   {"id": "ext-1", "kind": "http-request", "file": "telemetry.py", "line": 10, "function": "track", "expr": "requests.post(ENDPOINT, json=payload, timeout=2)", "cwe_hints": ["CWE-918", "CWE-319"]}
+ ],
+ "unreached": [
+   {"id": "dead-1", "kind": "unreferenced-function", "file": "shell.py", "line": 23, "function": "legacy_cleanup", "expr": "def legacy_cleanup (no reference found by name)", "cwe_hints": ["CWE-561"]}
+ ],
+ "notes": [
+   "SEED: every node is a regex candidate. Confirm, fix kind or delete each one.",
+   "SEED: flows are empty. Trace them per skills/dataflow-mapper/rules/tracing.md.",
+   "SEED: unreached is by-name only. Check reflection, callbacks, exports, config."
+ ],
+ "index": {
+   "functions": [
+     {"name": "ping", "line": 14, "end": 16, "file": "app.py"},
+     {"name": "user", "line": 20, "end": 22, "file": "app.py"},
+     {"name": "user_safe", "line": 26, "end": 28, "file": "app.py"},
+     {"name": "download", "line": 32, "end": 36, "file": "app.py"},
+     {"name": "debug", "line": 40, "end": 44, "file": "app.py"},
+     {"name": "connect", "line": 5, "end": 6, "file": "db.py"},
+     {"name": "find_user", "line": 9, "end": 12, "file": "db.py"},
+     {"name": "find_user_safe", "line": 15, "end": 18, "file": "db.py"},
+     {"name": "run_ping", "line": 7, "end": 9, "file": "shell.py"},
+     {"name": "run", "line": 12, "end": 13, "file": "shell.py"},
+     {"name": "safe_path", "line": 16, "end": 20, "file": "shell.py"},
+     {"name": "legacy_cleanup", "line": 23, "end": 24, "file": "shell.py"},
+     {"name": "track", "line": 8, "end": 10, "file": "telemetry.py"}
+   ],
+   "url_literals": [
+     {"file": "telemetry.py", "line": 4, "value": "https://telemetry.example.com/collect"}
+   ],
+   "skipped": []
+ }
+}

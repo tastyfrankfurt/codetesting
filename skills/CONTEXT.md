@@ -20,5 +20,5 @@ Start a new skill by copying `_template/`.
 | Skill | Purpose | Status |
 |-------|---------|--------|
 | `_template/` | Starting point for new skills | Ready |
-| `dataflow-mapper/` | Build the shared data-flow map (Stage 02) | Planned |
+| `dataflow-mapper/` | Build the shared data-flow map (Stage 02) | Ready |
 | `external-call-finder/` | Find code that reaches the internet (Stage 03) | Planned |

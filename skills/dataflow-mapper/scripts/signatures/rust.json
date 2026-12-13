@@ -1,0 +1,44 @@
+{
+  "language": "rust",
+  "extensions": [".rs"],
+  "comment": ["//", "/*", "*"],
+  "function_def": ["^\\s*(?:pub(?:\\([^)]*\\))?\\s+)?(?:const\\s+)?(?:async\\s+)?(?:unsafe\\s+)?(?:extern\\s+\"[^\"]*\"\\s+)?fn\\s+(?P<name>\\w+)"],
+  "entry_points": [
+    {"kind": "cli", "attach": "self", "re": "^\\s*(?:pub\\s+)?(?:async\\s+)?fn\\s+main\\s*\\("},
+    {"kind": "http-route", "attach": "next-def", "re": "^\\s*#\\[(?:get|post|put|delete|patch|route)\\("},
+    {"kind": "http-route", "attach": "here", "re": "\\.route\\(\\s*\"|\\.service\\(\\s*web::resource\\("},
+    {"kind": "library-export", "attach": "next-def", "re": "^\\s*#\\[no_mangle\\]"}
+  ],
+  "sources": [
+    {"kind": "http-input", "re": "\\b(?:Query|Path|Json|Form|HeaderMap|RawQuery)\\s*[(<]|\\bweb::(?:Query|Path|Json|Form|Bytes)\\b|\\.headers\\(\\)|\\.uri\\(\\)"},
+    {"kind": "network-read", "re": "\\.recv_from\\(|\\.(?:text|bytes|json)\\(\\)\\s*\\.await|\\bstream\\.read\\w*\\("},
+    {"kind": "console-read", "re": "\\bstdin\\(\\)"},
+    {"kind": "file-read", "re": "\\bfs::read(?:_to_string)?\\(|\\bFile::open\\("},
+    {"kind": "env-read", "re": "\\benv::var(?:s|_os|s_os)?\\("},
+    {"kind": "cli-arg", "re": "\\benv::args(?:_os)?\\(|\\b\\w+::parse\\(\\)"},
+    {"kind": "db-read", "re": "\\.fetch_(?:one|all|optional)\\(|\\.load::<"},
+    {"kind": "random", "re": "\\bthread_rng\\(|\\bfastrand::|\\bSmallRng\\b"},
+    {"kind": "deserialised", "re": "\\b(?:serde_json|serde_yaml|rmp_serde)::from_\\w+\\(|\\bbincode::deserialize\\("}
+  ],
+  "sinks": [
+    {"kind": "os-command", "re": "\\bCommand::new\\("},
+    {"kind": "sql-query", "re": "\\b(?:sqlx::)?query(?:_as|_scalar)?\\(\\s*&|\\bsql_query\\(|\\.execute\\(\\s*&?format!"},
+    {"kind": "log-write", "re": "\\b(?:info|warn|error|debug|trace)!\\("},
+    {"kind": "http-response", "re": "\\bHtml\\(\\s*format!|\\bRedirect::(?:to|temporary|permanent)\\(|\\bHttpResponse::\\w+\\(\\)\\.body\\(\\s*format!"},
+    {"kind": "file-path", "re": "\\bFile::(?:open|create)\\(|\\bfs::(?:remove_file|remove_dir_all|write|copy|rename|create_dir_all|read_to_string)\\(|\\.unpack\\(|\\bServeDir::new\\("},
+    {"kind": "memory-copy", "re": "\\bptr::(?:copy|copy_nonoverlapping|write|read)\\(|\\bget_unchecked(?:_mut)?\\(|\\bfrom_raw_parts(?:_mut)?\\(|\\btransmute\\b|\\.set_len\\(|\\bassume_init\\(|\\b(?:Box|CString)::from_raw\\("},
+    {"kind": "arithmetic", "re": "\\bas\\s+(?:u8|u16|u32|i8|i16|i32|usize|isize)\\b"},
+    {"kind": "crypto-call", "re": "\\b(?:md5|sha1|des|rc4)::|\\bEcb<|\\becb::"},
+    {"kind": "credential-use", "re": "(?i:\\b(?:password|secret|api_key|token)\\s*[:=]\\s*\"[^\"]{4,}\")"},
+    {"kind": "deserialise", "re": "\\bbincode::deserialize\\(|\\bserde_yaml::from_\\w+\\("},
+    {"kind": "http-request", "re": "\\breqwest::(?:get|Client|blocking)\\b|\\bureq::(?:get|post|request|agent)\\b|\\bhyper::Client\\b|\\bClient::builder\\(\\)"},
+    {"kind": "socket-connect", "re": "\\bTcpStream::connect\\(|\\bUdpSocket::bind\\(|\\.to_socket_addrs\\(|\\blookup_host\\("}
+  ],
+  "sanitisers": [
+    {"kind": "parameterise", "re": "\\.bind\\(|\\bquery(?:_as)?!\\(|\\bCommand::new\\(\\s*\"(?!sh\"|bash\"|cmd\")[^\"]+\"\\s*\\)"},
+    {"kind": "encode", "re": "\\bhtml_escape::|\\burlencoding::encode\\(|\\bammonia::clean\\(|\\baskama\\b|\\bmaud\\b"},
+    {"kind": "canonicalise", "re": "\\.canonicalize\\(|\\.starts_with\\(|\\bComponent::ParentDir\\b"},
+    {"kind": "type-convert", "re": "\\.parse::<(?:u\\d+|i\\d+|usize|isize|Uuid)>|\\bUuid::parse_str\\("},
+    {"kind": "range-check", "re": "\\b(?:checked|saturating)_(?:add|sub|mul|div)\\(|\\btry_from\\("}
+  ]
+}

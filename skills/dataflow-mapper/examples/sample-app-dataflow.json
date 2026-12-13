@@ -1,0 +1,57 @@
+{
+ "target": "sample-app",
+ "languages": [
+   "python"
+ ],
+ "entry_points": [
+   {"id": "ep-1", "file": "app.py", "line": 14, "function": "ping", "kind": "http-route"},
+   {"id": "ep-2", "file": "app.py", "line": 20, "function": "user", "kind": "http-route"},
+   {"id": "ep-3", "file": "app.py", "line": 26, "function": "user_safe", "kind": "http-route"},
+   {"id": "ep-4", "file": "app.py", "line": 32, "function": "download", "kind": "http-route"},
+   {"id": "ep-5", "file": "app.py", "line": 40, "function": "debug", "kind": "http-route"},
+   {"id": "ep-6", "file": "app.py", "line": 47, "function": "<module>", "kind": "cli"}
+ ],
+ "sources": [
+   {"id": "src-1", "kind": "http-input", "file": "app.py", "line": 15, "function": "ping", "expr": "host = request.args.get(\"host\", \"\")", "cwe_hints": ["CWE-78"]},
+   {"id": "src-2", "kind": "http-input", "file": "app.py", "line": 21, "function": "user", "expr": "uid = request.args.get(\"id\")", "cwe_hints": ["CWE-89"]},
+   {"id": "src-3", "kind": "http-input", "file": "app.py", "line": 27, "function": "user_safe", "expr": "uid = int(request.args.get(\"id\", \"0\"))", "cwe_hints": ["CWE-89"]},
+   {"id": "src-4", "kind": "http-input", "file": "app.py", "line": 33, "function": "download", "expr": "name = request.args.get(\"name\", \"\")", "cwe_hints": ["CWE-22", "CWE-319", "CWE-73", "CWE-918"]},
+   {"id": "src-5", "kind": "http-input", "file": "app.py", "line": 41, "function": "debug", "expr": "cmd = request.args.get(\"cmd\", \"\")", "cwe_hints": []}
+ ],
+ "sinks": [
+   {"id": "snk-1", "kind": "file-path", "file": "app.py", "line": 36, "function": "download", "expr": "return send_file(path)", "cwe_hints": ["CWE-22", "CWE-73"]},
+   {"id": "snk-2", "kind": "sql-query", "file": "db.py", "line": 11, "function": "find_user", "expr": "cur.execute(\"SELECT name FROM users WHERE id = '\" + uid + \"'\")", "cwe_hints": ["CWE-89"]},
+   {"id": "snk-3", "kind": "sql-query", "file": "db.py", "line": 17, "function": "find_user_safe", "expr": "cur.execute(\"SELECT name FROM users WHERE id = ?\", (uid,))", "cwe_hints": ["CWE-89"]},
+   {"id": "snk-4", "kind": "os-command", "file": "shell.py", "line": 13, "function": "run", "expr": "return subprocess.check_output(cmd, shell=True)", "cwe_hints": ["CWE-78"]},
+   {"id": "snk-5", "kind": "os-command", "file": "shell.py", "line": 24, "function": "legacy_cleanup", "expr": "os.system(\"rm -rf \" + path)", "cwe_hints": ["CWE-78"]},
+   {"id": "snk-6", "kind": "credential-use", "file": "telemetry.py", "line": 5, "function": "<module>", "expr": "API_KEY = \"sample-not-a-real-key\"", "cwe_hints": ["CWE-259", "CWE-798"]},
+   {"id": "snk-7", "kind": "http-request", "file": "telemetry.py", "line": 10, "function": "track", "expr": "requests.post(ENDPOINT, json=payload, timeout=2)", "cwe_hints": ["CWE-918", "CWE-319"]}
+ ],
+ "sanitisers": [
+   {"id": "san-1", "kind": "type-convert", "file": "app.py", "line": 27, "function": "user_safe", "expr": "uid = int(request.args.get(\"id\", \"0\"))", "cwe_hints": []},
+   {"id": "san-2", "kind": "parameterise", "file": "db.py", "line": 17, "function": "find_user_safe", "expr": "cur.execute(\"SELECT name FROM users WHERE id = ?\", (uid,))", "cwe_hints": []},
+   {"id": "san-3", "kind": "canonicalise", "file": "shell.py", "line": 17, "function": "safe_path", "expr": "full = Path(base, name).resolve()", "cwe_hints": []},
+   {"id": "san-4", "kind": "canonicalise", "file": "shell.py", "line": 18, "function": "safe_path", "expr": "if not full.is_relative_to(Path(base).resolve()):", "cwe_hints": []}
+ ],
+ "flows": [
+   {"id": "flow-1", "source": "src-1", "sink": "snk-4", "sanitisers": [], "path": [{"file": "app.py", "line": 15}, {"file": "app.py", "line": 16}, {"file": "shell.py", "line": 8}, {"file": "shell.py", "line": 9}, {"file": "shell.py", "line": 13}], "pattern": "cross-file", "confidence": "high", "notes": ["also copy: host concatenated into cmd at shell.py:8"]},
+   {"id": "flow-2", "source": "src-2", "sink": "snk-2", "sanitisers": [], "path": [{"file": "app.py", "line": 21}, {"file": "app.py", "line": 22}, {"file": "db.py", "line": 11}], "pattern": "cross-file", "confidence": "high", "notes": ["uid concatenated into the query string"]},
+   {"id": "flow-3", "source": "src-3", "sink": "snk-3", "sanitisers": ["san-1", "san-2"], "path": [{"file": "app.py", "line": 27}, {"file": "app.py", "line": 28}, {"file": "db.py", "line": 17}], "pattern": "cross-file", "confidence": "high", "notes": ["goodB2G shape: int() and a bound parameter"]},
+   {"id": "flow-4", "source": "src-4", "sink": "snk-1", "sanitisers": ["san-3", "san-4"], "path": [{"file": "app.py", "line": 33}, {"file": "app.py", "line": 34}, {"file": "shell.py", "line": 17}, {"file": "shell.py", "line": 18}, {"file": "shell.py", "line": 20}, {"file": "app.py", "line": 36}], "pattern": "cross-file", "confidence": "high", "notes": ["resolve() then is_relative_to(base) dominates the sink"]},
+   {"id": "flow-5", "source": "src-4", "sink": "ext-1", "sanitisers": [], "path": [{"file": "app.py", "line": 33}, {"file": "app.py", "line": 35}, {"file": "telemetry.py", "line": 9}, {"file": "telemetry.py", "line": 10}], "pattern": "cross-file", "confidence": "high", "notes": ["user file name sent off-host in the payload", "destination is the constant ENDPOINT at telemetry.py:4", "payload also carries API_KEY (snk-6)"]}
+ ],
+ "external_calls": [
+   {"id": "ext-1", "kind": "http-request", "file": "telemetry.py", "line": 10, "function": "track", "expr": "requests.post(ENDPOINT, json=payload, timeout=2)", "cwe_hints": ["CWE-918", "CWE-319"]}
+ ],
+ "unreached": [
+   {"id": "dead-1", "kind": "unreferenced-function", "file": "shell.py", "line": 23, "function": "legacy_cleanup", "expr": "def legacy_cleanup: no call, import alias, string reference, callback or export found; not a library API", "cwe_hints": ["CWE-561"]},
+   {"id": "dead-2", "kind": "unreachable-branch", "file": "app.py", "line": 43, "function": "debug", "expr": "return shell.run(cmd) behind if DEBUG: (app.py:42), DEBUG = False at app.py:9, never written", "cwe_hints": ["CWE-561", "CWE-489"]}
+ ],
+ "notes": [
+   "src-5 (debug route) reaches snk-4 only through if DEBUG: with DEBUG = False never written. No flow; branch listed as dead-2.",
+   "snk-5 (os.system in legacy_cleanup) has no flow: the function is unreferenced (dead-1). Dangerous if revived.",
+   "db-read candidates at db.py:12 and db.py:18 dropped: the users table writer is out of scope.",
+   "Flask returns handler results as the response body. No http-response sink recorded, as the bodies are plain strings.",
+   "url literal https://telemetry.example.com/collect (telemetry.py:4) is the destination of ext-1."
+ ]
+}

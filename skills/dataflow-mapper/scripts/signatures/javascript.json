@@ -1,0 +1,50 @@
+{
+  "language": "javascript",
+  "extensions": [".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx"],
+  "comment": ["//", "/*", "*"],
+  "function_def": [
+    "\\bfunction\\s*\\*?\\s*(?P<name>[A-Za-z_$][\\w$]*)\\s*\\(",
+    "\\b(?:const|let|var)\\s+(?P<name>[A-Za-z_$][\\w$]*)\\s*=\\s*(?:async\\s*)?(?:function\\b|\\([^)]*\\)\\s*(?::\\s*[\\w<>\\[\\]]+\\s*)?=>|[A-Za-z_$][\\w$]*\\s*=>)",
+    "^\\s*(?:(?:public|private|protected|static|async|override)\\s+)*(?!(?:if|for|while|switch|catch|function|return|else)\\b)(?P<name>[A-Za-z_$][\\w$]*)\\s*\\([^)]*\\)\\s*(?::\\s*[^{]+)?\\{\\s*$"
+  ],
+  "entry_points": [
+    {"kind": "http-route", "attach": "here", "re": "\\b(?:app|router|server|fastify|api)\\.(?:get|post|put|delete|patch|all|use|route)\\(\\s*['\"`][^'\"`]*['\"`](?:\\s*,\\s*(?P<name>[A-Za-z_$][\\w$.]*)\\s*\\))?"},
+    {"kind": "http-route", "attach": "self", "re": "\\bexport\\s+(?:default\\s+)?(?:async\\s+)?function\\s+(?P<name>GET|POST|PUT|DELETE|PATCH|handler|middleware)\\b"},
+    {"kind": "serverless", "attach": "here", "re": "\\b(?:module\\.)?exports\\.handler\\s*="},
+    {"kind": "http-route", "attach": "next-def", "re": "^\\s*@(?:Get|Post|Put|Delete|Patch|All)\\("},
+    {"kind": "event", "attach": "here", "re": "\\.addEventListener\\(\\s*['\"]message['\"]|\\bprocess\\.on\\("}
+  ],
+  "sources": [
+    {"kind": "http-input", "re": "\\breq\\.(?:query|params|body|headers|cookies|files|ip)\\b|\\bsearchParams\\b|\\brequest\\.(?:json|formData|text)\\(\\)|@(?:Query|Body|Param|Headers)\\("},
+    {"kind": "http-input", "re": "\\blocation\\.(?:hash|search|href)\\b|\\bdocument\\.(?:referrer|cookie|URL)\\b|\\blocalStorage\\.getItem\\(|\\bevent\\.data\\b"},
+    {"kind": "network-read", "re": "\\.on\\(\\s*['\"](?:data|message)['\"]|\\.(?:text|json|arrayBuffer)\\(\\)"},
+    {"kind": "console-read", "re": "\\breadline\\.createInterface\\(|\\bprocess\\.stdin\\b"},
+    {"kind": "file-read", "re": "\\bfs\\.(?:readFile|readFileSync|createReadStream)\\(|\\bfs\\.promises\\.readFile\\(|\\breadFile\\("},
+    {"kind": "env-read", "re": "\\bprocess\\.env\\b|\\bimport\\.meta\\.env\\b"},
+    {"kind": "cli-arg", "re": "\\bprocess\\.argv\\b|\\byargs\\b|\\bprogram\\.opts\\(\\)"},
+    {"kind": "random", "re": "\\bMath\\.random\\("}
+  ],
+  "sinks": [
+    {"kind": "download-exec", "re": "(?<![\\w.])(?:eval|Function)\\(\\s*(?:atob|Buffer\\.from|await\\s+fetch|\\(await)"},
+    {"kind": "os-command", "re": "\\bchild_process\\.\\w+\\(|\\b(?:execSync|spawnSync|execFileSync|spawn|execFile)\\(|(?<![\\w.])exec\\(|\\bcp\\.exec\\("},
+    {"kind": "sql-query", "re": "\\.(?:query|raw|\\$queryRawUnsafe|\\$executeRawUnsafe|whereRaw)\\(|\\bSequelize\\.literal\\("},
+    {"kind": "code-eval", "re": "(?<![\\w.])eval\\(|\\bnew\\s+Function\\(|\\bvm\\.run\\w*\\(|\\bset(?:Timeout|Interval)\\(\\s*['\"`]|\\brequire\\(\\s*[^'\"`)\\s]"},
+    {"kind": "http-response", "re": "\\.(?:innerHTML|outerHTML)\\s*\\+?=|\\bdocument\\.write(?:ln)?\\(|\\bdangerouslySetInnerHTML\\b|\\bres\\.(?:send|write|end|redirect|set|setHeader)\\(|\\binsertAdjacentHTML\\("},
+    {"kind": "file-path", "re": "\\bfs\\.(?:promises\\.)?\\w+\\(|\\bres\\.(?:sendFile|download)\\(|\\bcreateWriteStream\\("},
+    {"kind": "crypto-call", "re": "\\bcreateHash\\(\\s*['\"](?:md5|sha1)['\"]|\\bcreateCipheriv?\\(\\s*['\"](?:des|rc4|[^'\"]*ecb)"},
+    {"kind": "credential-use", "re": "(?i)\\b(?:password|passwd|secret|apiKey|api_key|token)\\s*[:=]\\s*['\"`][^'\"`]{4,}['\"`]"},
+    {"kind": "deserialise", "re": "\\bunserialize\\(|\\byaml\\.load\\(|\\bv8\\.deserialize\\("},
+    {"kind": "log-write", "re": "\\blogger\\.(?:info|warn|error|debug|log)\\("},
+    {"kind": "reflection", "re": "\\[\\s*(?:req|key|name|prop)\\w*\\s*\\]\\s*\\("},
+    {"kind": "http-request", "re": "(?<![\\w.])fetch\\(|\\baxios(?:\\.\\w+)?\\(|\\bgot(?:\\.\\w+)?\\(|\\bhttps?\\.(?:request|get)\\(|\\bnew\\s+WebSocket\\(|\\bXMLHttpRequest\\b|\\bsendBeacon\\(|\\bnew\\s+EventSource\\("},
+    {"kind": "socket-connect", "re": "\\bnet\\.(?:connect|createConnection)\\(|\\bdns\\.(?:lookup|resolve\\w*)\\(|\\btls\\.connect\\(|\\bdgram\\.createSocket\\("}
+  ],
+  "sanitisers": [
+    {"kind": "parameterise", "re": "\\.query\\(\\s*['\"`][^'\"`]*(?:\\$\\d|\\?)[^'\"`]*['\"`]\\s*,|\\b(?:execFile|spawn)\\(\\s*['\"][^'\"]+['\"]\\s*,\\s*\\["},
+    {"kind": "encode", "re": "\\bencodeURIComponent\\(|\\bDOMPurify\\.sanitize\\(|\\.textContent\\s*=|\\bescape(?:Html|HTML)?\\("},
+    {"kind": "canonicalise", "re": "\\bpath\\.resolve\\(|\\.startsWith\\(|\\bpath\\.basename\\("},
+    {"kind": "type-convert", "re": "\\bparseInt\\(|\\bparseFloat\\(|(?<![\\w.])Number\\("},
+    {"kind": "allowlist", "re": "\\.includes\\(|\\.has\\(|\\bObject\\.hasOwn\\("},
+    {"kind": "length-check", "re": "\\.length\\s*[<>]=?"}
+  ]
+}
