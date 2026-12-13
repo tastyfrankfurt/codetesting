@@ -20,30 +20,37 @@ adding a family. The grouping is a proposal awaiting human review (Research Chec
 
 ## Family table
 
-| Family file (`knowledge/cwe/`) | Hunter | CWEs (C/C++ and Java unless marked) |
+| Family folder (`knowledge/cwe/`) | Hunter | CWEs (C/C++ and Java unless marked) |
 |--------------------------------|--------|-------------------------------------|
-| `injection.md` | injection | 78, 89 (J), 90, 643 (J), 134, 113 (J), 117 (J), 470 (J), 15, 114, 426, 427 |
-| `web-output.md` | web-output | 79, 80, 81, 83 (J), 601 (J), 614 (J), 539 (J), 566 (J) |
-| `path-and-files.md` | path-and-files | 22, 23, 36, 377, 378 (J), 379, 59, 367 |
-| `memory-buffers.md` | memory-buffers | 121, 122, 123, 124, 126, 127, 129 (J), 680, 785, 805, 806, 193 (J), 135, 170, 464 |
-| `memory-lifetime.md` | memory-lifetime | 401, 415, 416, 457, 476, 590, 690, 761, 762, 665, 824, 843, 562, 587, 588 |
-| `numeric.md` | numeric | 190, 191, 194, 195, 196, 197, 369, 681, 839 |
-| `crypto-and-secrets.md` | crypto-and-secrets | 256, 259, 261 (J), 315 (J), 319, 321, 325, 327, 328, 329 (J), 336, 338, 759, 760, 780, 523 (J) |
-| `info-exposure.md` | info-exposure | 200, 209 (J), 226, 244, 532 (J), 533, 534, 535, 526, 598 (J), 615 |
-| `resource-and-errors.md` | resource-and-errors | 252, 253, 390, 391, 396, 397, 400, 404, 459, 667, 764, 765, 772, 775, 789, 833, 835, 606, 674, 366, 364, 617 |
-| `access-control.md` | access-control | 272, 273, 284, 250, 266, 269, 620, 285 |
-| `deserialization.md` | deserialization | 502, 499 (J), 470 (J) when driven by data |
-| `dead-code.md` | dead-code (existing hunter) | 561, 563, 570, 571, 398, 478, 481, 482, 483, 484, 480, 467, 468, 469 |
-| `malicious-code.md` | malicious-code (existing hunter) | 506, 510, 511, 912, 507 |
-| `external-calls.md` | external-calls (existing hunter) | 319, 494, 829, 918, 941, plus any outbound call |
+| `injection/` | injection | 78, 89 (J), 90, 643 (J), 134, 113 (J), 117 (J), 470 (J), 15, 114, 426, 427 |
+| `web-output/` | web-output | 79, 80, 81, 83 (J), 601 (J), 614 (J), 539 (J), 566 (J) |
+| `path-and-files/` | path-and-files | 22, 23, 36, 377, 378 (J), 379, 59, 367 |
+| `memory-buffers/` | memory-buffers | 121, 122, 123, 124, 126, 127, 129 (J), 680, 785, 805, 806, 193 (J), 135, 170, 464 |
+| `memory-lifetime/` | memory-lifetime | 401, 415, 416, 457, 476, 590, 690, 761, 762, 665, 824, 843, 562, 587, 588 |
+| `numeric/` | numeric | 190, 191, 194, 195, 196, 197, 369, 681, 839 |
+| `crypto-and-secrets/` | crypto-and-secrets | 256, 259, 261 (J), 315 (J), 319, 321, 325, 327, 328, 329 (J), 336, 338, 759, 760, 780, 523 (J) |
+| `info-exposure/` | info-exposure | 200, 209 (J), 226, 244, 532 (J), 533, 534, 535, 526, 598 (J), 615 |
+| `resource-and-errors/` | resource-and-errors | 252, 253, 390, 391, 396, 397, 400, 404, 459, 667, 764, 765, 772, 775, 789, 833, 835, 606, 674, 366, 364, 617 |
+| `access-control/` | access-control | 272, 273, 284, 250, 266, 269, 620, 285 |
+| `deserialization/` | deserialization | 502, 499 (J), 470 (J) when driven by data |
+| `dead-code/` | dead-code (existing hunter) | 561, 563, 570, 571, 398, 478, 481, 482, 483, 484, 480, 467, 468, 469 |
+| `malicious-code/` | malicious-code (existing hunter) | 506, 510, 511, 912, 507 |
+| `external-calls/` | external-calls (existing hunter) | 319, 494, 829, 918, 941, plus any outbound call |
 
 (J) marks Java-only Juliet coverage. Lists also hold CWEs beyond Juliet that share the
 same sinks (for example 59, 502, 918). Each family file's "Juliet Cases Studied" section
 says which ones Juliet actually exercises.
 
 A CWE may appear in two families when it has two faces, for example CWE-319 is a crypto
-issue (no TLS) and an external-calls fact (where traffic goes). The hunter that owns the
-sink reports it. Triage merges duplicates.
+issue (no TLS) and an external-calls fact (where traffic goes). Its knowledge lives in one
+sub-file, owned by one family (`external-calls/cleartext-and-tls.md`), and the other
+family's `index.md` references it. The hunter that owns the sink reports it. Triage
+merges duplicates.
+
+Each family folder holds an `index.md` (scope, sources, a Sub-files table mapping CWEs and
+sink kinds to sub-files, and the Juliet cases) plus one sub-file per sub-topic. Rows whose
+path starts with `../` point to a sub-file another family owns. Shared knowledge is never
+copied.
 
 ## Writing order
 

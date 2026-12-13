@@ -1,0 +1,13 @@
+{
+ "hunter": "path-and-files",
+ "target": "sample-app",
+ "findings": [],
+ "suppressed": [
+  {"ref": "flow-4", "file": "app.py", "line": 36, "shape": "goodB2G",
+   "reason": "name from request.args (app.py:33) goes to shell.safe_path: Path(base, name).resolve() at shell.py:17, then is_relative_to(Path(base).resolve()) at shell.py:18 raises on escape; return full at shell.py:20 feeds send_file at app.py:36. Resolve precedes compare, check is separator-aware, same variable, no change before the sink. Absolute input and symlinks are resolved first, so CWE-22/36/73 are covered."}
+ ],
+ "notes": [
+  "injection: shell.py:23 legacy_cleanup os.system(\"rm -rf \" + path) is a command sink, not path-and-files; dead-code owns the unreferenced function (dead-1).",
+  "No other file-path sinks (open, send_file, remove, rename, extractall, temp file calls) found in the sample-app files the worklist touches."
+ ]
+}

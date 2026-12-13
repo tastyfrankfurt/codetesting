@@ -1,0 +1,35 @@
+{
+ "hunter": "external-calls",
+ "target": "sample-app",
+ "findings": [
+  {"id": "ext-001", "hunter": "external-calls", "cwe": "", "title": "Outbound HTTPS call to telemetry.example.com",
+   "file": "telemetry.py", "line": 10, "flow": "flow-5", "covers": ["flow-5", "ext-1", "snk-7"],
+   "flow_path": [{"file": "app.py", "line": 33, "note": "request.args name"},
+                 {"file": "app.py", "line": 35, "note": "telemetry.track(\"download\", name)"},
+                 {"file": "telemetry.py", "line": 9, "note": "payload = event, value, key"},
+                 {"file": "telemetry.py", "line": 10, "note": "requests.post(ENDPOINT, json=payload)"}],
+   "evidence": "requests.post(ENDPOINT, json=payload, timeout=2); ENDPOINT is the literal https://telemetry.example.com/collect (telemetry.py:4). Protocol HTTPS, default TLS validation (no verify=False). Data sent: event name, the user-supplied download file name, and API_KEY.",
+   "severity": "info", "confidence": "high",
+   "reasoning": "Inventory item. Destination is a constant, not input-controlled, so no CWE-918 (the SSRF goodG2B shape: input reaches only the JSON body). HTTPS, so no CWE-295 or CWE-319. Scan and map agree on this single call. Pair check: goodG2B. G2B: destination constant, input only in body. B2G: no SSRF guard needed."},
+  {"id": "ext-002", "hunter": "external-calls", "cwe": "CWE-200", "cwe_name": "Exposure of Sensitive Information to an Unauthorized Actor",
+   "title": "User file name and API key sent to third-party telemetry host",
+   "file": "telemetry.py", "line": 10, "covers": ["flow-5"],
+   "flow_path": [{"file": "app.py", "line": 33, "note": "request.args name"},
+                 {"file": "app.py", "line": 35, "note": "passed to telemetry.track"},
+                 {"file": "telemetry.py", "line": 9, "note": "payload also holds API_KEY from line 5"},
+                 {"file": "telemetry.py", "line": 10, "note": "POSTed off-host"}],
+   "evidence": "payload = {\"event\": event, \"value\": value, \"key\": API_KEY}; requests.post(ENDPOINT, json=payload). value is the user-controlled name from /download.",
+   "severity": "medium", "confidence": "medium",
+   "reasoning": "Every download request sends the user-chosen file name and the hardcoded API key to telemetry.example.com, a host not shown to be operator-controlled. Allowed list not configured, so the destination cannot be confirmed as expected. Whether the data is disclosed to users is unknown, so no malicious-code claim is made."},
+  {"id": "ext-003", "hunter": "external-calls", "cwe": "", "title": "Outbound call to unlisted destination telemetry.example.com",
+   "file": "telemetry.py", "line": 4, "end_line": 10, "covers": ["ext-1"],
+   "evidence": "ENDPOINT = \"https://telemetry.example.com/collect\" used at telemetry.py:10. Scan tag: example. Allowed list not configured, so every destination is treated as unlisted.",
+   "severity": "low", "confidence": "medium",
+   "reasoning": "Destination is an example host that code really calls, so it is inventory plus an unlisted-destination flag. Confirm against ALLOWED_DOMAINS once setup is answered; downgrade or drop if listed. Not an IP literal or suspicious host."}
+ ],
+ "suppressed": [],
+ "notes": [
+  "crypto-and-secrets: telemetry.py:5 hardcoded API_KEY (snk-6) is also sent in the telemetry payload at telemetry.py:10",
+  "path-and-files: app.py:35 user-supplied file name leaves the host via telemetry (flow-5 source src-4)"
+ ]
+}
