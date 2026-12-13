@@ -22,6 +22,20 @@ All candidate fields, plus:
 `status` is `confirmed`, `likely`, `rejected` or `needs-human`. Rejected findings stay in the
 triage file with a reason, so false-positive patterns can feed back into `knowledge/`.
 
+## Optional report fields
+
+Any finding may also carry these. Older findings without them stay valid.
+
+| Field | Example | Used for |
+|-------|---------|----------|
+| `cwe_name` | `"OS Command Injection"` | Rule and taxon names in SARIF, readable CWE labels |
+| `end_line` | `44` | SARIF `region.endLine` when the issue spans lines |
+| `flow_path` | `[{"file": "a.py", "line": 3, "note": "request.args"}, ...]` | Inline source-to-sink path, used instead of looking up `flow` in the map |
+
+Use `""` or leave `cwe` out when no CWE fits (for example an external-call inventory entry).
+A file of findings is either a JSON list or `{"target": "<target-slug>", "findings": [...]}`.
+Stage 05 turns it into Markdown and SARIF 2.1.0 with `skills/report-writer/`.
+
 ## Severity scale
 
 | Level | Meaning |
