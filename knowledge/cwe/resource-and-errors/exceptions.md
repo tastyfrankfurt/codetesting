@@ -53,4 +53,7 @@ assertion.
 - A broad catch at the very top of a request loop that logs and returns 500 is correct.
 - Best-effort cleanup (`close` in `finally`) with an empty catch is fine.
 - `assert` in tests, or on internal invariants input cannot reach, is not 617.
+- `NDEBUG` only disables `assert` if it is defined before `<assert.h>` is included (or
+  on the compiler command line). A `#define NDEBUG` after the include leaves every
+  assert live. Check the order before calling an assert compiled out.
 - Rust `unwrap()` on values proven present (a regex compiled from a literal) is fine.

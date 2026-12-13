@@ -2,7 +2,9 @@
 
 Part of `index.md`. CWE-563 unused value, 570 and 571 constant expressions, 398 quality
 indicators, 478 missing default, 480 wrong operator, 481 assignment in a condition, 482
-comparison as a statement, 483 block delimitation, 484 omitted break.
+comparison as a statement, 483 block delimitation, 484 omitted break, 628 function call
+with incorrectly specified arguments (683 wrong order, 685 wrong number, 686 wrong type,
+687 wrong value, 688 wrong variable).
 
 ## Sinks
 
@@ -11,6 +13,7 @@ comparison as a statement, 483 block delimitation, 484 omitted break.
 | check that cannot fail | Validation whose condition is always true, so it never rejects |
 | no-effect statement | Result discarded, value assigned and never read, `x == 1;` as a statement |
 | control slip | `if (a = b)`, missing braces, missing `break` or `default` |
+| call mismatch | Arguments that do not fit the callee's parameters by meaning, order or unit |
 
 ## Sanitisers
 
@@ -25,6 +28,13 @@ constant is deliberate, compiler attributes such as `[[fallthrough]]`.
    (CWE-481). Patterns: `direct`.
 3. **Missing break or default.** Fall-through that runs privileged code for a second case.
 4. **Misleading blocks.** Indentation suggests a statement is guarded when it is not (483).
+5. **Swapped or wrong arguments (CASTLE 628).** `write_to_file(text, filename)` against
+   `write_to_file(const char *filename, const char *text)`; `gte(b, a)` where the caller
+   prints "a is smaller"; a decode called as `url_decode(src, dst)`; a hash or modulus
+   helper given the length of the wrong buffer. Method: for each call to a
+   first-party function, read its definition (`xref.py`) and match every argument to
+   the parameter's name and use. Report on the call line; hand the effect (overflow,
+   wrong file written, wrong check) to its family in a note.
 
 ## Safe Shapes
 

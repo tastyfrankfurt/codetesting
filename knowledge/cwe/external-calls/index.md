@@ -25,7 +25,7 @@ What decides the destination or payload:
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `inventory.md` | none | http-request, socket-connect | Every outbound call, expected and unexpected destinations |
+| `inventory.md` | 1327 | http-request, socket-connect | Every outbound call, expected and unexpected destinations, listeners bound to all interfaces |
 | `cleartext-and-tls.md` | 319, 295 | http-request, socket-connect | Plaintext transport and disabled certificate checks. Shared with crypto-and-secrets |
 | `dependencies.md` | 1104 | none (manifest sweep) | Old, vulnerable or abandoned packages in manifests and lock files. Load whenever a manifest is in scope |
 | `ssrf.md` | 918, 941 | http-request, socket-connect | Destinations chosen by input |

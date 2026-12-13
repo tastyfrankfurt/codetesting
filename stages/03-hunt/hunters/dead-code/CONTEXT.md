@@ -1,7 +1,7 @@
 # Hunter: Dead Code
 
 Find code that can never run or whose results are never used, and judge whether it hides risk.
-Covers CWE-561, 563, 570, 571, 398, 478, 480 to 484, 467 to 469 and 489. Follows `skills/hunter-kit/SKILL.md`.
+Covers CWE-561, 563, 570, 571, 398, 478, 480 to 484, 467 to 469, 489, and wrong arguments to a call (628, 683 to 688). Follows `skills/hunter-kit/SKILL.md`.
 Paths are relative to the repository root.
 
 ## Inputs
@@ -26,6 +26,9 @@ Paths are relative to the repository root.
    a build flag makes the branch live in another build: suppress as `live`, say which.
 4. In the files the worklist touches, look for code after `return`, `throw` or `exit`,
    always-true checks that never reject, assignments in conditions and missing breaks.
+   For each call to a first-party function, match each argument to the parameter's
+   name and use in its definition (`logic-errors.md`, shape 5); swapped or wrong
+   arguments are CWE-628 or 683, rated by their effect (low by default).
 5. Rate each case:
 
 | Case | Severity |

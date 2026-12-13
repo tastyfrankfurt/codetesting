@@ -1,7 +1,8 @@
 # Crypto and Secrets: Secrets
 
 Part of `index.md`. CWE-259, 321, 798 hard-coded secrets, 256, 261, 315 plaintext or
-weakly encoded storage, 523 unprotected credential transport in a form or page.
+weakly encoded storage, 522 insufficiently protected credentials (the parent of 256
+and 523), 523 unprotected credential transport in a form or page.
 
 ## Sinks
 
@@ -39,3 +40,9 @@ weakly encoded storage, 523 unprotected credential transport in a form or page.
 - A literal that calls itself fake but is used as a live credential is still a finding
   at severity `low`; triage decides whether it ships.
 - A literal key used only to decrypt a bundled public asset can be acceptable. Say why.
+- Keys meant to be public (a browser maps key, a publishable payment key) are not 798.
+- Credentials read from the environment, a database row or a key file are not 798.
+  Whether that store is protected is a 522 question about the store, not the code.
+- CASTLE's 522 cases store passwords in a database, a config file or `/etc/passwd`
+  in clear. Report 256 when the password itself sits in clear, 522 when the
+  credential is stored or sent with weak protection of another kind.

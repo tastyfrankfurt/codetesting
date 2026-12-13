@@ -28,7 +28,7 @@ No taint. Start from:
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
 | `unreachable.md` | 561, 489, 912 | none | Uncalled functions, dead branches, code after exit, dormant dangerous code. Shared with malicious-code |
-| `logic-errors.md` | 563, 570, 571, 398, 478, 480, 481, 482, 483, 484 | none | Always-true or false checks, operator slips, fall-through, no-effect code |
+| `logic-errors.md` | 563, 570, 571, 398, 478, 480, 481, 482, 483, 484, 628, 683, 685, 686, 687, 688 | none | Always-true or false checks, operator slips, fall-through, no-effect code, wrong arguments to a call |
 | `pointer-quality.md` | 467, 468, 469 | memory-copy | `sizeof` on pointers, pointer scaling and subtraction. Shared with memory-buffers |
 
 ## Juliet Cases Studied

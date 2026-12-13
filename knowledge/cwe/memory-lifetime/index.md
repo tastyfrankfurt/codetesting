@@ -10,7 +10,8 @@ leak (401), uninitialised use (457, 665, 824), NULL dereference (476, 690 unchec
 return then deref), freeing memory not on the heap (590), freeing a pointer not at the
 start of its buffer (761), mismatched allocate and release (762), returning a pointer to
 a stack variable (562), assigning a fixed address (587), access of a child of a
-non-structure pointer (588), and type confusion (843). Mostly C and C++. In managed
+non-structure pointer (588), type confusion and bad casts (843, 704), pointers built from
+untrusted values (822, 823), expired pointers (825) and reliance on undefined behaviour (758). Mostly C and C++. In managed
 languages the matching issues are NULL dereference, resource leaks (resource-and-errors
 family) and use of disposed objects.
 
@@ -27,9 +28,9 @@ which buffer to free.
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `release.md` | 401, 415, 416, 590, 761, 762 | free-or-release, deref | Use after free, double free, bad and mismatched frees, leaks |
+| `release.md` | 401, 415, 416, 590, 761, 762, 763, 825 | free-or-release, deref | Use after free, double free, bad and mismatched frees, leaks |
 | `null-and-init.md` | 476, 690, 457, 665, 824 | deref | NULL dereference and uninitialised use |
-| `scope-and-type.md` | 562, 587, 588, 843 | deref | Stack addresses, fixed addresses, type confusion |
+| `scope-and-type.md` | 562, 587, 588, 704, 758, 822, 823, 843 | deref, pointer-cast | Stack addresses, fixed and untrusted addresses, casts and type confusion |
 
 ## Rules across sub-files
 

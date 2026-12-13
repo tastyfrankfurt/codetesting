@@ -1,7 +1,7 @@
 # Memory Buffers: Indexes and Pointer Arithmetic
 
-Part of `index.md`. CWE-124 underwrite, 126 over-read, 127 under-read, 129 index
-validation, 193 off-by-one.
+Part of `index.md`. CWE-124 underwrite, 125 out-of-bounds read (parent of 126 over-read
+and 127 under-read), 129 index validation, 193 off-by-one.
 
 ## Sinks
 
@@ -25,6 +25,14 @@ validation, 193 off-by-one.
    `via-opaque-type`.
 4. **Over-read.** Reading `n` bytes from a buffer holding fewer, often a length taken
    from the message rather than the buffer.
+5. **Length from the wrong object (CASTLE 125, 787).** `sizeof(arr) / sizeof(arr[0])`
+   inside a function where `arr` is a pointer parameter, a count kept for one array and
+   used on another, or a loop bound read from input with no tie to the array size.
+6. **Fixed index past a fixed array.** `int a[5]; return a[5];` or a constant offset
+   beyond the declared size. No taint is needed; compare the numbers.
+
+Name read faults CWE-125 (the Top 25 base) and give 126 or 127 in `cwe_name` when the
+direction matters. Writes are 787, as in `copies.md`.
 
 ## Safe Shapes
 

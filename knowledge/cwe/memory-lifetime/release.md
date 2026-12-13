@@ -1,7 +1,8 @@
 # Memory Lifetime: Release Errors
 
 Part of `index.md`. CWE-416 use after free, 415 double free, 590 free of non-heap
-memory, 761 free not at start, 762 mismatched release, 401 leak.
+memory, 761 free not at start, 762 and 763 mismatched or invalid release, 825 expired
+pointer use, 401 leak.
 
 ## Sinks
 
@@ -29,7 +30,8 @@ memory, 761 free not at start, 762 mismatched release, 401 leak.
 3. **Mismatched release.** `new[]` then `delete`, `malloc` then `delete`, `new` then
    `free`. Patterns: `via-container`, `cross-file`.
 4. **Free of non-heap memory.** `free` on a stack array, `alloca` result or static.
-5. **Free in the middle.** Pointer advanced by a loop (`data++`) then freed.
+5. **Free in the middle.** Pointer advanced by a loop (`data++`), by `strchr` or by a
+   search helper, or swapped with an advanced pointer, then freed (761).
 6. **Leak.** Allocation in a loop or error path without release, or pointer overwritten.
 
 ## Safe Shapes
@@ -44,3 +46,9 @@ memory, 761 free not at start, 762 mismatched release, 401 leak.
 - Ownership transfer: a callee that frees a pointer it was given on purpose is fine if
   the caller never touches it again.
 - Leaks in `main` right before exit are `info` at most.
+- **Swap helpers (CASTLE 401, 415, 416).** `f(&a, &b)` that swaps two pointers can hide
+  a bug or undo one. Trace which block each name holds after every call before you
+  report a free, a use or a leak. Triage saw five false positives from this shape.
+- **Macros that free.** A `CHECK_NULL(p)` or `CLEANUP(p)` macro may call `free`. Expand
+  every macro on the path before deciding a pointer is still live, and before deciding
+  a `free` never runs (`#define false 1` makes `if (false)` true).

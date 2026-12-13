@@ -59,6 +59,11 @@ calls. The mapper tags it in addition to any taint source on the same value.
 | `download-exec` | fetch code or data and run or load it | external-calls, malicious-code |
 | `regex-test` | matching input against a regular expression (`test`, `match`, `re.search`, `Regex.IsMatch`) | resource-and-errors (1333) |
 | `lock-or-thread` | lock, unlock, thread start, signal handler registration, shared static | resource-and-errors, concurrency |
+| `pointer-cast` | cast between unrelated pointer types, or between an integer and a pointer | memory-lifetime (704, 843, 822) |
+| `assertion` | `assert` and its kin on a value the program does not control | resource-and-errors (617) |
+| `recursion` | a call that re-enters the calling function, directly or through others | resource-and-errors (674) |
+| `loop-bound` | a loop whose exit depends on data or on an update in the body | resource-and-errors (834, 835) |
+| `return-check` | the test of a call's result against its failure value | resource-and-errors (252, 253) |
 
 ## Sanitiser kinds
 

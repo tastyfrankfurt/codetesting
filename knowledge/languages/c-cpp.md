@@ -34,6 +34,8 @@ knowledge.
 | crypto | `crypto-call` | `CryptEncrypt`, `CryptCreateHash(CALG_MD5)`, OpenSSL `EVP_des_*`, `EVP_rc4`, `*_ecb`, `rand` for keys |
 | resource-and-errors | `regex-test` | `std::regex_match`, `regex_search`, PCRE `pcre_exec` with nested quantifiers on input (backtracking engines) |
 | concurrency | `lock-or-thread` | `signal`/`sigaction` handlers calling `printf`, `malloc`, `free`; globals written from `pthread_create` workers; `strtok`, `localtime` in threads |
+| memory-lifetime | `pointer-cast` | `(int *)char_buf`, `(T *)int_value`, `reinterpret_cast`, `&float_var` passed as `int *`. Byte views (`char *`, `void *`) are not sinks |
+| resource-and-errors | `assertion` | `assert(expr)` on input or on a value a caller controls |
 | auth-and-secrets | `credential-use` | `strcmp` on passwords, PAM conversation code, `jwt_decode` without a key, `memcmp` on HMACs |
 | external-calls | `socket-connect`, `http-request` | `connect`, `getaddrinfo`, `curl_easy_setopt(CURLOPT_URL)`, `WinHttpOpenRequest`, `InternetOpenUrl` |
 
@@ -60,6 +62,21 @@ knowledge.
 | `implicit-call` | constructors, destructors, copy and move operators, static initialisers, `__attribute__((constructor))` |
 | `via-container` | arrays of structs, `std::vector`, `std::map`, linked lists |
 | `via-async` | `pthread_create`, `std::thread`, `std::async`, completion callbacks |
+
+## Preprocessor and wrapper traps
+
+Read macros and helpers before judging a path. Small benchmarks such as CASTLE hide the
+answer here on purpose, and real code does it by accident.
+
+| Trap | What it changes |
+|------|-----------------|
+| `#define NDEBUG` after `#include <assert.h>` | Asserts stay live; only a define before the include, or `-DNDEBUG`, removes them |
+| `#define false 1`, `#define TRUE 0`, redefined `NULL` or `free` | Conditions and calls mean the opposite of how they read |
+| Helper that `exit`s on failure (`xmalloc`, `die`) | Callers need no NULL check |
+| Macro that frees or returns (`CHECK_NULL(p)`) | A later `free` or use may be a double free or use after free |
+| Pointer swap helper `f(&a, &b)` | Which block a name holds changes after the call |
+| `scanf("%9d")`, `"%19s"` width | Bounds the read: compare the width with the buffer size minus one |
+| `printf("%s", s)` | Safe format; only a non-literal first format argument is CWE-134 |
 
 ## Dead and malicious signals
 

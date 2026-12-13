@@ -26,5 +26,10 @@
   "download-exec": ["CWE-494", "CWE-829", "CWE-506"],
   "lock-or-thread": ["CWE-667", "CWE-833", "CWE-362", "CWE-364"],
   "regex-test": ["CWE-1333"],
+  "pointer-cast": ["CWE-843", "CWE-704", "CWE-822"],
+  "assertion": ["CWE-617"],
+  "recursion": ["CWE-674"],
+  "loop-bound": ["CWE-835", "CWE-834"],
+  "return-check": ["CWE-253", "CWE-252"],
   "sensitive-field": ["CWE-312", "CWE-359", "CWE-532"]
 }

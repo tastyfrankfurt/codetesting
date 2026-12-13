@@ -27,9 +27,9 @@ Two kinds of finding:
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `return-values.md` | 252, 253 | none | Ignored and misread results of calls that can fail |
-| `exceptions.md` | 390, 391, 396, 397, 248, 755, 617 | none | Swallowed, generic and uncaught exceptions; fail-open handlers; assertions |
-| `exhaustion.md` | 400, 770, 789, 606, 674, 834, 835, 1333 | allocation, regex-test | Allocation, loops, recursion and regexes sized by input |
+| `return-values.md` | 252, 253 | return-check | Ignored and misread results of calls that can fail |
+| `exceptions.md` | 390, 391, 396, 397, 248, 755, 617 | assertion | Swallowed, generic and uncaught exceptions; fail-open handlers; assertions |
+| `exhaustion.md` | 400, 770, 789, 606, 674, 834, 835, 1333 | allocation, regex-test, recursion, loop-bound | Allocation, loops, recursion and regexes sized by input |
 | `handles.md` | 404, 459, 772, 775 | free-or-release | Files, sockets, connections and temp files not released on every path |
 | `locks.md` | 667, 764, 765, 832, 833 | lock-or-thread | Lock pairing, ordering, double lock and unlock. Concurrency references it |
 | `../memory-lifetime/release.md` | 401 | free-or-release | Heap memory leaks. Owned by memory-lifetime |

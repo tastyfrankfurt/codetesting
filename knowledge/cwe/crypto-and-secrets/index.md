@@ -31,10 +31,10 @@ of a literal, for example a console read in the C cases.
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `secrets.md` | 256, 259, 261, 315, 321, 523, 798 | credential-use | Hard-coded and plaintext-stored secrets |
+| `secrets.md` | 256, 259, 261, 315, 321, 522, 523, 798 | credential-use | Hard-coded and plaintext-stored secrets |
 | `storage.md` | 311, 312 | sql-query, file-path | Personal and financial data stored in clear. Starts from `sensitive-field` sources |
 | `algorithms.md` | 325, 327, 328, 329, 759, 760, 780, 916, 208 | crypto-call | Ciphers, modes, hashes, IVs, salts, padding |
-| `randomness.md` | 336, 338 | crypto-call | Weak PRNGs and fixed seeds for security values |
+| `randomness.md` | 330, 336, 338 | crypto-call | Weak PRNGs and fixed seeds for security values |
 | `../external-calls/cleartext-and-tls.md` | 319, 295 | http-request, socket-connect | Secrets in transit. Owned by external-calls |
 
 ## Juliet Cases Studied
