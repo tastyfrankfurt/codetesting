@@ -1,8 +1,9 @@
 # Resource and Errors: Locks
 
 Part of `index.md`. CWE-667 improper locking, 764 multiple locks, 765 multiple unlocks,
-832 unlock of a resource that is not locked, 833 deadlock, plus 366 race within a thread
-and 364 signal handler race until a concurrency family exists.
+832 unlock of a resource that is not locked, 833 deadlock. Owned here; the concurrency
+family references this file. Races on shared data (366, 364) are in
+`../concurrency/shared-state.md` and `../concurrency/signals.md`.
 
 ## Sinks
 
@@ -33,15 +34,12 @@ and 364 signal handler race until a concurrency family exists.
    twice (self-deadlock), unlocked twice, or unlocked when never locked.
 3. **Lock order inversion.** Juliet bad (833, Java): thread A takes `x` then `y`, thread
    B takes `y` then `x`.
-4. **Unsynchronised shared data.** Juliet bad (366): two threads update one counter or
-   pointer without a lock. Juliet bad (364): a signal handler and the main code share
-   state. Check-then-act on shared state is the same shape.
 
 ## Safe Shapes
 
 - goodG2B: data touched by only one thread, or immutable after start.
-- goodB2G: Juliet's good variants lock around the shared update, or use the same order
-  in every thread.
+- goodB2G: Juliet's good variants release on every path, lock once, or use the same
+  order in every thread.
 
 ## False Positive Traps
 

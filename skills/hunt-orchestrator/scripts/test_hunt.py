@@ -40,8 +40,8 @@ def main():
         for row in fam.subfiles(name):
             expect(row["exists"], f"{name} index row resolves: {row['path']}")
     got = [h["hunter"] for h in plan(dmap, str(MAP), "targets/sample-app")["hunters"]]
-    expect(got == ["injection", "path-and-files", "crypto-and-secrets", "access-control", "dead-code",
-                   "malicious-code", "external-calls"], f"plan picks seven hunters: {got}")
+    expect(got == ["injection", "path-and-files", "crypto-and-secrets", "access-control", "auth-and-secrets",
+                   "dead-code", "malicious-code", "external-calls"], f"plan picks eight hunters: {got}")
     inj = build(dmap, "injection")
     expect([f["flow"]["id"] for f in inj["flows"]] == ["flow-1", "flow-2", "flow-3"], "injection flows")
     expect(sorted(inj["knowledge"]["load"]) == ["knowledge/cwe/injection/command-exec.md",

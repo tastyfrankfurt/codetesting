@@ -28,10 +28,12 @@ adding a family. The grouping is a proposal awaiting human review (Research Chec
 | `memory-buffers/` | memory-buffers | 121, 122, 123, 124, 126, 127, 129 (J), 680, 785, 805, 806, 193 (J), 135, 170, 464 |
 | `memory-lifetime/` | memory-lifetime | 401, 415, 416, 457, 476, 590, 690, 761, 762, 665, 824, 843, 562, 587, 588 |
 | `numeric/` | numeric | 190, 191, 194, 195, 196, 197, 369, 681, 839 |
-| `crypto-and-secrets/` | crypto-and-secrets | 256, 259, 261 (J), 315 (J), 319, 321, 325, 327, 328, 329 (J), 336, 338, 759, 760, 780, 523 (J) |
+| `crypto-and-secrets/` | crypto-and-secrets | 256, 259, 261 (J), 315 (J), 319, 321, 798, 325, 327, 328, 329 (J), 336, 338, 759, 760, 780, 523 (J) |
 | `info-exposure/` | info-exposure | 200, 359, 209 (J), 210, 550, 14, 226, 244, 591, 532, 533, 534, 535, 526, 598 (J), 615 (J) |
-| `resource-and-errors/` | resource-and-errors | 252, 253, 390, 391, 396, 397, 248 (J), 755, 617, 400, 770, 789, 606, 674, 834, 835, 1333, 404, 459, 772, 775, 667, 764, 765, 832, 833 (J), 366, 364 |
-| `access-control/` | access-control | 284, 285, 306, 862, 863, 620, 639, 566 (J), 250, 266, 269, 271, 272, 273, 732 |
+| `resource-and-errors/` | resource-and-errors | 252, 253, 390, 391, 396, 397, 248 (J), 755, 617, 400, 770, 789, 606, 674, 834, 835, 1333, 404, 459, 772, 775, 667, 764, 765, 832, 833 (J) |
+| `concurrency/` | concurrency | 362, 366, 364, 479, 663, 828, 543 (J), 567 (J), 609 (J), 572 (J), 383 (J), 820, 821, 367 |
+| `access-control/` | access-control | 284, 285, 306, 862, 863, 639, 566 (J), 250, 266, 269, 271, 272, 273, 732 |
+| `auth-and-secrets/` | auth-and-secrets | 287, 288, 290, 307, 521, 1391, 204, 620, 640, 384, 613, 352, 347, 345, 294 |
 | `deserialization/` | deserialization | 502, 499 (J), 498 (J), 470 (J) when driven by data, 915, 1321, 611, 776 |
 | `dead-code/` | dead-code (existing hunter) | 561, 563, 570, 571, 398, 478, 481, 482, 483, 484, 480, 467, 468, 469 |
 | `malicious-code/` | malicious-code (existing hunter) | 506, 510, 511, 912, 507 |
@@ -62,9 +64,13 @@ the table now has a knowledge folder.
 |----------|----------|
 | 1 (first pass) | injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls |
 | 2 (second pass) | web-output, info-exposure, resource-and-errors, access-control, deserialization |
+| 3 (added) | concurrency, auth-and-secrets. Suggested to reach about 16 families; awaiting human confirmation |
 
 CWE-566 moved from web-output to access-control in the second pass: it is an
 authorisation flaw that only happens to use SQL, and access-control owns `objects.md`.
+The third pass moved 366 and 364 from resource-and-errors to concurrency, and 620 from
+access-control to auth-and-secrets. CWE-367 sits in two rows: path-and-files owns the
+file knowledge, concurrency reviews it as a race.
 
 ## Choosing hunters from the map
 
@@ -73,9 +79,9 @@ authorisation flaw that only happens to use SQL, and access-control owns `object
 3. Always run dead-code, malicious-code and external-calls. They do not depend on taint.
 4. A CWE not in the table goes to the closest family by sink kind, with a note in the
    hunter output so research can place it.
-5. Run access-control whenever the map has an entry point an outside caller can reach
-   (`http-route`, `serverless`, `event`). Its findings are structural (a missing check),
-   so the mapper rarely leaves a CWE hint for it.
+5. Run access-control and auth-and-secrets whenever the map has an entry point an
+   outside caller can reach (`http-route`, `serverless`, `event`). Their findings are
+   structural (a missing or weak check), so the mapper rarely leaves a CWE hint for them.
 
 ## CWE ids that change names
 

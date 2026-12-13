@@ -1,6 +1,6 @@
 # Hunter: Access Control
 
-Missing or broken checks on who may do what: missing authentication or authorisation on entry points (CWE-306, 862, 863, 284, 285), unverified password change (620), records chosen by a request key with no ownership check (639, 566), and privilege handling and file permissions (250, 266, 269, 271, 272, 273, 732). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Missing or broken checks on who may do what: missing authentication or authorisation on entry points (CWE-306, 862, 863, 284, 285), records chosen by a request key with no ownership check (639, 566), and privilege handling and file permissions (250, 266, 269, 271, 272, 273, 732). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
 
@@ -21,7 +21,7 @@ Paths are relative to the repository root. The CWE grouping awaits human review.
 - **Check placement.** A check must run before the action on every path, including error and alternate content types. A check that only hides a UI element is not a guard.
 - **Client-side trust.** Roles, prices or user ids taken from the request body or a cookie the client can edit.
 - **IDOR.** A prepared statement keyed only by a request id is still 566: binding stops injection, not access. Look for the owner or tenant in the same query.
-- **Hand-offs.** Hard-coded bypass users or magic tokens go to malicious-code as a note.
+- **Hand-offs.** Hard-coded bypass users or magic tokens go to malicious-code as a note. Flaws in how login, sessions or tokens work go to auth-and-secrets.
 
 ## Pair check in this family
 

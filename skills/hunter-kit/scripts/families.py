@@ -14,13 +14,13 @@ CWE_DIR = ROOT / "knowledge" / "cwe"
 HUNTER_DIR = ROOT / "stages" / "03-hunt" / "hunters"
 ALWAYS = ("dead-code", "malicious-code", "external-calls")
 # Families that review entry points rather than flows (taxonomy "Choosing hunters", rule 5).
-ENTRY_FAMILIES = ("access-control",)
+ENTRY_FAMILIES = ("access-control", "auth-and-secrets")
 REACHABLE_ENTRY_KINDS = ("http-route", "serverless", "event")
 # CWEs the mapper hints that the taxonomy table does not list yet. Each goes to the
 # closest family by sink kind (taxonomy "Choosing hunters", rule 4). Research should
 # move these into the table; until then every plan names them in its notes.
 UNPLACED = {"CWE-94": "injection", "CWE-95": "injection", "CWE-1336": "injection",
-            "CWE-73": "path-and-files", "CWE-798": "crypto-and-secrets",
+            "CWE-73": "path-and-files",
             "CWE-120": "memory-buffers", "CWE-787": "memory-buffers",
             "CWE-489": "dead-code", "CWE-295": "external-calls"}
 ROW = re.compile(r"^\|\s*`(?P<file>[\w-]+)(?:/|\.md)`\s*\|\s*(?P<hunter>[\w-]+)[^|]*\|(?P<cwes>[^|]+)\|")

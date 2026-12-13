@@ -19,8 +19,8 @@ Every hunter follows `skills/hunter-kit/SKILL.md` and adds its own checks.
 | Hunter | Runs When | Knowledge |
 |--------|-----------|-----------|
 | `dead-code/`, `malicious-code/`, `external-calls/` | Always | `knowledge/cwe/<hunter>/` index and sub-files |
-| `access-control/` | The map has a reachable entry point (`http-route`, `serverless`, `event`), or a hint maps to it | `knowledge/cwe/access-control/` index and sub-files |
-| `injection/`, `path-and-files/`, `memory-buffers/`, `memory-lifetime/`, `numeric/`, `crypto-and-secrets/`, `web-output/`, `info-exposure/`, `resource-and-errors/`, `access-control/`, `deserialization/` | A `cwe_hints` entry or sink kind maps to the family | `knowledge/cwe/<family>/` index and sub-files |
+| `access-control/`, `auth-and-secrets/` | The map has a reachable entry point (`http-route`, `serverless`, `event`), or a hint maps to it | `knowledge/cwe/<family>/` index and sub-files |
+| `injection/`, `path-and-files/`, `memory-buffers/`, `memory-lifetime/`, `numeric/`, `crypto-and-secrets/`, `web-output/`, `info-exposure/`, `resource-and-errors/`, `concurrency/`, `deserialization/` | A `cwe_hints` entry or sink kind maps to the family | `knowledge/cwe/<family>/` index and sub-files |
 
 Families come from `knowledge/juliet/cwe-taxonomy.md`, followed as written while the
 grouping awaits human review. A new family starts from `hunters/_cwe-family-template/`.

@@ -1,6 +1,6 @@
 # Hunter: Resource and Errors
 
-Resources and error paths handled badly: unchecked return values (CWE-252, 253), swallowed, generic or uncaught exceptions (390, 391, 396, 397, 248, 755) and reachable assertions (617), exhaustion from input-sized allocations, loops, recursion and regexes (400, 770, 789, 606, 674, 834, 835, 1333), handles not released (404, 459, 772, 775), and locks (667, 764, 765, 832, 833, 366, 364). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Resources and error paths handled badly: unchecked return values (CWE-252, 253), swallowed, generic or uncaught exceptions (390, 391, 396, 397, 248, 755) and reachable assertions (617), exhaustion from input-sized allocations, loops, recursion and regexes (400, 770, 789, 606, 674, 834, 835, 1333), handles not released (404, 459, 772, 775), and lock pairing (667, 764, 765, 832, 833). Races on shared data belong to concurrency. Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
 

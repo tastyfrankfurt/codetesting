@@ -6,11 +6,11 @@ sub-file uses the headings Sinks, Sanitisers, Unsafe Shapes, Safe Shapes, False 
 ## Scope
 
 Missing or broken decisions about who may do what. Missing authentication or
-authorisation on an entry point (CWE-306, 862, 863, 284, 285), sensitive actions without
-re-verification (620), record access by a key the user controls (639, 566), and
+authorisation on an entry point (CWE-306, 862, 863, 284, 285), record access by a key the user controls (639, 566), and
 privilege handling: running with more privilege than needed, failing to drop it, or not
 checking the drop (250, 266, 269, 271, 272, 273, 732). Hard-coded bypass credentials are
-owned by malicious-code and referenced here.
+owned by malicious-code and referenced here. How authentication itself works
+(login, sessions, tokens, 620) is auth-and-secrets; this family owns missing checks.
 
 ## Sources
 
@@ -25,7 +25,7 @@ Juliet's good source for 566 is a key derived from the session, not the request.
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `routes.md` | 284, 285, 306, 862, 863, 620 | none | Entry points missing an authn or authz check; checks in the wrong place |
+| `routes.md` | 284, 285, 306, 862, 863 | none | Entry points missing an authn or authz check; checks in the wrong place |
 | `objects.md` | 639, 566 | sql-query | Records chosen by a request key with no ownership or tenant check (IDOR) |
 | `privileges.md` | 250, 266, 269, 271, 272, 273, 732 | os-command, file-path | Excess privilege, missing or unchecked drops, permissive file modes |
 | `../malicious-code/backdoors.md` | 510 | credential-use | Magic users and tokens that skip checks. Owned by malicious-code |
@@ -48,6 +48,5 @@ CWE284_Improper_Access_Control (C: `CreateFile`, `RegCreateKeyEx` and similar wi
 NULL or permissive security descriptor), CWE250_Execution_with_Unnecessary_Privileges
 (C: privileged call made while elevated), CWE266_Incorrect_Privilege_Assignment, CWE272_
 Least_Privilege_Violation (C: privilege not dropped after use), CWE273_Improper_Check_
-for_Dropped_Privileges (C: `setuid` result unchecked), CWE620_Unverified_Password_Change
-(C). CWE-285, 306, 639, 862, 863, 269, 271 and 732 come from CWE guidance; web route
+for_Dropped_Privileges (C: `setuid` result unchecked). CWE-285, 306, 639, 862, 863, 269, 271 and 732 come from CWE guidance; web route
 patterns come from framework documentation. Read as text for shape only.

@@ -24,5 +24,5 @@
   "http-request": ["CWE-918", "CWE-319"],
   "socket-connect": ["CWE-918", "CWE-319"],
   "download-exec": ["CWE-494", "CWE-829", "CWE-506"],
-  "lock-or-thread": ["CWE-667", "CWE-833"]
+  "lock-or-thread": ["CWE-667", "CWE-833", "CWE-362"]
 }

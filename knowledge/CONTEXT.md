@@ -36,5 +36,6 @@ Agents load single files from here, never the whole folder.
 | `juliet/cwe-taxonomy.md` | Written. Family proposal, awaiting human review |
 | `cwe/` injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls | Written (first pass), split into index plus sub-files |
 | `cwe/` web-output, info-exposure, resource-and-errors, access-control, deserialization | Written (second pass), index plus sub-files, per-language sink tables |
+| `cwe/` concurrency, auth-and-secrets | Written (third pass). Suggested families, awaiting human confirmation |
 | `languages/porting-guide.md` | Written. How to carry the patterns to any language |
 | `languages/` c-cpp, java, python, javascript, go, csharp, rust | Written. Only C/C++ and Java are Juliet-backed |

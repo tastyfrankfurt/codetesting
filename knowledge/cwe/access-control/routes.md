@@ -1,8 +1,8 @@
 # Access Control: Routes and Checks
 
 Part of `index.md`. CWE-306 missing authentication for a critical function, 862 missing
-authorisation, 863 incorrect authorisation, 284 and 285 as their parents, and 620
-unverified password change.
+authorisation, 863 incorrect authorisation, and 284 and 285 as their parents. Owned
+here; auth-and-secrets references this file for routes with no authentication at all.
 
 ## Sinks
 
@@ -25,7 +25,6 @@ export, money movement, account change.
 |-------|-------|
 | Deny by default | Global authentication with explicit, reviewed exceptions |
 | Role or permission check | Server-side, before the action, using identity from the verified session or token |
-| Re-verification | Old password, recent login or a verified token before password, email or MFA changes (620) |
 
 ## Unsafe Shapes
 
@@ -38,8 +37,6 @@ export, money movement, account change.
    403; the side effect already happened.
 5. **Role from the client.** `if request.json["role"] == "admin"`, an unverified JWT
    claim (`alg: none`, signature not checked), or a cookie flag.
-6. **Unverified change.** Juliet bad (620): password changed without the old password or
-   a valid reset token.
 
 ## Safe Shapes
 
