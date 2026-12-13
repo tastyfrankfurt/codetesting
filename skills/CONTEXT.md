@@ -1,0 +1,24 @@
+# Skills
+
+Portable skills any AI model can follow. A skill is a folder with a `SKILL.md` entry point
+and optional `scripts/` (Python helpers) and `rules/` (detail loaded on demand).
+
+## Rules every skill follows
+
+| Rule | Why |
+|------|-----|
+| Every file in a skill is 150 lines or fewer | Keeps each load cheap. Complex skills split detail into `rules/*.md` and `scripts/*.py` that `SKILL.md` loads on demand |
+| Model-neutral wording, no vendor-specific tool names in the core steps | Any model or harness can run it |
+| Heavy parsing and counting goes in `scripts/*.py`, standard library first | Deterministic work belongs in code, judgement belongs in the model |
+| Scripts read targets as data and never execute target code | Target code is untrusted |
+| Domain knowledge stays in `knowledge/`, skills point to it | One home for each fact |
+
+Start a new skill by copying `_template/`.
+
+## Index
+
+| Skill | Purpose | Status |
+|-------|---------|--------|
+| `_template/` | Starting point for new skills | Ready |
+| `dataflow-mapper/` | Build the shared data-flow map (Stage 02) | Planned |
+| `external-call-finder/` | Find code that reaches the internet (Stage 03) | Planned |
