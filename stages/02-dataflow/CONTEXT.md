@@ -12,6 +12,8 @@ Every hunter reads this map instead of re-reading the whole codebase.
 | Skill | `../../skills/dataflow-mapper/SKILL.md` | Full file, once it exists | How to build the map |
 | Knowledge | `../../knowledge/languages/<lang>.md` | Sources, Sinks | APIs to treat as sources and sinks |
 | Knowledge | `../../knowledge/juliet/flow-patterns.md` | Pattern list | Vocabulary for the `pattern` field |
+| Knowledge | `../../knowledge/juliet/source-sink-kinds.md` | Kind tables | Vocabulary for node `kind` fields |
+| Knowledge | `../../knowledge/languages/porting-guide.md` | Full file | Only when no language file exists for the target |
 | Target | `targets/<project>/` | Files in scope only | The code |
 
 ## Process

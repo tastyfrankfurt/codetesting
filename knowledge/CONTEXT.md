@@ -9,7 +9,7 @@ Agents load single files from here, never the whole folder.
 
 | Folder | Holds | Loaded By |
 |--------|-------|-----------|
-| `juliet/` | How Juliet structures a test case: CWE grouping, bad and good variants, flow-variant patterns | Stage 02 mapper, research |
+| `juliet/` | How Juliet structures a test case: CWE grouping, bad and good variants, flow-variant patterns, node kinds | Stage 02 mapper, Stage 03 hunter selection, research |
 | `cwe/` | One file per CWE family: sources, sinks, sanitisers, safe and unsafe shapes, common false positives | The matching hunter only |
 | `languages/` | One file per language: source and sink APIs, idioms that hide flows | Stage 02 mapper, hunters that need it |
 
@@ -24,6 +24,13 @@ Agents load single files from here, never the whole folder.
 
 | File | Status |
 |------|--------|
-| `juliet/*` | Not written yet. First research task. |
-| `cwe/*` | Not written yet. Families decided during research. |
-| `languages/*` | Not written yet. |
+| `juliet/test-case-anatomy.md` | Written. Naming, function roles, case types |
+| `juliet/flow-patterns.md` | Written. Pattern vocabulary for the map's `pattern` field |
+| `juliet/control-flow-patterns.md`, `juliet/data-flow-patterns.md` | Written. Tracing rules per pattern |
+| `juliet/good-bad-pairs.md` | Written. bad, goodG2B, goodB2G decision method |
+| `juliet/source-sink-kinds.md` | Written. `kind` vocabulary for map nodes |
+| `juliet/cwe-taxonomy.md` | Written. Family proposal, awaiting human review |
+| `cwe/` injection, memory-buffers, memory-lifetime, numeric, crypto-and-secrets, path-and-files, dead-code, malicious-code, external-calls | Written (first pass) |
+| `cwe/` web-output, info-exposure, resource-and-errors, access-control, deserialization | Not written yet. Next pass |
+| `languages/porting-guide.md` | Written. How to carry the patterns to any language |
+| `languages/` c-cpp, java, python, javascript, go, csharp, rust | Written. Only C/C++ and Java are Juliet-backed |

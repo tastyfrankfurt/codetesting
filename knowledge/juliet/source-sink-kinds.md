@@ -1,0 +1,68 @@
+# Source and Sink Kinds
+
+The `kind` vocabulary for nodes in the data-flow map. Juliet's functional variants name a
+small, repeated set of sources and sinks. They are generalised here into language-neutral
+kinds. Concrete APIs per language live in `knowledge/languages/<lang>.md`.
+
+## Source kinds
+
+| Kind | Juliet functional variant names | Trust | Typical CWEs it feeds |
+|------|--------------------------------|-------|-----------------------|
+| `network-read` | `connect_socket`, `listen_socket` (C), `connect_tcp`, `listen_tcp`, `URLConnection` (J) | untrusted | all injection, memory, numeric |
+| `http-input` | `getParameter_Servlet`, `getQueryString_Servlet`, `getCookies_Servlet`, headers (J) | untrusted | injection, web-output, path |
+| `console-read` | `console`, `fgets`, `fscanf` (C), `console_readLine`, `readLine` (J) | untrusted | numeric, memory, injection |
+| `file-read` | `file` (C), `File`, `PropertiesFile` (J) | depends on who writes the file | injection, path, numeric |
+| `env-read` | `environment` (C), `Environment` (J) | untrusted in most threat models | injection, path, 426, 427 |
+| `property-read` | `Property` (J, `System.getProperty`) | depends on deployment | injection, path |
+| `db-read` | `database` (J) | stored data, second-order taint | injection, web-output |
+| `cli-arg` | `argv`, `main(String[] args)` | untrusted for setuid or services | injection, memory |
+| `random` | `rand` (C), `random` (J) | not attacker-chosen, but unbounded | numeric, crypto (338) |
+| `boundary-value` | `large`, `negative`, `zero`, `max`, `min`, `fixed` | fixed but dangerous | numeric, memory |
+| `ipc-read` | pipes, shared memory, message queues | untrusted across a trust boundary | all |
+| `deserialised` | object read from bytes | untrusted if bytes are | deserialization, all |
+
+`boundary-value` is Juliet's way of making a fixed value harmful: `data = INT_MAX` then
+`data + 1`. It is a G2B source for injection but a bad source for numeric flaws. Trust is
+decided per family, not per source.
+
+## Sink kinds
+
+| Kind | Examples of the operation | Family |
+|------|---------------------------|--------|
+| `os-command` | shell or process execution | injection |
+| `sql-query` | building or running a query string | injection |
+| `ldap-query`, `xpath-query` | directory or XML queries | injection |
+| `format-string` | printf-family format argument | injection |
+| `log-write` | writing to logs | injection (117), info-exposure |
+| `http-response` | writing to a page, header, cookie or redirect | web-output |
+| `file-path` | open, create, delete, include by name | path-and-files |
+| `library-load` | load a library or executable by name or search path | injection (114, 426, 427) |
+| `memory-copy` | copy, move, concatenate into a buffer | memory-buffers |
+| `array-index` | index or pointer arithmetic with a computed offset | memory-buffers |
+| `allocation` | size argument to an allocator | memory-buffers, numeric, resource |
+| `free-or-release` | free, delete, close, dispose | memory-lifetime |
+| `deref` | dereference of a pointer or reference | memory-lifetime |
+| `arithmetic` | add, subtract, multiply, cast, divide | numeric |
+| `crypto-call` | cipher, hash, key, random for security | crypto-and-secrets |
+| `credential-use` | password or key passed to an auth API | crypto-and-secrets |
+| `deserialise` | decode bytes into objects | deserialization |
+| `reflection` | load a class or call a method by name | injection (470) |
+| `http-request` | outbound HTTP or HTTPS call | external-calls |
+| `socket-connect` | outbound TCP, UDP or DNS | external-calls |
+| `download-exec` | fetch code or data and run or load it | external-calls, malicious-code |
+| `lock-or-thread` | lock, unlock, thread start | resource-and-errors |
+
+## Sanitiser kinds
+
+| Kind | Meaning |
+|------|---------|
+| `allowlist` | Value checked against a fixed set of allowed values |
+| `range-check` | Numeric value checked for both bounds before use |
+| `length-check` | Size checked against the destination capacity |
+| `parameterise` | Value bound as data, never parsed as code (prepared statement, exec array) |
+| `encode` | Output encoding for the sink's context (HTML, URL, shell, LDAP) |
+| `canonicalise` | Path resolved then checked against a base directory |
+| `type-convert` | Parsed into a narrow type (integer, enum, UUID) that cannot carry syntax |
+| `null-check` | Pointer or result checked before use |
+
+A sanitiser only counts for the families its kind protects. The family files say which.
