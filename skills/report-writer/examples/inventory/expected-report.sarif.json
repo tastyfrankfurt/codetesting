@@ -1,0 +1,120 @@
+{
+ "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "codetesting-sast",
+     "informationUri": "https://github.com/tastyfrankfurt/codetesting",
+     "version": "0.1.0",
+     "rules": [
+      {
+       "id": "CWE-506",
+       "name": "CWE506",
+       "shortDescription": {"text": "Embedded Malicious Code"},
+       "defaultConfiguration": {"level": "error"},
+       "properties": {"tags": ["security", "hunter/malicious-code", "external/cwe/cwe-506"], "security-severity": "9.5"},
+       "helpUri": "https://cwe.mitre.org/data/definitions/506.html",
+       "relationships": [{"target": {"id": "506", "toolComponent": {"name": "CWE"}}, "kinds": ["superset"]}]
+      },
+      {
+       "id": "CWE-561",
+       "name": "CWE561",
+       "shortDescription": {"text": "Dead Code"},
+       "defaultConfiguration": {"level": "note"},
+       "properties": {"tags": ["security", "hunter/dead-code", "external/cwe/cwe-561"]},
+       "helpUri": "https://cwe.mitre.org/data/definitions/561.html",
+       "relationships": [{"target": {"id": "561", "toolComponent": {"name": "CWE"}}, "kinds": ["superset"]}]
+      },
+      {
+       "id": "SAST-external-calls",
+       "name": "SASTexternalcalls",
+       "shortDescription": {"text": "Outbound HTTP call to a hard-coded host"},
+       "defaultConfiguration": {"level": "note"},
+       "properties": {"tags": ["security", "hunter/external-calls"]}
+      }
+     ],
+     "supportedTaxonomies": [{"name": "CWE"}]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "CWE-506",
+     "ruleIndex": 0,
+     "level": "error",
+     "message": {
+      "text": "Base64 blob decoded and passed to exec(). exec(base64.b64decode(BLOB)) runs code that is not visible in the source"
+     },
+     "locations": [
+      {
+       "physicalLocation": {"artifactLocation": {"uri": "app/plugins/loader.py", "uriBaseId": "SRCROOT"}, "region": {"startLine": 44}}
+      }
+     ],
+     "taxa": [{"id": "506", "toolComponent": {"name": "CWE"}}],
+     "partialFingerprints": {"codetestingFinding/v1": "68055bb70fa8786eb556f860cd16d586"},
+     "properties": {
+      "id": "mal-001",
+      "hunter": "malicious-code",
+      "severity": "critical",
+      "confidence": "medium",
+      "fix": "Remove the blob and the exec() call, then audit the commit that added them.",
+      "reasoning": "Obfuscated execution with no business reason found, the owner must confirm intent",
+      "status": "needs-human"
+     }
+    },
+    {
+     "ruleId": "SAST-external-calls",
+     "ruleIndex": 2,
+     "level": "note",
+     "message": {
+      "text": "Outbound HTTP call to a hard-coded host. curl_easy_setopt(h, CURLOPT_URL, \"http://updates.example.net/check\")"
+     },
+     "locations": [
+      {"physicalLocation": {"artifactLocation": {"uri": "src/update.c", "uriBaseId": "SRCROOT"}, "region": {"startLine": 15}}}
+     ],
+     "partialFingerprints": {"codetestingFinding/v1": "73da23b24099fe07a82aec025891a96c"},
+     "properties": {
+      "id": "ext-001",
+      "hunter": "external-calls",
+      "severity": "info",
+      "confidence": "high",
+      "reasoning": "Plain HTTP update check, owner should confirm the host is expected",
+      "status": "needs-human"
+     }
+    },
+    {
+     "ruleId": "CWE-561",
+     "ruleIndex": 1,
+     "level": "note",
+     "message": {"text": "Function never called. old_parser() has no callers and is listed in the map's unreached nodes"},
+     "locations": [
+      {"physicalLocation": {"artifactLocation": {"uri": "src/legacy.c", "uriBaseId": "SRCROOT"}, "region": {"startLine": 5}}}
+     ],
+     "taxa": [{"id": "561", "toolComponent": {"name": "CWE"}}],
+     "partialFingerprints": {"codetestingFinding/v1": "f196110da81ef6b29f0195d6aa031527"},
+     "properties": {
+      "id": "dead-001",
+      "hunter": "dead-code",
+      "severity": "info",
+      "confidence": "medium",
+      "fix": "Delete old_parser().",
+      "status": "confirmed"
+     }
+    }
+   ],
+   "columnKind": "unicodeCodePoints",
+   "taxonomies": [
+    {
+     "name": "CWE",
+     "organization": "MITRE",
+     "informationUri": "https://cwe.mitre.org/",
+     "taxa": [
+      {"id": "506", "name": "Embedded Malicious Code", "helpUri": "https://cwe.mitre.org/data/definitions/506.html"},
+      {"id": "561", "name": "Dead Code", "helpUri": "https://cwe.mitre.org/data/definitions/561.html"}
+     ]
+    }
+   ]
+  }
+ ]
+}

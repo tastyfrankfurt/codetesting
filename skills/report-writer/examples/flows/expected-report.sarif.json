@@ -1,0 +1,145 @@
+{
+ "$schema": "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "codetesting-sast",
+     "informationUri": "https://github.com/tastyfrankfurt/codetesting",
+     "version": "0.1.0",
+     "rules": [
+      {
+       "id": "CWE-78",
+       "name": "CWE78",
+       "shortDescription": {"text": "OS Command Injection"},
+       "defaultConfiguration": {"level": "error"},
+       "properties": {"tags": ["security", "hunter/injection", "external/cwe/cwe-78"], "security-severity": "8.0"},
+       "helpUri": "https://cwe.mitre.org/data/definitions/78.html",
+       "relationships": [{"target": {"id": "78", "toolComponent": {"name": "CWE"}}, "kinds": ["superset"]}]
+      },
+      {
+       "id": "CWE-89",
+       "name": "CWE89",
+       "shortDescription": {"text": "SQL Injection"},
+       "defaultConfiguration": {"level": "warning"},
+       "properties": {"tags": ["security", "hunter/injection", "external/cwe/cwe-89"], "security-severity": "5.5"},
+       "helpUri": "https://cwe.mitre.org/data/definitions/89.html",
+       "relationships": [{"target": {"id": "89", "toolComponent": {"name": "CWE"}}, "kinds": ["superset"]}]
+      }
+     ],
+     "supportedTaxonomies": [{"name": "CWE"}]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "CWE-78",
+     "ruleIndex": 0,
+     "level": "error",
+     "message": {
+      "text": "OS command built from network input. system(buf) where buf comes from recv() at src/net.c:88 with no sanitiser"
+     },
+     "locations": [{"physicalLocation": {"artifactLocation": {"uri": "src/cmd.c", "uriBaseId": "SRCROOT"}, "region": {"startLine": 40}}}],
+     "taxa": [{"id": "78", "toolComponent": {"name": "CWE"}}],
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {"artifactLocation": {"uri": "src/net.c", "uriBaseId": "SRCROOT"}, "region": {"startLine": 88}},
+            "message": {"text": "network-read: recv(sock, buf, len, 0)"}
+           },
+           "kinds": ["source"]
+          },
+          {
+           "location": {"physicalLocation": {"artifactLocation": {"uri": "src/main.c", "uriBaseId": "SRCROOT"}, "region": {"startLine": 31}}},
+           "kinds": ["step"]
+          },
+          {
+           "location": {
+            "physicalLocation": {"artifactLocation": {"uri": "src/cmd.c", "uriBaseId": "SRCROOT"}, "region": {"startLine": 40}},
+            "message": {"text": "os-command: system(buf)"}
+           },
+           "kinds": ["sink"]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {"codetestingFinding/v1": "507bbfec14c40094e1a600dfe1179983"},
+     "properties": {
+      "id": "inj-001",
+      "hunter": "injection",
+      "severity": "high",
+      "confidence": "high",
+      "fix": "Call execv() with a fixed program path and pass the input as one argument, never through a shell.",
+      "reasoning": "recv() fills buf, which reaches system() unchanged",
+      "merged_from": ["inj-001", "inj-004"],
+      "flow": "flow-3",
+      "verifier_notes": "Re-read src/cmd.c:40 and src/net.c:88, no validation between them.",
+      "status": "confirmed"
+     }
+    },
+    {
+     "ruleId": "CWE-89",
+     "ruleIndex": 1,
+     "level": "warning",
+     "message": {"text": "SQL query concatenated with a request parameter. query = \"SELECT * FROM users WHERE name='\" + name + \"'\""},
+     "locations": [
+      {"physicalLocation": {"artifactLocation": {"uri": "app/users.py", "uriBaseId": "SRCROOT"}, "region": {"startLine": 27}}}
+     ],
+     "taxa": [{"id": "89", "toolComponent": {"name": "CWE"}}],
+     "codeFlows": [
+      {
+       "threadFlows": [
+        {
+         "locations": [
+          {
+           "location": {
+            "physicalLocation": {"artifactLocation": {"uri": "app/routes.py", "uriBaseId": "SRCROOT"}, "region": {"startLine": 12}},
+            "message": {"text": "request.args['name']"}
+           },
+           "kinds": ["source"]
+          },
+          {
+           "location": {
+            "physicalLocation": {"artifactLocation": {"uri": "app/users.py", "uriBaseId": "SRCROOT"}, "region": {"startLine": 27}},
+            "message": {"text": "cursor.execute(query)"}
+           },
+           "kinds": ["sink"]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {"codetestingFinding/v1": "909d2ffd74b718c6ebf34ac021b1cbef"},
+     "properties": {
+      "id": "inj-002",
+      "hunter": "injection",
+      "severity": "medium",
+      "confidence": "medium",
+      "fix": "Use a parameterised query: cursor.execute(sql, (name,)).",
+      "reasoning": "Assumes the route is reachable without login",
+      "status": "likely"
+     }
+    }
+   ],
+   "columnKind": "unicodeCodePoints",
+   "taxonomies": [
+    {
+     "name": "CWE",
+     "organization": "MITRE",
+     "informationUri": "https://cwe.mitre.org/",
+     "taxa": [
+      {"id": "78", "name": "OS Command Injection", "helpUri": "https://cwe.mitre.org/data/definitions/78.html"},
+      {"id": "89", "name": "SQL Injection", "helpUri": "https://cwe.mitre.org/data/definitions/89.html"}
+     ]
+    }
+   ]
+  }
+ ]
+}
