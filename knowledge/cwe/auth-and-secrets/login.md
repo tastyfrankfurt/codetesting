@@ -3,7 +3,8 @@
 Part of `index.md`. CWE-287 improper authentication, 288 bypass through an alternate
 path, 290 bypass by spoofing, 307 no limit on failed attempts, 521 weak password
 requirements, 1391 weak or default credentials, 204 response discrepancy (user
-enumeration), 620 unverified password change, 640 weak password recovery.
+enumeration), 620 unverified password change, 640 weak password recovery, 308 single-factor
+authentication where a second factor is required.
 
 ## Sinks
 
@@ -45,6 +46,8 @@ The sink is the decision that a caller is authenticated.
 7. **Unverified change.** Juliet bad (620): password change without the old password.
    Weak recovery: security questions, predictable reset tokens, tokens that never expire
    or are not invalidated after use (640).
+8. **Skippable second factor.** The session is marked logged in before the MFA step,
+   so the next request skips it; or the API path has no MFA at all (308).
 
 ## Safe Shapes
 

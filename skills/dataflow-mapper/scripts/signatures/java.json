@@ -34,7 +34,9 @@
     {"kind": "credential-use", "re": "\\bDriverManager\\.getConnection\\([^)]*,\\s*\"[^\"]*\"\\s*\\)|\\bnew\\s+PasswordAuthentication\\(|(?i:\\b(?:password|secret|apikey)\\s*=\\s*\"[^\"]{4,}\")"},
     {"kind": "deserialise", "re": "\\.readObject\\(|\\bXMLDecoder\\b|\\benableDefaultTyping\\(|\\bnew\\s+Yaml\\(\\)"},
     {"kind": "http-request", "re": "\\.openConnection\\(|\\.openStream\\(|\\bHttpClient\\b|\\.send(?:Async)?\\(\\s*\\w+\\s*,\\s*HttpResponse|\\bRestTemplate\\b|\\bWebClient\\.(?:create|builder)\\(|\\bOkHttpClient\\b"},
-    {"kind": "socket-connect", "re": "\\bnew\\s+Socket\\(|\\.lookup\\(|\\bInetAddress\\.getByName\\(|\\bSocketChannel\\.open\\(|\\bTransport\\.send\\("}
+    {"kind": "socket-connect", "re": "\\bnew\\s+Socket\\(|\\.lookup\\(|\\bInetAddress\\.getByName\\(|\\bSocketChannel\\.open\\(|\\bTransport\\.send\\("},
+    {"kind": "lock-or-thread", "re": "\\bsynchronized\\b|\\bnew\\s+(?:Thread|ReentrantLock|Semaphore)\\b|\\b\\w*[tT]hread\\w*\\.(?:run|start)\\(\\)|\\bExecutors\\.new\\w+\\(|\\bsun\\.misc\\.Signal\\.handle\\(|\\bvolatile\\b"},
+    {"kind": "credential-use", "re": "\\bJWT\\.(?:decode|require)\\(|\\bJwts\\.parser\\w*\\(|\\.parse(?:Unsecured\\w*|ClaimsJws|SignedClaims)\\(|\\.matches\\(\\s*\\w+\\s*,\\s*\\w+"}
   ],
   "sanitisers": [
     {"kind": "parameterise", "re": "\\.set(?:String|Int|Long|Object|Date)\\(\\s*\\d|\\bprepareStatement\\(\\s*\"[^\"]*\\?"},

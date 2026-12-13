@@ -31,6 +31,8 @@ knowledge.
 | memory-lifetime | `free-or-release` | `free`, `delete`, `delete[]`, `fclose`, `CloseHandle`, `munmap` |
 | path-and-files | `file-path` | `fopen`, `open`, `CreateFile`, `remove`, `rename`, `tmpnam`, `mktemp`, `access` then `open` |
 | crypto | `crypto-call` | `CryptEncrypt`, `CryptCreateHash(CALG_MD5)`, OpenSSL `EVP_des_*`, `EVP_rc4`, `*_ecb`, `rand` for keys |
+| concurrency | `lock-or-thread` | `signal`/`sigaction` handlers calling `printf`, `malloc`, `free`; globals written from `pthread_create` workers; `strtok`, `localtime` in threads |
+| auth-and-secrets | `credential-use` | `strcmp` on passwords, PAM conversation code, `jwt_decode` without a key, `memcmp` on HMACs |
 | external-calls | `socket-connect`, `http-request` | `connect`, `getaddrinfo`, `curl_easy_setopt(CURLOPT_URL)`, `WinHttpOpenRequest`, `InternetOpenUrl` |
 
 ## Sanitisers
@@ -42,6 +44,8 @@ knowledge.
 | numeric | check both bounds before the operation, `__builtin_*_overflow` | checking after the operation |
 | memory-lifetime | `p = NULL` after `free`, RAII, `unique_ptr` | checking a copy of the pointer |
 | path-and-files | `realpath` then prefix check, `mkstemp`, `O_EXCL` with `O_NOFOLLOW` | `strstr(path, "..")` before decoding |
+| concurrency | `volatile sig_atomic_t` flag set in the handler, `std::mutex` with `lock_guard`, `std::atomic`, `_r` functions | `volatile` alone for shared data between threads |
+| auth-and-secrets | `jwt_decode` with the key and algorithm checked, `CRYPTO_memcmp` | `strcmp` on secrets, a key read but never compared |
 
 ## Flow idioms
 

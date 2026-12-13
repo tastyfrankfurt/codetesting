@@ -53,4 +53,5 @@ Context (J), CWE567_Unsynchronized_Access_to_Shared_Data (J: a static field writ
 servlet requests), CWE609_Double_Checked_Locking (J), CWE572_Call_to_Thread_run_instead_
 of_start (J), CWE383_J2EE_Bad_Practices_Direct_Use_of_Threads (J), CWE367_TOC_TOU
 (owned by path-and-files). CWE-362, 663, 820, 821 and 828 come from CWE guidance.
-Read as text for shape only.
+Worked twins in seven languages: `skills/dataflow-mapper/examples/relay-app/`. Read as
+text for shape only.

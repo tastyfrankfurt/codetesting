@@ -39,7 +39,8 @@
     {"kind": "reflection", "re": "(?<![\\w.])getattr\\(|\\bglobals\\(\\)\\["},
     {"kind": "memory-copy", "re": "\\bctypes\\.(?:memmove|memset|cast|string_at)\\("},
     {"kind": "http-request", "re": "\\b(?:requests|httpx)\\.(?:get|post|put|delete|patch|head|request|Session|Client|AsyncClient)\\b|\\burlopen\\(|\\bhttp\\.client\\.HTTPS?Connection|\\baiohttp\\.ClientSession"},
-    {"kind": "socket-connect", "re": "\\.connect(?:_ex)?\\(\\s*\\(|\\bsocket\\.(?:create_connection|gethostbyname|getaddrinfo)\\(|\\bsmtplib\\.SMTP|\\bftplib\\.FTP"}
+    {"kind": "socket-connect", "re": "\\.connect(?:_ex)?\\(\\s*\\(|\\bsocket\\.(?:create_connection|gethostbyname|getaddrinfo)\\(|\\bsmtplib\\.SMTP|\\bftplib\\.FTP"},
+    {"kind": "credential-use", "re": "\\bjwt\\.(?:decode|get_unverified_\\w+)\\(|\\bverify_signature\\b|\\bcheck_password(?:_hash)?\\(|\\blogin_user\\("}
   ],
   "sanitisers": [
     {"kind": "parameterise", "re": "\\.execute\\(\\s*['\"][^'\"]*(?:\\?|%s|:\\w+)[^'\"]*['\"]\\s*,|\\bsubprocess\\.\\w+\\(\\s*\\["},

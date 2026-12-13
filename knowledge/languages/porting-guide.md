@@ -43,6 +43,9 @@ Only the concrete API names change. A language file maps kinds to APIs.
 | numeric | all, harm differs | C: memory harm. Managed: logic, money, allocation size |
 | memory-buffers, memory-lifetime | C, C++, and native or unsafe code elsewhere | `ctypes`, N-API, cgo, Rust `unsafe` and FFI, C# `unsafe` blocks, `Span<T>` with `unsafe`, JNI |
 | deserialization | all | `pickle`, `yaml.load`, `BinaryFormatter`, Java `readObject`, `node-serialize` |
+| info-exposure, resource-and-errors, access-control | all | Error pages, logs, handles and route checks differ only by framework |
+| concurrency | all, model differs | Threads (C, C++, Java, C#), goroutines (Go), event loop races across `await` (JS/TS, Python asyncio), signals (C, C++). Safe Rust: logic races only |
+| auth-and-secrets | any language that authenticates callers | JWT libraries, session middleware and CSRF defaults differ per framework; the shapes do not |
 
 ## Writing a new language file
 

@@ -34,6 +34,7 @@ python3 skills/hunt-orchestrator/scripts/dedupe.py stages/03-hunt/output/*-candi
 | `sample-app/sample-app-triage.md` | 04 | Merges, rejections, false-positive patterns |
 | `sample-app/added/*.json` | 03 | access-control and auth-and-secrets, planned once taxonomy rule 5 existed. Not triaged |
 | `portal-app/` | 03 | Second target for the second-pass and added families. See its README |
+| `relay-app/` | 03 | Third target: concurrency and auth-and-secrets twins in seven languages. See its README |
 
 ## What the pair method did
 
