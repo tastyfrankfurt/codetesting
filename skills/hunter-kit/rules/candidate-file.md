@@ -52,6 +52,7 @@ triage can read it as a findings file, and adds two lists triage needs.
 | memory-lifetime | `life` | deserialization | `des` |
 | numeric | `num` | dead-code | `dead` |
 | external-calls | `ext` | malicious-code | `mal` |
+| concurrency | `conc` | auth-and-secrets | `auth` |
 
 ## Suppressed entries
 

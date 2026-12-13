@@ -50,3 +50,12 @@ To reach `sample-app-dataflow.json` the model, following the rules:
 - Crypto and secrets hunter: snk-6, a hard-coded key.
 - Dead-code hunter: dead-1 (a shell sink in dead code) and dead-2 (a command sink behind a
   constant-false flag). Both are worth a note to the malicious-code hunter.
+
+## Second sample: portal-app
+
+`portal-app/` (four files) plants bad and good twins for web-output, info-exposure,
+resource-and-errors, access-control, deserialization, concurrency and auth-and-secrets.
+`portal-app-seed.json` is the raw seed and `portal-app-dataflow.json` the confirmed map
+(11 flows); the map's notes record the structural cases no sink kind fits (the coupon
+race, the webhook check, routes without decorators). The hunter run is in
+`skills/hunt-orchestrator/examples/portal-app/`.

@@ -5,7 +5,7 @@ Paths are relative to the repository root.
 
 <!-- Copy this folder to hunters/<family>/ when a family is added to knowledge/juliet/cwe-taxonomy.md.
      Without knowledge/cwe/<family>/ yet, add an "Interim knowledge" table and Shared sub-files
-     rows, and cap confidence at medium, as web-output/ does. Add the id prefix to skills/hunter-kit/rules/candidate-file.md. -->
+     rows, and cap confidence at medium until research writes the folder. Add the id prefix to skills/hunter-kit/rules/candidate-file.md. -->
 
 ## Inputs
 

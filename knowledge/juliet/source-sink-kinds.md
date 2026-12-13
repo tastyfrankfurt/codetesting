@@ -52,7 +52,7 @@ decided per family, not per source.
 | `http-request` | outbound HTTP or HTTPS call | external-calls |
 | `socket-connect` | outbound TCP, UDP or DNS | external-calls |
 | `download-exec` | fetch code or data and run or load it | external-calls, malicious-code |
-| `lock-or-thread` | lock, unlock, thread start | resource-and-errors |
+| `lock-or-thread` | lock, unlock, thread start | resource-and-errors, concurrency |
 
 ## Sanitiser kinds
 

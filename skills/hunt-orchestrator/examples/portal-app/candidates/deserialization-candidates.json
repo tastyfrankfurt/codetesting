@@ -1,0 +1,13 @@
+{
+ "hunter": "deserialization",
+ "target": "portal-app",
+ "findings": [
+  {"id": "des-001", "hunter": "deserialization", "cwe": "CWE-502", "cwe_name": "Deserialization of Untrusted Data", "title": "POST /import unpickles the base64-decoded request body", "file": "app.py", "line": 90, "flow": "flow-7", "covers": ["flow-7", "src-20", "snk-9"], "flow_path": [{"file": "app.py", "line": 90, "note": "request.get_data(): raw POST body of /import, written by any client holding a session cookie"}, {"file": "app.py", "line": 90, "note": "base64.b64decode() only changes encoding, then pickle.loads() rebuilds arbitrary objects"}], "evidence": "prefs = pickle.loads(base64.b64decode(request.get_data()))  # app.py:90, route /import POST, guarded only by @auth.login_required (auth.py:29-35)", "severity": "critical", "confidence": "high", "reasoning": "Origin: the HTTP request body of POST /import (app.py:87-90), written entirely by the client. The only gate is auth.login_required, which checks that 'uid' is in the Flask session (auth.py:32); any registered user passes, and because app.secret_key is the constant 'dev' (app.py:16) the signed session cookie can likely be forged, making the endpoint effectively reachable without an account (that part is owned by auth-and-secrets). base64 decoding is not a guard. pickle.loads executes __reduce__ payloads during decoding, so this is remote code execution as the service user; no gadget library is needed, pickle itself is the gadget set. The result is only used for sorted(prefs) at app.py:91, but the code already ran inside pickle.loads. Every hop re-read in the target. The twin at app.py:97 (/import/safe) uses json.loads, showing the intended fix: replace pickle with json into plain types, or at minimum verify an HMAC with a server-side secret before decoding. Pair check: bad. G2B ruled out: the bytes are the raw request body from request.get_data() at app.py:90, attacker-controlled. B2G ruled out: no signature check, Unpickler.find_class allowlist or data-only format runs before pickle.loads at app.py:90; base64 decoding is not a sanitiser for CWE-502."}
+ ],
+ "suppressed": [],
+ "notes": [
+  "deserialization: app.py:97 import_prefs_safe (ep-11) uses json.loads on the request body into plain types; data-only format, goodB2G for CWE-502, not reported. Map has no sink node for it.",
+  "deserialization: sweep of app.py, auth.py, coupons.py and store.py found no other decoders (no yaml, marshal, shelve, jsonpickle, joblib, torch/numpy loaders, XML parsers) and no request-to-object binding (CWE-915/1321).",
+  "auth-and-secrets: app.py:16 app.secret_key = 'dev' lets an attacker forge the Flask session cookie and pass auth.login_required, which turns des-001 into an unauthenticated RCE."
+ ]
+}

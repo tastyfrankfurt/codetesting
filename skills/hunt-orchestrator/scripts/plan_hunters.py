@@ -8,6 +8,7 @@ Usage:
 Follows "Choosing hunters from the map" in knowledge/juliet/cwe-taxonomy.md: every cwe_hints
 value on sources, sinks, external calls and unreached nodes is looked up in the family
 table; each family with a hit runs; dead-code, malicious-code and external-calls always run;
+entry-point families (access-control) run when the map has reachable entry points;
 a CWE the table lacks goes to the closest family by sink kind, with a note. Each planned
 hunter gets the four-item brief from shared/subagent-protocol.md. Prints a markdown table.
 """
@@ -41,6 +42,10 @@ def plan(dmap, map_path, target):
             if section == "sinks":
                 for name in fam.kind_families().get(node.get("kind"), []):
                     reasons.setdefault(name, []).append(f"sink kind {node.get('kind')} on {node.get('id')}")
+    reachable = [e for e in dmap.get("entry_points", []) if e.get("kind") in fam.REACHABLE_ENTRY_KINDS]
+    if reachable:
+        for name in fam.ENTRY_FAMILIES:
+            reasons.setdefault(name, []).insert(0, f"{len(reachable)} reachable entry points to compare")
     for name in fam.ALWAYS:
         reasons.setdefault(name, []).insert(0, "always runs")
     order = fam.family_names()

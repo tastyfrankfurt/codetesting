@@ -1,11 +1,8 @@
 # Hunter: Information Exposure
 
-Sensitive data reaching someone who should not see it: generic exposure (CWE-200), error messages and stack traces (209), logs (532, 533, 534, 535), memory not cleared (226, 244), secrets in query strings (598), shell error output (526), and comments holding secrets (615). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Sensitive data reaching someone who should not see it: generic and personal data exposure (CWE-200, 359), error messages and stack traces (209, 210, 550), logs and shell output (532, 533, 534, 535, 526), memory not cleared or swappable (14, 226, 244, 591), secrets in query strings (598), and comments holding secrets (615). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
-
-Knowledge gap: `knowledge/cwe/info-exposure/` is not written yet (taxonomy priority 2). Use the
-interim table below and the shared sub-files listed in Inputs, and cap confidence at medium.
 
 ## Inputs
 
@@ -14,21 +11,9 @@ interim table below and the shared sub-files listed in Inputs, and cap confidenc
 | Method | `skills/hunter-kit/SKILL.md` | Full file | Shared steps, scripts, output rules |
 | Worklist | `python3 skills/hunter-kit/scripts/select_flows.py <map> info-exposure -o /tmp/info-exposure-worklist.json` | Read the whole output file | Flows, lone nodes and the knowledge to load |
 | Data-flow map | `stages/02-dataflow/output/<target-slug>-dataflow.json` | Ids the worklist names | Paths to read |
-| Kinds | `knowledge/juliet/source-sink-kinds.md` | Sink kinds, Sanitiser kinds | Vocabulary until the family folder exists |
-| Shared sub-files | `knowledge/cwe/injection/format-and-splitting.md` | Full file | Log sinks |
-| Shared sub-files | `knowledge/cwe/crypto-and-secrets/secrets.md` | Full file | What counts as a secret |
+| Knowledge | `knowledge/cwe/info-exposure/index.md`, then each sub-file in the worklist's `knowledge.load` | Full files | What bad and good look like, per language |
 | Pairs | `knowledge/juliet/good-bad-pairs.md`, `skills/hunter-kit/rules/pair-verdict.md` | Decision method, full rule | Cut false positives |
 | Target | `targets/<project>/` | Files on worklist paths | Confirm each path |
-
-## Interim knowledge
-
-| Sink | Unsafe when | Real guard |
-|------|-------------|------------|
-| `log-write` | Logger calls, `print`, `console.log` with passwords, tokens, keys, card numbers or personal data | Redaction or a fixed message with no sensitive fields |
-| error response | Stack traces, exception text, SQL errors or debug pages returned to the client (`debug=True`, `printStackTrace` to the response) | Generic error to the client, detail to a server log |
-| URL | Secrets in GET query strings, redirects or referrers | POST body or header |
-| memory | Secret buffers freed or reused without clearing (C, C++) | `explicit_bzero`, `SecureZeroMemory`, `memset_s` |
-| comment | Credentials or internal hosts in shipped comments | Removed from shipped files |
 
 ## Family checks
 

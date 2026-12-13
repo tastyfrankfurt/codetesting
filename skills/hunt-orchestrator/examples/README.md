@@ -32,6 +32,8 @@ python3 skills/hunt-orchestrator/scripts/dedupe.py stages/03-hunt/output/*-candi
 | `sample-app/sample-app-hunt-summary.md` | 03 | `collect.py` output: counts, notes, plan notes |
 | `sample-app/sample-app-findings.json` | 04 | 10 candidates triaged: 5 confirmed, 1 likely, 2 needs-human, 2 rejected |
 | `sample-app/sample-app-triage.md` | 04 | Merges, rejections, false-positive patterns |
+| `sample-app/added/*.json` | 03 | access-control and auth-and-secrets, planned once taxonomy rule 5 existed. Not triaged |
+| `portal-app/` | 03 | Second target for the second-pass and added families. See its README |
 
 ## What the pair method did
 
