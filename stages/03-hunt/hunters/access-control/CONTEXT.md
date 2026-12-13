@@ -9,7 +9,7 @@ Paths are relative to the repository root. The CWE grouping awaits human review.
 | Source | File/Location | Section/Scope | Why |
 |--------|--------------|---------------|-----|
 | Method | `skills/hunter-kit/SKILL.md` | Full file | Shared steps, scripts, output rules |
-| Worklist | `python3 skills/hunter-kit/scripts/select_flows.py <map> access-control -o /tmp/access-control-worklist.json` | Read the whole output file | Flows, lone nodes and the knowledge to load |
+| Worklist | `python3 skills/hunter-kit/scripts/select_flows.py <map> access-control -o /tmp/access-control-worklist.json` | Read the whole output file | Flows, lone nodes, every entry point, and the knowledge to load |
 | Data-flow map | `stages/02-dataflow/output/<target-slug>-dataflow.json` | Ids the worklist names | Paths to read |
 | Knowledge | `knowledge/cwe/access-control/index.md`, then each sub-file in the worklist's `knowledge.load` | Full files | What bad and good look like, per language |
 | Pairs | `knowledge/juliet/good-bad-pairs.md`, `skills/hunter-kit/rules/pair-verdict.md` | Decision method, full rule | Cut false positives |

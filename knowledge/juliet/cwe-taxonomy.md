@@ -73,6 +73,9 @@ authorisation flaw that only happens to use SQL, and access-control owns `object
 3. Always run dead-code, malicious-code and external-calls. They do not depend on taint.
 4. A CWE not in the table goes to the closest family by sink kind, with a note in the
    hunter output so research can place it.
+5. Run access-control whenever the map has an entry point an outside caller can reach
+   (`http-route`, `serverless`, `event`). Its findings are structural (a missing check),
+   so the mapper rarely leaves a CWE hint for it.
 
 ## CWE ids that change names
 

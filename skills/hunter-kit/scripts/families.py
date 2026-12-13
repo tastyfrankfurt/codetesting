@@ -13,6 +13,9 @@ KINDS = ROOT / "knowledge" / "juliet" / "source-sink-kinds.md"
 CWE_DIR = ROOT / "knowledge" / "cwe"
 HUNTER_DIR = ROOT / "stages" / "03-hunt" / "hunters"
 ALWAYS = ("dead-code", "malicious-code", "external-calls")
+# Families that review entry points rather than flows (taxonomy "Choosing hunters", rule 5).
+ENTRY_FAMILIES = ("access-control",)
+REACHABLE_ENTRY_KINDS = ("http-route", "serverless", "event")
 # CWEs the mapper hints that the taxonomy table does not list yet. Each goes to the
 # closest family by sink kind (taxonomy "Choosing hunters", rule 4). Research should
 # move these into the table; until then every plan names them in its notes.

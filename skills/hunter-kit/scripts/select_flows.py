@@ -68,7 +68,7 @@ def build(dmap, family):
         "lone_nodes": lone,
         "map_notes": notes,
     }
-    if family == "dead-code":
+    if family == "dead-code" or family in fam.ENTRY_FAMILIES:
         out["entry_points"] = dmap.get("entry_points", [])
     if not know and family not in fam.ALWAYS:
         out["knowledge_gap"] = (f"knowledge/cwe/{family}/ is not written yet. Use the "
