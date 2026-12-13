@@ -7,6 +7,7 @@ Rules:
   - Every skill folder has a SKILL.md with name and description front matter.
   - No em dashes anywhere.
   - No unresolved {{PLACEHOLDERS}} (warning by default, error with --strict).
+  - Harness adapters match their sources (see tools/sync_adapters.py).
 
 Usage: python3 tools/check_structure.py [--strict]
 Exit code 0 when clean, 1 when any error is found.
@@ -14,6 +15,8 @@ Exit code 0 when clean, 1 when any error is found.
 import re
 import sys
 from pathlib import Path
+
+import sync_adapters
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 150
@@ -74,6 +77,7 @@ def main():
                 msg = f"{rel}: unresolved {', '.join(found)}"
                 (errors if strict else warnings).append(msg)
     check_skills(errors)
+    errors.extend(sync_adapters.check())
 
     for msg in warnings:
         print(f"WARN  {msg}")

@@ -13,7 +13,8 @@ and optional `scripts/` (Python helpers) and `rules/` (detail loaded on demand).
 | Scripts read targets as data and never execute target code | Target code is untrusted |
 | Domain knowledge stays in `knowledge/`, skills point to it | One home for each fact |
 
-Start a new skill by copying `_template/`.
+Start a new skill by copying `_template/`, then run `python3 tools/sync_adapters.py` so every
+harness can find it (`.agents/skills/` and `.claude/skills/` get a thin pointer stub).
 
 ## Index
 

@@ -1,6 +1,8 @@
 # Subagent Protocol
 
-How the lead agent runs hunters as subagents. Harness: {{AGENT_HARNESS}}.
+How the lead agent runs hunters as subagents. Harness: any of Claude Code, Codex CLI,
+Gemini CLI, GitHub Copilot or Cursor. Each has a `sast-hunter` subagent adapter built from
+`shared/hunter-agent.md`; `setup/harnesses/README.md` lists the files and the mode each gets.
 
 The protocol is harness-neutral. A harness only needs to start an agent with a prompt,
 let it read files, and collect what it writes. `skills/hunt-orchestrator/` automates the

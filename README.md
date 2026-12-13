@@ -17,7 +17,7 @@ The detection knowledge is distilled from studying how the NSA SARD Juliet test 
 ## Getting started
 
 1. Put the code you want reviewed in `targets/` (it is git-ignored).
-2. Open the repo with your AI agent. `AGENTS.md` is the entry point, and `CLAUDE.md` loads it for Claude Code.
+2. Open the repo with your AI agent. `AGENTS.md` is the entry point. Claude Code, Codex CLI, Gemini CLI, GitHub Copilot and Cursor are supported; see `setup/harnesses/` for each one.
 3. Type `setup` once, then `review targets/<project>`.
 
 ## Rules for contributors
@@ -25,4 +25,5 @@ The detection knowledge is distilled from studying how the NSA SARD Juliet test 
 - Every file in the repo is 150 lines or fewer, Python helpers included. Skills can be as complex as they need, split across `SKILL.md`, `rules/` and `scripts/`.
 - `CONTEXT.md` files: 80 lines max (the ICM routing limit).
 - No em dashes. Plain English.
-- Run `python3 tools/check_structure.py` before you push.
+- Edit skills in `skills/` and the hunter subagent in `shared/hunter-agent.md` only. The per-harness copies in `.agents/`, `.claude/`, `.codex/`, `.gemini/` and `.github/agents/` are generated: run `python3 tools/sync_adapters.py`.
+- Run `python3 tools/check_structure.py` before you push. It fails on stale adapters.

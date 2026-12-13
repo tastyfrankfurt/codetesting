@@ -19,10 +19,11 @@
 - Default: Markdown, with a SARIF export
 
 ### Q3: Which agent harness will run the subagents?
-- Placeholder: `{{AGENT_HARNESS}}`
+- Placeholder: `{{AGENT_HARNESS}}` (answered, already filled in)
 - Files: `shared/subagent-protocol.md`
-- Type: free text
-- Default: Claude Code (Task tool). Any harness that can start an agent with a prompt and files works.
+- Answer: all five supported harnesses: Claude Code, Codex CLI, Gemini CLI, GitHub Copilot
+  and Cursor. The lead agent picks the hunt mode for the harness it is running in, so do not
+  ask this question. Per-harness setup is in `setup/harnesses/`.
 
 ### Q4: How many hunter subagents may run at once?
 - Placeholder: `{{MAX_PARALLEL_HUNTERS}}`
