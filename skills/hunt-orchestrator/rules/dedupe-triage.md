@@ -17,6 +17,12 @@ it reads the code again instead of trusting a hunter's reasoning.
 | Inventory item (`cwe` empty, `info`) and a risk finding on the same call | Keep both. The inventory row is `confirmed` with no `fix`, and goes to the report's inventory section whatever the minimum severity |
 | One root cause seen by two always-run hunters (a dormant debug route as CWE-489 and CWE-912) | One finding, both ids in `merged_from`. Keep the CWE of the hunter whose evidence is stronger and say why in `verifier_notes` |
 
+When rows seem to clash on one line with two CWEs, ask one question: would a single fix
+close both? If yes, it is one root cause: merge (last row, or the CWE-319 row when the
+CWE is shared). If each needs its own fix, they are two weaknesses: keep separate and
+rate together (related-groups row). Root cause is decided at the root-cause location from
+`knowledge/aixcc/candidate-validation.md`, not by the line the hunters cited.
+
 ## Order of work
 
 When there are more groups than you can read deeply, score first, then read
