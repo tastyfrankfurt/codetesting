@@ -1,0 +1,19 @@
+{
+ "target": "sample-webapp",
+ "languages": ["c", "python"],
+ "entry_points": [{"id": "ep-1", "file": "src/main.c", "line": 10, "function": "main", "kind": "cli"}],
+ "sources": [{"id": "src-12", "kind": "network-read", "file": "src/net.c", "line": 88,
+              "function": "read_request", "expr": "recv(sock, buf, len, 0)", "cwe_hints": ["CWE-78"]}],
+ "sinks": [{"id": "snk-4", "kind": "os-command", "file": "src/cmd.c", "line": 40,
+            "function": "run", "expr": "system(buf)", "cwe_hints": ["CWE-78"]}],
+ "sanitisers": [],
+ "flows": [{"id": "flow-3", "source": "src-12", "sink": "snk-4", "sanitisers": [],
+            "path": [{"file": "src/net.c", "line": 88}, {"file": "src/main.c", "line": 31},
+                     {"file": "src/cmd.c", "line": 40}],
+            "pattern": "cross-file", "confidence": "high"}],
+ "external_calls": [{"id": "ext-1", "kind": "http-request", "file": "src/update.c", "line": 15,
+                     "function": "check_update", "expr": "curl_easy_perform(h)", "cwe_hints": ["CWE-319"]}],
+ "unreached": [{"id": "un-1", "kind": "function", "file": "src/legacy.c", "line": 5,
+                "function": "old_parser", "expr": "old_parser()", "cwe_hints": ["CWE-561"]}],
+ "notes": []
+}

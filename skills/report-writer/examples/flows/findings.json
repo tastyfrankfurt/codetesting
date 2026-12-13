@@ -1,0 +1,42 @@
+{
+ "target": "sample-webapp",
+ "findings": [
+  {
+   "id": "inj-001",
+   "hunter": "injection",
+   "cwe": "CWE-78",
+   "cwe_name": "OS Command Injection",
+   "title": "OS command built from network input",
+   "file": "src/cmd.c",
+   "line": 40,
+   "flow": "flow-3",
+   "evidence": "system(buf) where buf comes from recv() at src/net.c:88 with no sanitiser",
+   "severity": "high",
+   "confidence": "high",
+   "reasoning": "recv() fills buf, which reaches system() unchanged",
+   "status": "confirmed",
+   "merged_from": ["inj-001", "inj-004"],
+   "fix": "Call execv() with a fixed program path and pass the input as one argument, never through a shell.",
+   "verifier_notes": "Re-read src/cmd.c:40 and src/net.c:88, no validation between them."
+  },
+  {
+   "id": "inj-002",
+   "hunter": "injection",
+   "cwe": "CWE-89",
+   "cwe_name": "SQL Injection",
+   "title": "SQL query concatenated with a request parameter",
+   "file": "app/users.py",
+   "line": 27,
+   "flow_path": [
+    {"file": "app/routes.py", "line": 12, "note": "request.args['name']"},
+    {"file": "app/users.py", "line": 27, "note": "cursor.execute(query)"}
+   ],
+   "evidence": "query = \"SELECT * FROM users WHERE name='\" + name + \"'\"",
+   "severity": "medium",
+   "confidence": "medium",
+   "reasoning": "Assumes the route is reachable without login",
+   "status": "likely",
+   "fix": "Use a parameterised query: cursor.execute(sql, (name,))."
+  }
+ ]
+}

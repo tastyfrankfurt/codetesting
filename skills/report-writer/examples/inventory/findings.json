@@ -1,0 +1,59 @@
+{
+ "target": "sample-webapp",
+ "findings": [
+  {
+   "id": "mal-001",
+   "hunter": "malicious-code",
+   "cwe": "CWE-506",
+   "cwe_name": "Embedded Malicious Code",
+   "title": "Base64 blob decoded and passed to exec()",
+   "file": "app/plugins/loader.py",
+   "line": 44,
+   "evidence": "exec(base64.b64decode(BLOB)) runs code that is not visible in the source",
+   "severity": "critical",
+   "confidence": "medium",
+   "status": "needs-human",
+   "reasoning": "Obfuscated execution with no business reason found, the owner must confirm intent",
+   "fix": "Remove the blob and the exec() call, then audit the commit that added them."
+  },
+  {
+   "id": "ext-001",
+   "hunter": "external-calls",
+   "cwe": "",
+   "title": "Outbound HTTP call to a hard-coded host",
+   "file": "src/update.c",
+   "line": 15,
+   "evidence": "curl_easy_setopt(h, CURLOPT_URL, \"http://updates.example.net/check\")",
+   "severity": "info",
+   "confidence": "high",
+   "status": "needs-human",
+   "reasoning": "Plain HTTP update check, owner should confirm the host is expected"
+  },
+  {
+   "id": "dead-001",
+   "hunter": "dead-code",
+   "cwe": "CWE-561",
+   "cwe_name": "Dead Code",
+   "title": "Function never called",
+   "file": "src/legacy.c",
+   "line": 5,
+   "evidence": "old_parser() has no callers and is listed in the map's unreached nodes",
+   "severity": "info",
+   "confidence": "medium",
+   "status": "confirmed",
+   "fix": "Delete old_parser()."
+  },
+  {
+   "id": "num-001",
+   "hunter": "numeric",
+   "cwe": "CWE-190",
+   "title": "Possible integer overflow",
+   "file": "src/buf.c",
+   "line": 9,
+   "severity": "low",
+   "confidence": "low",
+   "status": "rejected",
+   "verifier_notes": "len is bounded to 4096 at src/buf.c:6, cannot overflow."
+  }
+ ]
+}

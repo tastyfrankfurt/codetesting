@@ -22,3 +22,4 @@ Start a new skill by copying `_template/`.
 | `_template/` | Starting point for new skills | Ready |
 | `dataflow-mapper/` | Build the shared data-flow map (Stage 02) | Planned |
 | `external-call-finder/` | Find code that reaches the internet (Stage 03) | Planned |
+| `report-writer/` | Markdown report and SARIF 2.1.0 from verified findings (Stage 05) | Ready |
