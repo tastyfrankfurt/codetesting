@@ -70,8 +70,10 @@ A full worked run on the mapper's sample app is in `examples/README.md`.
 
 ## Assumptions
 
-- Harness-neutral. Setup is unanswered, so the parallel limit defaults to 4 and the
-  allowed-domain list is empty (every destination is unlisted).
+- Harness-neutral. Claude Code, Codex CLI, Gemini CLI, GitHub Copilot and Cursor each get a
+  `sast-hunter` subagent adapter (`setup/harnesses/README.md`); any other harness uses a
+  general agent or single-agent mode. Setup is unanswered for the parallel limit (4) and
+  the allowed-domain list (empty, so every destination is unlisted).
 - The CWE grouping is followed as written, pending human review.
 - Candidate ids are unique across hunters because each hunter has its own prefix.
 
