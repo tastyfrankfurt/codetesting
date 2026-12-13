@@ -11,6 +11,7 @@ its documentation and sample cases to understand intent.
 | Juliet documentation | NIST SARD site and the suite's user guide | Test case design, naming, flow variants | The intent behind the suite |
 | Juliet sample cases | A handful of cases per CWE family, read as text | Bad, good-source and good-sink functions | Concrete shapes of each pattern |
 | Knowledge rules | `../knowledge/CONTEXT.md` | "File rules" | Headings and size limits for output files |
+| AIxCC study | `output/aixcc-notes.md` | Sources, proposals | Method knowledge in `../knowledge/aixcc/`, built the same way (read, not run) |
 
 ## Process
 

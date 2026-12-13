@@ -12,6 +12,7 @@ Agents load single files from here, never the whole folder.
 | `juliet/` | How Juliet structures a test case: CWE grouping, bad and good variants, flow-variant patterns, node kinds | Stage 02 mapper, Stage 03 hunter selection, research |
 | `cwe/` | One folder per CWE family: `index.md` plus one sub-file per sub-topic (sinks, sanitisers, safe and unsafe shapes, false positives) | The matching hunter: index first, then only the sub-files its worklist names |
 | `languages/` | One file per language: source and sink APIs, idioms that hide flows | Stage 02 mapper, hunters that need it |
+| `aixcc/` | How the AIxCC finalists ran LLM vulnerability pipelines: agent roles, context, validation, false positives, diffs, patches | Stage 04 triage, the lead agent, skill authors. `index.md` says which sub-file |
 
 ## File rules
 
@@ -39,3 +40,4 @@ Agents load single files from here, never the whole folder.
 | `cwe/` concurrency, auth-and-secrets | Written (third pass), confirmed. Twins in seven languages in the mapper's relay-app sample |
 | `languages/porting-guide.md` | Written. How to carry the patterns to any language |
 | `languages/` c-cpp, java, python, javascript, go, csharp, rust | Written. Only C/C++ and Java are Juliet-backed |
+| `aixcc/` index plus six sub-files | Written. Method knowledge from the AIxCC finals, notes in `research/output/aixcc-notes.md` |

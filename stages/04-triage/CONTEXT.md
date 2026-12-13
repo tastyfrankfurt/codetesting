@@ -14,11 +14,13 @@ Run in a fresh context: triage is a second reader, not the hunter checking itsel
 | Map | `../02-dataflow/output/<target-slug>-dataflow.json` | Flows cited by candidates | Check each path |
 | Format | `../../shared/finding-format.md` | Verified finding, optional report fields, scales | Output shape |
 | Knowledge | `../../knowledge/cwe/<family>/` index and the cited sub-file | False Positive Traps | Only when a verdict is unclear |
+| Method | `../../knowledge/aixcc/candidate-validation.md` | Full file | Score-then-read order, key conditions, witness, root cause |
 
 ## Process
 
 1. Run `skills/hunt-orchestrator/scripts/dedupe.py` on every candidates file to write the triage seed.
-2. For each group, confirm the merge, re-read the cited code and re-run the pair check.
+2. Score the groups, then for each in score order confirm the merge, re-read the cited
+   code, re-run the pair check and write its key conditions.
 3. Set `status`, then recheck severity and confidence against the scales and related groups.
 4. Write a one-line fix for each confirmed or likely finding, and `verifier_notes` for all.
 5. Keep rejected findings with a reason. List recurring false-positive patterns for `knowledge/`.
