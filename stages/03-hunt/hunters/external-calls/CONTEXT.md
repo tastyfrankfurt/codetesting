@@ -1,7 +1,7 @@
 # Hunter: External Calls
 
 Find every place the code can reach an internet location, and flag the ones that are unexpected or unsafe.
-Covers CWE-319, 494, 829, 918, 941 and 295. Expected domains, not flagged: {{ALLOWED_DOMAINS}}.
+Covers CWE-319, 494, 829, 918, 941, 295 and 1104. Expected domains, not flagged: {{ALLOWED_DOMAINS}}.
 Paths are relative to the repository root.
 
 ## Inputs
@@ -12,6 +12,7 @@ Paths are relative to the repository root.
 | Worklist | `python3 skills/hunter-kit/scripts/select_flows.py <map> external-calls -o /tmp/external-calls-worklist.json` | Read the whole output file | Calls the map found and the data reaching them |
 | Skill | `skills/external-call-finder/SKILL.md` | Full file | Static inventory of calls, URLs, IPs, TLS and install hooks |
 | Knowledge | `knowledge/cwe/external-calls/index.md`, then each sub-file in the worklist's `knowledge.load` | Full files | What risky looks like |
+| Dependencies | `knowledge/cwe/external-calls/dependencies.md` | Full file, whenever a manifest or lock file is in scope | Old and abandoned packages the build fetches |
 | Format | `skills/hunter-kit/rules/candidate-file.md` | Full file | Output shape |
 | Target | `targets/<project>/` | All files in scope, including config and build files | Catch calls the map missed |
 
@@ -36,6 +37,7 @@ Paths are relative to the repository root.
 | Secrets or personal data over plaintext | CWE-319 | medium to high |
 | User data or secrets sent to a third party | CWE-200 or none | medium, plus a `malicious-code:` note if undisclosed |
 | Destination not on the allowed list, IP literal or suspicious host | none | low, plus a `malicious-code:` note if covert |
+| Old, vulnerable or abandoned dependency (from the manifest sweep in `dependencies.md`) | CWE-1104 | per `dependencies.md`, confidence medium at most |
 
 6. Write `stages/03-hunt/output/external-calls-candidates.json` with id prefix `ext`. URL
    literals that never reach a network sink (doc URIs, namespaces) go in `suppressed` with

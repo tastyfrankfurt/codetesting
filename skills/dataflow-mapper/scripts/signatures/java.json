@@ -23,6 +23,7 @@
   "sinks": [
     {"kind": "os-command", "re": "\\bRuntime\\.getRuntime\\(\\)\\.exec\\(|\\.exec\\(|\\bnew\\s+ProcessBuilder\\("},
     {"kind": "sql-query", "re": "\\.(?:execute|executeQuery|executeUpdate|executeLargeUpdate|addBatch|prepareStatement|prepareCall|createQuery|createNativeQuery)\\(|\\bjdbcTemplate\\.\\w+\\("},
+    {"kind": "sql-query", "re": "\"\\$where\"|\\bFilters\\.(?:where|eq|regex)\\(|\\.find\\(\\s*(?:new\\s+(?:BasicDBObject|Document)|Document\\.parse)\\("},
     {"kind": "ldap-query", "re": "\\b(?:ctx|dirContext|context)\\.search\\(|\\bDirContext\\b.*\\.search\\("},
     {"kind": "xpath-query", "re": "\\bxpath\\w*\\.(?:evaluate|compile)\\(|\\bXPath\\b.*\\.(?:evaluate|compile)\\("},
     {"kind": "code-eval", "re": "\\bScriptEngine\\b.*\\.eval\\(|\\bengine\\.eval\\(|\\bGroovyShell\\b"},
@@ -35,6 +36,7 @@
     {"kind": "deserialise", "re": "\\.readObject\\(|\\bXMLDecoder\\b|\\benableDefaultTyping\\(|\\bnew\\s+Yaml\\(\\)"},
     {"kind": "http-request", "re": "\\.openConnection\\(|\\.openStream\\(|\\bHttpClient\\b|\\.send(?:Async)?\\(\\s*\\w+\\s*,\\s*HttpResponse|\\bRestTemplate\\b|\\bWebClient\\.(?:create|builder)\\(|\\bOkHttpClient\\b"},
     {"kind": "socket-connect", "re": "\\bnew\\s+Socket\\(|\\.lookup\\(|\\bInetAddress\\.getByName\\(|\\bSocketChannel\\.open\\(|\\bTransport\\.send\\("},
+    {"kind": "regex-test", "re": "\\bPattern\\.(?:matches|compile)\\(|\\.matches\\(\\s*\"|\\.replaceAll\\(\\s*\"|\\.split\\(\\s*\"[^\"]*[+*][^\"]*\""},
     {"kind": "lock-or-thread", "re": "\\bsynchronized\\b|\\bnew\\s+(?:Thread|ReentrantLock|Semaphore)\\b|\\b\\w*[tT]hread\\w*\\.(?:run|start)\\(\\)|\\bExecutors\\.new\\w+\\(|\\bsun\\.misc\\.Signal\\.handle\\(|\\bvolatile\\b"},
     {"kind": "credential-use", "re": "\\bJWT\\.(?:decode|require)\\(|\\bJwts\\.parser\\w*\\(|\\.parse(?:Unsecured\\w*|ClaimsJws|SignedClaims)\\(|\\.matches\\(\\s*\\w+\\s*,\\s*\\w+"}
   ],

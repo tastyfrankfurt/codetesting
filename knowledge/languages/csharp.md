@@ -26,6 +26,7 @@ mapped from Juliet's Java cases and .NET documentation, so review before trustin
 |--------|-----------|-----------------------------|
 | injection | `os-command` | `Process.Start(data)`, `ProcessStartInfo` with `cmd.exe /c` or `UseShellExecute = true` and data in `FileName` or `Arguments` |
 | injection | `sql-query` | `SqlCommand(concat)`, `CommandText = concat`, EF `FromSqlRaw(concat)`, `ExecuteSqlRaw(concat)` |
+| injection | `sql-query` (NoSQL) | MongoDB `BsonDocument.Parse(data)`, `Find("{...}" + data)`, `$where` strings |
 | injection | `ldap-query`, `xpath-query` | `DirectorySearcher.Filter`, `XPathNavigator.Select(expr)` |
 | injection | `reflection` | `Type.GetType(data)`, `Activator.CreateInstance`, `Assembly.Load(data)` |
 | web-output | `http-response` | `Html.Raw(data)`, `@Html.Raw`, `HtmlString`, `Response.WriteAsync(html + data)`, `Redirect(data)` |
@@ -34,6 +35,7 @@ mapped from Juliet's Java cases and .NET documentation, so review before trustin
 | crypto | `crypto-call` | `MD5.Create`, `SHA1.Create` for passwords, `DES`, `TripleDES`, `RC2`, `CipherMode.ECB`, `System.Random` for tokens |
 | deserialization | `deserialise` | `BinaryFormatter`, `NetDataContractSerializer`, `LosFormatter`, Json.NET `TypeNameHandling` other than `None` |
 | memory (unsafe) | `memory-copy` | `unsafe` blocks, `stackalloc`, `Marshal.Copy`, P/Invoke |
+| resource-and-errors | `regex-test` | `Regex.IsMatch`, `Regex.Match`, `new Regex(data)` without a `matchTimeout`; nested quantifiers |
 | concurrency | `lock-or-thread` | Static fields and `Dictionary` in singleton services, `async void`, unobserved `Task.Run`, `new Thread` in request code |
 | auth-and-secrets | `credential-use` | `ReadJwtToken` (no validation), `TokenValidationParameters` with `Validate*` false, `PasswordSignInAsync(..., lockoutOnFailure: false)`, `[IgnoreAntiforgeryToken]` |
 | external-calls | `http-request`, `socket-connect` | `HttpClient.*Async`, `WebClient`, `WebRequest.Create`, `TcpClient.Connect`, `Dns.GetHostEntry` |

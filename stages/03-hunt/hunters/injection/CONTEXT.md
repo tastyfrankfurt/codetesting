@@ -1,6 +1,6 @@
 # Hunter: Injection
 
-Untrusted data parsed as code or syntax: OS command (CWE-78), SQL (89), LDAP (90), XPath (643), format string (134), header and log splitting (113, 117), reflection and library loading by name (470, 114, 426, 427), settings control (15), and code eval or template injection (94, 95, 1336, placed here until the taxonomy lists them). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Untrusted data parsed as code or syntax: OS command (CWE-78), SQL (89), LDAP (90), XPath (643), NoSQL (943), format string (134), header and log splitting (113, 117), reflection and library loading by name (470, 114, 426, 427), settings control (15), and code eval or template injection (94, 95, 1336). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
 
@@ -20,6 +20,7 @@ Paths are relative to the repository root. The CWE grouping awaits human review.
 - **Shell.** Any shell sink (`shell=True`, `sh -c`, `system`, `popen`, `Runtime.exec(String)`) fed by a non-constant part is bad unless an allowlist dominates it. Juliet CWE-78 has no B2G form: quoting helpers are weak, say so if one is the only guard.
 - **Array exec.** Exec with an argument list and no shell is the B2G twin, unless the program itself interprets the argument (`find -exec`, `git --upload-pack`, `ssh` options). Report that as CWE-88 in a note.
 - **SQL.** Concatenation, f-strings, `%` or `format` into `execute`, ORM `raw` or `extra` is bad. A prepared statement built by concatenation is still bad. Table and column names cannot be bound, so they need an allowlist.
+- **NoSQL.** Input inside a MongoDB `$where`, `mapReduce` or `$function` string is code injection (943, or 95 if you prefer the eval view; pick one and say why). A filter value taken from a JSON body can be an operator object (`{"$ne": ""}`): bad unless cast to a string or number first. A URL-encoded parser with `extended: false` only yields strings, which is the G2B twin (`queries.md`).
 - **Format string.** Data as the format argument (`printf(data)`, `String.format(data)`) is CWE-134. A fixed format with data as an argument is the B2G twin.
 - **Header and log.** Data with CR or LF reaching `setHeader`, `addCookie` or a log call is CWE-113 or 117. Frameworks that reject newlines in headers are the B2G twin, check the version.
 - **Eval and templates.** `eval`, `exec`, `new Function`, `render_template_string` or a template compiled from data is CWE-94 or 1336. Rendering a fixed template with data as context is the B2G twin.

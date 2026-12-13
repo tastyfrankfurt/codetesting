@@ -8,7 +8,7 @@ sub-file uses the headings Sinks, Sanitisers, Unsafe Shapes, Safe Shapes, False 
 Every place code reaches beyond the host, and the weaknesses that ride on it: cleartext
 transmission (CWE-319), improper TLS validation (295), download of code without an
 integrity check (494), inclusion of functionality from an untrusted control sphere
-(829), server-side request forgery (918) and JNDI or naming lookups (941 style
+(829), unmaintained or vulnerable third-party components (1104), server-side request forgery (918) and JNDI or naming lookups (941 style
 destinations). The external-calls hunter inventories all calls as `info`, then raises
 the risky ones. Juliet has no dedicated family for this, but its `connect_socket`,
 `connect_tcp` and `URLConnection` sources show exactly where code reaches out, and its
@@ -27,6 +27,7 @@ What decides the destination or payload:
 |----------|------|------------|--------|
 | `inventory.md` | none | http-request, socket-connect | Every outbound call, expected and unexpected destinations |
 | `cleartext-and-tls.md` | 319, 295 | http-request, socket-connect | Plaintext transport and disabled certificate checks. Shared with crypto-and-secrets |
+| `dependencies.md` | 1104 | none (manifest sweep) | Old, vulnerable or abandoned packages in manifests and lock files. Load whenever a manifest is in scope |
 | `ssrf.md` | 918, 941 | http-request, socket-connect | Destinations chosen by input |
 | `download-exec.md` | 494, 829 | download-exec | Fetch then run or load, build and install hooks. Shared with malicious-code |
 

@@ -22,6 +22,7 @@
   "sinks": [
     {"kind": "os-command", "re": "\\bexec\\.Command(?:Context)?\\(|\\bsyscall\\.(?:Exec|ForkExec)\\("},
     {"kind": "sql-query", "re": "(?<!URL)\\.(?:Query|QueryRow|Exec|QueryContext|QueryRowContext|ExecContext|Raw|Where)\\("},
+    {"kind": "sql-query", "re": "\"\\$where\"|\\.(?:Find|FindOne|UpdateOne|UpdateMany|DeleteOne|DeleteMany|Aggregate)\\(\\s*ctx\\s*,\\s*bson\\."},
     {"kind": "http-response", "re": "\\bw\\.Write\\(|\\bfmt\\.Fprint\\w*\\(\\s*w\\b|\\bhttp\\.Redirect\\(|\\bio\\.WriteString\\(\\s*w\\b|\\btemplate\\.(?:HTML|JS|URL|HTMLAttr|CSS)\\("},
     {"kind": "format-string", "re": "\\bfmt\\.(?:Sprintf|Printf|Errorf)\\(\\s*[a-z]\\w*\\s*[,)]"},
     {"kind": "template-render", "re": "\"text/template\""},
@@ -33,6 +34,7 @@
     {"kind": "credential-use", "re": "(?i:\\b(?:password|secret|apikey|token)\\s*:?=\\s*\"[^\"]{4,}\")"},
     {"kind": "http-request", "re": "\\bhttp\\.(?:Get|Post|PostForm|Head|NewRequest\\w*)\\(|\\b(?:client|c|httpClient)\\.(?:Get|Post|Do)\\(|\\bgrpc\\.(?:Dial|DialContext|NewClient)\\("},
     {"kind": "socket-connect", "re": "\\bnet\\.(?:Dial|DialTimeout|DialTCP|DialUDP|LookupHost|LookupIP|LookupAddr|ResolveTCPAddr)\\(|\\btls\\.Dial\\("},
+    {"kind": "regex-test", "re": "\\bregexp\\.(?:MatchString|Match|Compile|MustCompile)\\("},
     {"kind": "lock-or-thread", "re": "^\\s*go\\s+(?:func\\b|[\\w.]+\\()|\\bsync\\.(?:Mutex|RWMutex|WaitGroup|Once|Map)\\b|\\.R?Lock\\(\\)|\\bsignal\\.Notify\\("},
     {"kind": "credential-use", "re": "\\bjwt\\.(?:Parse|ParseWithClaims)\\(|\\.ParseUnverified\\(|\\bbcrypt\\.CompareHashAndPassword\\("}
   ],

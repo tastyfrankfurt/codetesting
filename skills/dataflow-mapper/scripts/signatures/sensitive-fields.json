@@ -1,0 +1,5 @@
+{
+  "_about": "Language-neutral names of personal, financial and secret fields. Every match adds a sensitive-field source (knowledge/juliet/source-sink-kinds.md), on top of any taint source on the same line. Passwords and keys are left to credential-use.",
+  "kind": "sensitive-field",
+  "re": "(?i)(?<![A-Za-z0-9])(?:ssn|social_?security(?:_?n(?:o|um(?:ber)?))?|dob|date_?of_?birth|birth_?date|credit_?card(?:_?n(?:o|um(?:ber)?))?|card_?n(?:o|um(?:ber)?)|cvv|cvc|iban|bank_?acc(?:ount)?(?:_?n(?:o|um(?:ber)?))?|bank_?routing|routing_?n(?:o|um(?:ber)?)|passport(?:_?n(?:o|um(?:ber)?))?|tax_?id|national_?id|driver_?licen[cs]e|medical_?record|diagnosis|health_?record)(?![A-Za-z0-9])"
+}

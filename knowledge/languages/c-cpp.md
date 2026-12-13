@@ -30,7 +30,9 @@ knowledge.
 | memory-buffers | `allocation` | `malloc`, `calloc`, `realloc`, `alloca`, `new[]` size |
 | memory-lifetime | `free-or-release` | `free`, `delete`, `delete[]`, `fclose`, `CloseHandle`, `munmap` |
 | path-and-files | `file-path` | `fopen`, `open`, `CreateFile`, `remove`, `rename`, `tmpnam`, `mktemp`, `access` then `open` |
+| injection | `sql-query` (NoSQL) | `mongoc_collection_find_with_opts` with a filter from `bson_new_from_json(input)`; `sqlite3_exec`, `mysql_query` with built strings |
 | crypto | `crypto-call` | `CryptEncrypt`, `CryptCreateHash(CALG_MD5)`, OpenSSL `EVP_des_*`, `EVP_rc4`, `*_ecb`, `rand` for keys |
+| resource-and-errors | `regex-test` | `std::regex_match`, `regex_search`, PCRE `pcre_exec` with nested quantifiers on input (backtracking engines) |
 | concurrency | `lock-or-thread` | `signal`/`sigaction` handlers calling `printf`, `malloc`, `free`; globals written from `pthread_create` workers; `strtok`, `localtime` in threads |
 | auth-and-secrets | `credential-use` | `strcmp` on passwords, PAM conversation code, `jwt_decode` without a key, `memcmp` on HMACs |
 | external-calls | `socket-connect`, `http-request` | `connect`, `getaddrinfo`, `curl_easy_setopt(CURLOPT_URL)`, `WinHttpOpenRequest`, `InternetOpenUrl` |

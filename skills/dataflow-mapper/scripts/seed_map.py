@@ -26,6 +26,7 @@ PREFIX = {"sources": "src", "sinks": "snk", "sanitisers": "san"}
 
 class Seeder:
     def __init__(self, slug):
+        self.sensitive = sl.load_sensitive()
         self.counts = Counter()
         self.map = {"target": slug, "languages": [], "entry_points": [], "sources": [],
                     "sinks": [], "sanitisers": [], "flows": [], "external_calls": [],
@@ -68,6 +69,10 @@ class Seeder:
                         self.map["external_calls"].append(
                             self.node("ext", kind, rel, num, func, line, tags))
                     break  # one candidate per section per line
+            if self.sensitive["rx"].search(line):
+                kind = self.sensitive["kind"]
+                self.map["sources"].append(
+                    self.node("src", kind, rel, num, func, line, hints.get(kind, [])))
 
     def match_entries(self, rel, num, line, sig, funcs, func):
         for item in sig["entry_points"]:

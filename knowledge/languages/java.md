@@ -26,6 +26,7 @@ from general knowledge and marked (fw).
 |--------|-----------|-----------------------------|
 | injection | `os-command` | `Runtime.exec(String)`, `Runtime.exec(String[])` with `sh -c` or `cmd /c`, `ProcessBuilder` with a shell |
 | injection | `sql-query` | `Statement.execute`, `executeQuery`, `executeUpdate`, `addBatch`, `Connection.prepareStatement(concat)`, JPA `createQuery(concat)`, (fw) `JdbcTemplate.query(concat)` |
+| injection | `sql-query` (NoSQL) | MongoDB `Document.parse(data)`, `new BasicDBObject("$where", data)`, `Filters.where(data)` |
 | injection | `ldap-query`, `xpath-query` | `DirContext.search(filter)`, `XPath.evaluate(expr)` |
 | injection | `log-write` | `Logger.info(data)` with CR or LF (117) |
 | injection | `reflection` | `Class.forName(data)`, `Method.invoke`, `ScriptEngine.eval` |
@@ -34,6 +35,7 @@ from general knowledge and marked (fw).
 | crypto | `crypto-call` | `Cipher.getInstance("DES" or ".../ECB/...")`, `MessageDigest.getInstance("MD5")`, `new Random()` for tokens, `SecureRandom.setSeed(const)` |
 | crypto | `credential-use` | `DriverManager.getConnection(url, user, literal)`, `PasswordAuthentication` |
 | deserialization | `deserialise` | `ObjectInputStream.readObject`, `XMLDecoder.readObject`, Jackson default typing, SnakeYAML `load` |
+| resource-and-errors | `regex-test` | `Pattern.matches`, `String.matches`, `replaceAll`, `split` with nested quantifiers on request data; `Pattern.compile(data)` |
 | concurrency | `lock-or-thread` | Static or servlet fields written per request, double-checked locking without `volatile`, `thread.run()`, `new Thread` in servlets |
 | auth-and-secrets | `credential-use` | `JWT.decode` (no verify), `parseUnsecured`, `csrf().disable()`, `request.getSession()` kept across login, custom filters setting `SecurityContextHolder` |
 | external-calls | `http-request`, `socket-connect` | `URL.openConnection`, `openStream`, `HttpClient.send`, `new Socket(host, port)`, `InitialContext.lookup(url)` |

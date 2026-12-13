@@ -1,6 +1,6 @@
 # Hunter: Path and Files
 
-Untrusted data choosing a file or path: traversal (CWE-22, 23, 36), external control of a file name (73, placed here until the taxonomy lists it), insecure temp files (377, 378, 379), link following (59) and check-then-use races (367). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Untrusted data choosing a file or path: traversal (CWE-22, 23, 36), external control of a file name (73), insecure temp files (377, 378, 379), link following (59) and check-then-use races (367). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
 

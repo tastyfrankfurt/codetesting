@@ -1,6 +1,6 @@
 # Hunter: Crypto and Secrets
 
-Weak protection of secrets: hard-coded passwords and keys (CWE-259, 321, 798, placed here until the taxonomy lists 798), plaintext storage and transport (256, 261, 315, 319, 523), broken or risky crypto (327, 328, 780), weak randomness and seeds (336, 338), fixed IVs and salts (329, 759, 760) and missing steps (325). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Weak protection of secrets: hard-coded passwords and keys (CWE-259, 321, 798), plaintext storage and transport (256, 261, 315, 319, 523), broken or risky crypto (327, 328, 780, 916, 208), sensitive data stored in clear (311, 312), weak randomness and seeds (336, 338), fixed IVs and salts (329, 759, 760) and missing steps (325). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
 
@@ -23,6 +23,7 @@ Paths are relative to the repository root. The CWE grouping awaits human review.
 - **Cipher and mode.** DES, 3DES, RC2, RC4, ECB, small RSA keys, PKCS#1 v1.5 for new code. Algorithm names may arrive from config.
 - **Password hashing.** MD5, SHA-1 or a single fast hash for passwords is CWE-328 or 759. MD5 for an ETag or cache key is not.
 - **Randomness.** `rand()`, `random`, `java.util.Random` or `Math.random` making tokens, ids, keys or salts is CWE-338.
+- **Sensitive data at rest.** Follow every `sensitive-field` source (SSN, date of birth, card, bank, health) to where it is stored. A plain write with no field encryption, tokenisation or store-level encryption is CWE-312 (`storage.md`). An `encrypt` helper that exists but is not called on the write path counts as absent.
 - **In transit.** A secret or personal data sent over `http://` or a plain socket is CWE-319. Where the call goes is the external-calls hunter's job; report the cleartext only.
 
 ## Pair check in this family
@@ -41,7 +42,7 @@ For hard-coded secrets, replacing the literal with a value from a protected sour
 ## Process
 
 1. Run hunter-kit steps 1 to 4, applying the Family checks at steps 3 and 4.
-2. Step 5 sweep: assignments to names like `password`, `secret`, `key`, `token`, and calls to hash, cipher and random APIs in the files the worklist touches.
+2. Step 5 sweep: assignments to names like `password`, `secret`, `key`, `token`, writes of `sensitive-field` values, and calls to hash, cipher and random APIs in the files the worklist touches.
 3. Write `stages/03-hunt/output/crypto-and-secrets-candidates.json` with id prefix `cry`, then run the validator.
 
 ## Audit

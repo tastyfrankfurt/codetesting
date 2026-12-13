@@ -1,7 +1,7 @@
 {
-  "_about": "Sink kind to CWE hints for Stage 03 hunter selection. Hints, never findings. Kinds from knowledge/juliet/source-sink-kinds.md.",
+  "_about": "Node kind to CWE hints for Stage 03 hunter selection. Hints, never findings. Kinds from knowledge/juliet/source-sink-kinds.md. Sink kinds, plus the sensitive-field source kind.",
   "os-command": ["CWE-78"],
-  "sql-query": ["CWE-89", "CWE-639"],
+  "sql-query": ["CWE-89", "CWE-943", "CWE-639"],
   "ldap-query": ["CWE-90"],
   "xpath-query": ["CWE-643"],
   "format-string": ["CWE-134"],
@@ -24,5 +24,7 @@
   "http-request": ["CWE-918", "CWE-319"],
   "socket-connect": ["CWE-918", "CWE-319"],
   "download-exec": ["CWE-494", "CWE-829", "CWE-506"],
-  "lock-or-thread": ["CWE-667", "CWE-833", "CWE-362", "CWE-364"]
+  "lock-or-thread": ["CWE-667", "CWE-833", "CWE-362", "CWE-364"],
+  "regex-test": ["CWE-1333"],
+  "sensitive-field": ["CWE-312", "CWE-359", "CWE-532"]
 }

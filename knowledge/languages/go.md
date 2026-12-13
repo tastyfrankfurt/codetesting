@@ -25,6 +25,7 @@ Go documentation, so review before trusting.
 |--------|-----------|-----------------------------|
 | injection | `os-command` | `exec.Command("sh", "-c", data)`, `exec.Command(data)`, `syscall.Exec` |
 | injection | `sql-query` | `db.Query(fmt.Sprintf(...))`, `db.Exec("..." + data)`, GORM `Raw` or `Where` with concatenation |
+| injection | `sql-query` (NoSQL) | mongo-driver `Find(ctx, bson.M{...})` with values or keys from input, `"$where"` strings |
 | injection | template | `text/template` producing HTML, `template.HTML(data)`, `template.JS(data)` conversions |
 | web-output | `http-response` | `w.Write([]byte(data))` with HTML content type, `fmt.Fprintf(w, data)`, `http.Redirect(w, r, data, ...)` |
 | injection | `format-string` | `fmt.Sprintf(data)` with data as format (output corruption, not memory) |
@@ -32,6 +33,7 @@ Go documentation, so review before trusting.
 | numeric | `arithmetic` | `int32(x)`, `uint(x)` conversions, `make([]T, n)` with input `n`, silent wrap |
 | crypto | `crypto-call` | `crypto/md5`, `crypto/sha1` for passwords, `crypto/des`, `crypto/rc4`, `math/rand` for tokens |
 | memory (unsafe) | `memory-copy` | `unsafe.Pointer` arithmetic, cgo `C.memcpy`, `reflect.SliceHeader` |
+| resource-and-errors | `regex-test` | `regexp` is RE2 (linear time): ReDoS is not possible, but `regexp.Compile(data)` from input is still worth a note |
 | concurrency | `lock-or-thread` | Package-level maps written in handlers (each request is a goroutine; concurrent map writes abort the process), `go` without bound or `WaitGroup.Add` first |
 | auth-and-secrets | `credential-use` | `jwt.ParseUnverified`, `jwt.Parse` with a key func that ignores `token.Method`, `==` on HMACs or API keys, `gorilla/sessions` with a literal key |
 | external-calls | `http-request`, `socket-connect` | `http.Get`, `http.Post`, `http.Client.Do`, `net.Dial`, `net.LookupHost`, `grpc.Dial` |

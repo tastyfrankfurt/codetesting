@@ -21,6 +21,8 @@ human-readable Markdown report and a SARIF 2.1.0 file for tools, both built by `
 3. Run it again to build the SARIF file, with data-flow paths as `codeFlows` and CWEs as taxa.
 4. Validate the SARIF with the skill's `validate_sarif.py` and fix any error.
 5. Add a plain-English paragraph to the summary only if the top risks need context.
+6. If the report is to be kept in the repository, page both files with the skill's
+   `page_output.py` so each stays at 150 lines or fewer.
 
 ## Audit
 

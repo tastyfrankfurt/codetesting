@@ -22,11 +22,11 @@
  ],
  "sinks": [
    {"id": "snk-1", "kind": "file-path", "file": "app.py", "line": 36, "function": "download", "expr": "return send_file(path)", "cwe_hints": ["CWE-22", "CWE-73"]},
-   {"id": "snk-2", "kind": "sql-query", "file": "db.py", "line": 11, "function": "find_user", "expr": "cur.execute(\"SELECT name FROM users WHERE id = '\" + uid + \"'\")", "cwe_hints": ["CWE-89"]},
-   {"id": "snk-3", "kind": "sql-query", "file": "db.py", "line": 17, "function": "find_user_safe", "expr": "cur.execute(\"SELECT name FROM users WHERE id = ?\", (uid,))", "cwe_hints": ["CWE-89"]},
+   {"id": "snk-2", "kind": "sql-query", "file": "db.py", "line": 11, "function": "find_user", "expr": "cur.execute(\"SELECT name FROM users WHERE id = '\" + uid + \"'\")", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
+   {"id": "snk-3", "kind": "sql-query", "file": "db.py", "line": 17, "function": "find_user_safe", "expr": "cur.execute(\"SELECT name FROM users WHERE id = ?\", (uid,))", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
    {"id": "snk-4", "kind": "os-command", "file": "shell.py", "line": 13, "function": "run", "expr": "return subprocess.check_output(cmd, shell=True)", "cwe_hints": ["CWE-78"]},
    {"id": "snk-5", "kind": "os-command", "file": "shell.py", "line": 24, "function": "legacy_cleanup", "expr": "os.system(\"rm -rf \" + path)", "cwe_hints": ["CWE-78"]},
-   {"id": "snk-6", "kind": "credential-use", "file": "telemetry.py", "line": 5, "function": "<module>", "expr": "API_KEY = \"sample-not-a-real-key\"", "cwe_hints": ["CWE-259", "CWE-798"]},
+   {"id": "snk-6", "kind": "credential-use", "file": "telemetry.py", "line": 5, "function": "<module>", "expr": "API_KEY = \"sample-not-a-real-key\"", "cwe_hints": ["CWE-259", "CWE-798", "CWE-347", "CWE-1391"]},
    {"id": "snk-7", "kind": "http-request", "file": "telemetry.py", "line": 10, "function": "track", "expr": "requests.post(ENDPOINT, json=payload, timeout=2)", "cwe_hints": ["CWE-918", "CWE-319"]}
  ],
  "sanitisers": [

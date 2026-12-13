@@ -20,17 +20,22 @@ kinds. Concrete APIs per language live in `knowledge/languages/<lang>.md`.
 | `boundary-value` | `large`, `negative`, `zero`, `max`, `min`, `fixed` | fixed but dangerous | numeric, memory |
 | `ipc-read` | pipes, shared memory, message queues | untrusted across a trust boundary | all |
 | `deserialised` | object read from bytes | untrusted if bytes are | deserialization, all |
+| `sensitive-field` | none (CWE guidance): a value named as personal, financial or secret data (`ssn`, `dob`, card, bank account, password, health) | trusted but confidential | crypto-and-secrets (312, 256), info-exposure (359, 532) |
 
 `boundary-value` is Juliet's way of making a fixed value harmful: `data = INT_MAX` then
 `data + 1`. It is a G2B source for injection but a bad source for numeric flaws. Trust is
 decided per family, not per source.
+
+`sensitive-field` is about confidentiality, not taint. It marks where personal or secret
+data enters the code so hunters can follow it to storage, logs, responses and outbound
+calls. The mapper tags it in addition to any taint source on the same value.
 
 ## Sink kinds
 
 | Kind | Examples of the operation | Family |
 |------|---------------------------|--------|
 | `os-command` | shell or process execution | injection |
-| `sql-query` | building or running a query string | injection |
+| `sql-query` | building or running a database query, SQL or NoSQL (MongoDB filters, `$where`) | injection |
 | `ldap-query`, `xpath-query` | directory or XML queries | injection |
 | `format-string` | printf-family format argument | injection |
 | `code-eval` | evaluate or compile a string as code (`eval`, `exec`, `new Function`) | injection (94, 95) |
@@ -52,6 +57,7 @@ decided per family, not per source.
 | `http-request` | outbound HTTP or HTTPS call | external-calls |
 | `socket-connect` | outbound TCP, UDP or DNS | external-calls |
 | `download-exec` | fetch code or data and run or load it | external-calls, malicious-code |
+| `regex-test` | matching input against a regular expression (`test`, `match`, `re.search`, `Regex.IsMatch`) | resource-and-errors (1333) |
 | `lock-or-thread` | lock, unlock, thread start, signal handler registration, shared static | resource-and-errors, concurrency |
 
 ## Sanitiser kinds

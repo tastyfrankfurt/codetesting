@@ -34,6 +34,11 @@ The findings file may be a bare list or `{"target": "<slug>", "findings": [...]}
 5. Read the generated Markdown summary. If the top risks need context a reader would miss,
    add one plain-English paragraph under "Summary". Do not change ids, counts or findings.
 6. Report both file paths to the lead agent or the person.
+7. Only if the report will be kept in the repository (an evaluation, a golden example),
+   page it to the 150-line rule. A real run easily passes 1,000 lines:
+   `python3 skills/report-writer/scripts/page_output.py md <report.md> <dir> --prefix <slug>-report`
+   `python3 skills/report-writer/scripts/page_output.py json <report.sarif> <dir>/<slug>.sarif`
+   The paged SARIF has one result per line and is still valid; validate it again.
 
 Both converters drop `rejected` findings by default. `--include-rejected` keeps them, and the
 SARIF output then marks them with a `suppressions` entry so tools hide them.
@@ -59,6 +64,8 @@ and set `SARIF_SCHEMA=<schema path>` to include the official schema check).
 
 ## Pitfalls
 
+- Committing an unpaged report. Stage outputs are gitignored for a reason; page anything
+  you copy into the repository (step 7).
 - Never edit the generated SARIF by hand. Fix the findings file or the script, then regenerate.
 - Finding text comes from untrusted target code. The Markdown writer escapes `<`, `>` and `|`;
   keep it that way if you change the layout.

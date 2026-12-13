@@ -22,6 +22,7 @@ nodes, what `kind` each gets, and what the seed cannot see.
 | Is it a constant or a `boundary-value`? | Keep only if a numeric or memory sink uses it, per the kinds table |
 | Is it second-order (`db-read`, `file-read` of data users wrote)? | Keep, and say so in `notes` if the writer is not in scope |
 | Did a framework deliver it with no visible call (route parameters, bound models, `[FromQuery]`, `@RequestParam`, axum extractors)? | Add a node on the parameter line. The seed often misses these |
+| Is it a `sensitive-field` (SSN, date of birth, card, bank, health)? | Keep, even when the same line also has a taint source. Delete name matches that are not data (`ssn_regex`). Add fields the name list missed |
 
 A function parameter is not a source on its own. It becomes a hop in a flow once a caller
 passes tainted data in.
@@ -35,6 +36,8 @@ passes tainted data in.
   `subprocess` line. Calls to `run` are path hops, not extra sinks.
 - `cwe_hints` on a sink come from `scripts/signatures/cwe-hints.json` for its kind. Add a
   more specific hint when the code shows it (for example `CWE-601` for a redirect).
+- Database calls are `sql-query` for SQL and NoSQL alike (MongoDB `find`, `update`,
+  `$where`). A regex run on input is `regex-test`, so ReDoS reaches resource-and-errors.
 
 ## Sanitisers
 

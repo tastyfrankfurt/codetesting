@@ -20,7 +20,7 @@ Paths are relative to the repository root. The CWE grouping awaits human review;
 - **List every way in.** From `entry_points`, mark login, token, reset, MFA, SSO callback and API key paths. Compare their checks; the weakest one is the real control.
 - **Read the session and token config.** Signing secrets, expiry, rotation on login, CSRF settings and cookie options often live in settings files, not handlers.
 - **Fail open.** A verify call whose error is swallowed and the user logged in anyway is the worst case. Note the swallow for resource-and-errors.
-- **Ownership of overlaps.** A route with no authentication at all is access-control's finding (`routes.md`); a literal secret in code is crypto-and-secrets' finding (`secrets.md`); a magic password is malicious-code's. Write a note to the owner and report here only the mechanism flaw, such as a weak or default signing secret.
+- **Ownership of overlaps.** A route with no authentication at all is access-control's finding (`routes.md`); a literal secret in code is crypto-and-secrets' finding (`secrets.md`); a magic password is malicious-code's. Write a note to the owner and report here only the mechanism flaw, such as a token accepted without a signature check. The value of a signing secret or a seeded password, weak or default, is crypto-and-secrets' finding: note it, do not report it twice.
 
 ## Pair check in this family
 

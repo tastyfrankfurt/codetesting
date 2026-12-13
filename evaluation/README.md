@@ -18,13 +18,13 @@ built from the files the pipeline was not allowed to see.
    one for triage and report). Tell each one to read only this repository.
 5. Score: match findings to key rows, then re-read every other finding by hand and sort it
    into real extra issue, inventory, run artifact or false positive.
-6. Copy the outputs here. Long files go through `tools/split_md.py` and
-   `tools/compact_json.py` so every file stays at 150 lines or fewer.
+6. Keep only what helps develop the workspace: the answer key, the score, the misses and
+   the fixes they led to, and the script that rebuilds the blind copy. Raw run outputs can
+   be regenerated and are not committed. If a report must be kept, page it with
+   `skills/report-writer/scripts/page_output.py`.
 
 ## Tools
 
 | Tool | Does |
 |------|------|
 | `tools/strip_comments.js` | Blanks JS, HTML and swig comments in place, keeping line numbers (needs acorn) |
-| `tools/split_md.py` | Splits a long Markdown report into parts of 150 lines or fewer, at headings |
-| `tools/compact_json.py` | Rewrites JSON or SARIF one array element per line, still valid |
