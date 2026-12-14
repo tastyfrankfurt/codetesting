@@ -42,7 +42,7 @@ For hard-coded secrets, replacing the literal with a value from a protected sour
 ## Process
 
 1. Run hunter-kit steps 1 to 4, applying the Family checks at steps 3 and 4.
-2. Step 5 sweep: assignments to names like `password`, `secret`, `key`, `token`, writes of `sensitive-field` values, and calls to hash, cipher and random APIs in the files the worklist touches.
+2. Step 5 sweep: key files in the tree by name (`*.pem`, `*.key`, `id_rsa`, `*.p12`, `*.jks`, `*.pfx`), assignments to names like `password`, `secret`, `key`, `token`, writes of `sensitive-field` values, and calls to hash, cipher and random APIs in the files the worklist touches.
 3. Write `stages/03-hunt/output/crypto-and-secrets-candidates.json` with id prefix `cry`, then run the validator.
 
 ## Audit

@@ -5,7 +5,7 @@ built from the files the pipeline was not allowed to see.
 
 | Target | Folder | Result |
 |--------|--------|--------|
-| OWASP NodeGoat (Node.js, Express, MongoDB) | `nodegoat/` | 18.5 of 21 documented vulnerabilities, 2 false positives in 52 findings |
+| OWASP NodeGoat (Node.js, Express, MongoDB) | `nodegoat/` | Run 1: 18.5 of 21 by hand, strict 129 of 196 (floor 70). Run 2 after fixes and the sweep: 20.5 of 21, 0 wrong, strict 89 (duplicates cost points) |
 | CASTLE-C250 subset (50 small C programs, 25 CWEs) | `castle/` | CASTLE score 149 of 205 strict (floor 50); 22 of 25 found, 18 of 25 clean units silent |
 
 Every run is scored with the precision-aware method in `scoring.md` (CASTLE score,
@@ -33,3 +33,4 @@ precision, recall, and a hand adjudication of every unmatched finding).
 |------|------|
 | `tools/strip_comments.js` | Blanks JS, HTML and swig comments in place, keeping line numbers (needs acorn) |
 | `tools/castle_score.py` | Scores findings against a per-unit key with the CASTLE method (`scoring.md`) |
+| `tools/app_score.py` | The same method for app-sized targets: many key rows per file, every other file a clean unit |

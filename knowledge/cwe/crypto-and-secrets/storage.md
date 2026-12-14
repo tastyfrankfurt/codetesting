@@ -3,8 +3,8 @@
 Part of `index.md`. CWE-311 missing encryption of sensitive data and 312 cleartext
 storage of sensitive information: personal, financial or health data written to a
 database, file, cache or cookie as plain text. Passwords are `secrets.md` (256), not here.
-Added after the NodeGoat blind run, where SSN and date of birth were stored in clear and
-no hunter owned the check (`evaluation/nodegoat/score.md`).
+No flow-based check catches this on its own: the write is a normal query sink, and only
+the field's meaning makes it a weakness.
 
 ## Sources
 

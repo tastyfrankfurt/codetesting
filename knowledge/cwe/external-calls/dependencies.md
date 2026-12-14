@@ -3,8 +3,8 @@
 Part of `index.md`. CWE-1104 use of unmaintained third-party components, and old pinned
 versions with known vulnerabilities (OWASP "vulnerable and outdated components"). Every
 dependency is code the build fetches from the internet, so it belongs to this family.
-Added after the NodeGoat blind run, where a vulnerable `marked` pin was only caught
-because web-output happened to read the template that used it.
+Without this sweep an old pin is only caught when another hunter happens to read the
+code that uses it.
 
 ## Sinks
 
@@ -31,7 +31,7 @@ The manifests and lock files, read as text. Never install or resolve them.
 ## Unsafe Shapes
 
 1. **Old pin on a security-relevant library.** An exact, years-old version of a parser,
-   sanitiser, template engine, serializer, crypto or auth library (`marked 0.3.x`,
+   sanitiser, template engine, serializer, crypto or auth library (`handlebars < 4.7.7`,
    `lodash < 4.17.21`, `jackson-databind 2.9.x`, `log4j-core 2.x < 2.17`). Name the version
    and the usage site that makes it reachable.
 2. **Abandoned or deprecated package.** A package its authors marked deprecated or
@@ -55,6 +55,9 @@ The manifests and lock files, read as text. Never install or resolve them.
   install scripts in CI with secrets present.
 - A version range in the manifest may resolve to a fixed version in the lock file. Check
   the lock file before reporting the manifest line.
+- Age alone is not a finding. Raise a separate finding only for a package with a known
+  issue in code the app calls with user data, and name the call site. Every other old,
+  abandoned or unpinned package goes into one `info` row per manifest that lists them.
 
 ## Severity guide
 

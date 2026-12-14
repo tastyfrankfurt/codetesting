@@ -25,6 +25,9 @@ and 523), 523 unprotected credential transport in a form or page.
 2. **Plaintext secret at rest.** Password in a properties file, cookie or log.
    Patterns: `via-storage`, `cross-file`.
 3. **Base64 or XOR as protection.** CWE-261. Encoding is not encryption.
+4. **Committed key file.** A private key or keystore in the tree (`*.pem`, `*.key`,
+   `id_rsa`, `*.p12`, `*.jks`, `*.pfx`) is CWE-321 whether or not code loads it: it ships
+   with every clone. Find these by file name, not by flow; no source or sink node exists.
 
 ## Safe Shapes
 

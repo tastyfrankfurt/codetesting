@@ -5,7 +5,9 @@ which knowledge and skill changes the misses led to.
 
 | File | What it is |
 |------|------------|
-| `score.md` | Matches, misses, extras, false positives, and the fixes applied for each miss |
+| `score.md` | Run 1: matches, misses, extras, false positives, and the fixes applied for each miss |
+| `run2.md` | Run 2 on the same copy after the fixes, with the code sweep, both runs scored the CASTLE way |
+| `key.json` | The answer key as scoring units for `evaluation/tools/app_score.py` |
 | `answer-key.md` | Hidden files and the 21 documented vulnerabilities, written before the run |
 | `prepare.sh` | Rebuilds the blind copy `targets/retireeasy` from the pinned NodeGoat commit |
 
