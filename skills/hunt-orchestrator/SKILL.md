@@ -24,6 +24,7 @@ standard library), and ideally a way to start subagents. Works without subagents
 
 1. **Plan.** Run:
    `python3 skills/hunt-orchestrator/scripts/plan_hunters.py stages/02-dataflow/output/<slug>-dataflow.json --target targets/<project> -o stages/03-hunt/output/<slug>-hunt-plan.json`
+   Add the map-independent sweep with `skills/code-sweep/SKILL.md` steps 1 and 2.
    Present the table at the Stage 03 checkpoint. The human may add or drop hunters;
    edit the plan file to match.
 2. **Fan out.** Load `rules/fan-out.md` and brief each planned hunter with its `brief`.

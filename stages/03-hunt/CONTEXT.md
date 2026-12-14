@@ -20,6 +20,7 @@ Every hunter follows `skills/hunter-kit/SKILL.md` and adds its own checks.
 |--------|-----------|-----------|
 | `dead-code/`, `malicious-code/`, `external-calls/` | Always | `knowledge/cwe/<hunter>/` index and sub-files |
 | `access-control/`, `auth-and-secrets/` | The map has a reachable entry point (`http-route`, `serverless`, `event`), or a hint maps to it | `knowledge/cwe/<family>/` index and sub-files |
+| `sweep/` (one agent per chunk, `sweep-chunk-NN`) | Every full review, added by `skills/code-sweep/` after step 1 | None: reads code without the map, names the owning family |
 | `injection/`, `path-and-files/`, `memory-buffers/`, `memory-lifetime/`, `numeric/`, `crypto-and-secrets/`, `web-output/`, `info-exposure/`, `resource-and-errors/`, `concurrency/`, `deserialization/` | A `cwe_hints` entry or sink kind maps to the family | `knowledge/cwe/<family>/` index and sub-files |
 
 Families come from `knowledge/juliet/cwe-taxonomy.md`, followed as written while the
@@ -27,7 +28,8 @@ grouping awaits human review. A new family starts from `hunters/_cwe-family-temp
 
 ## Process
 
-1. Run `plan_hunters.py` and list the hunters to run, with the reason for each.
+1. Run `plan_hunters.py` and list the hunters to run, with the reason for each. Then add
+   the map-independent sweep with `skills/code-sweep/SKILL.md` steps 1 and 2.
 2. Brief each hunter per `subagent-protocol.md` and `skills/hunt-orchestrator/rules/fan-out.md`.
    Run them in parallel up to the limit, or in turn when the harness has no subagents.
 3. Run `collect.py`: each `output/<hunter>-candidates.json` must exist, parse and validate.

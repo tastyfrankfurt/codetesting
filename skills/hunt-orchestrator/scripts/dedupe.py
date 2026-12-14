@@ -20,7 +20,8 @@ from pathlib import Path
 
 SEV = ["critical", "high", "medium", "low", "info"]
 CONF = ["high", "medium", "low"]
-# Sink owners win ties: a family hunter's view of a sink beats an inventory hunter's.
+# Sink owners win ties: a family hunter's view of a sink beats an inventory hunter's,
+# and any hunter's view beats the map-independent sweep's (rank 4).
 OWNER_RANK = {"external-calls": 2, "dead-code": 3, "malicious-code": 1}
 
 
@@ -41,7 +42,8 @@ def load_all(paths):
 def rank(item):
     return (SEV.index(item.get("severity")) if item.get("severity") in SEV else 9,
             CONF.index(item.get("confidence")) if item.get("confidence") in CONF else 9,
-            OWNER_RANK.get(item.get("hunter"), 0), item.get("id", ""))
+            OWNER_RANK.get(item.get("hunter"), 4 if str(item.get("hunter")).startswith("sweep") else 0),
+            item.get("id", ""))
 
 
 def span(item):

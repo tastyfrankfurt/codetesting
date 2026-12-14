@@ -12,7 +12,7 @@ Different teams used different names. The roles are the same.
 | Scout | From the entry point, rank functions that handle untrusted input | Team Atlanta CPUA | Stage 02 sources and entry points |
 | Cartographer | Expand the call graph from those functions, flag sinks as it goes | Atlanta MCGA | Stage 02 flows |
 | Librarian | Resolve a name to its definition, callers and callees | Atlanta CGPA, Theori SourceQuestions | `xref.py`, grep, the map |
-| Sweeper | Scan code with no map: one function, or a chunk of related files | Theori full-mode LLM analysis | Missing. See Gaps |
+| Sweeper | Scan code with no map: one function, or a chunk of related files | Theori full-mode LLM analysis | `skills/code-sweep/` |
 | Detective | Take one candidate, decide real or false alarm, list trigger conditions | Atlanta BCDA, Theori VulnAnalyzer | Hunters' pair check, Stage 04 |
 | Prover | Build an input that triggers it, run it | Atlanta BGA, Theori PovProducer | Not done. We write a witness instead |
 | Patcher | Fix the root cause, re-validate | Every team | Stage 04 `fix` field |
@@ -37,8 +37,8 @@ Different teams used different names. The roles are the same.
 ## What this means here
 
 1. Our map-first pipeline is the forward design, with the same weakness: a hunter only
-   sees flows and lone nodes the mapper found. Add a map-independent sweep that emits
-   candidates into the same triage (proposal P1 in `research/output/aixcc-notes.md`).
+   sees flows and lone nodes the mapper found. `skills/code-sweep/` is the map-independent
+   pass that emits candidates into the same triage (proposal P1, built).
 2. Our candidates file is already candidate-centric: any producer that writes the
    `shared/finding-format.md` shape joins dedupe and triage. Keep it that way. An imported
    SARIF file from another tool is just another producer (proposal P3).

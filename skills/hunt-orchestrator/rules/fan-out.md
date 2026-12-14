@@ -18,6 +18,9 @@ You are the <hunter> hunter in a static security review.
 Finish by running the validator your instructions name, and fix every error.
 ```
 
+A sweep entry (`sweep-chunk-NN`, added by `skills/code-sweep/`) has a fifth item: add
+`5. Your chunk: <brief.chunk>` after item 4.
+
 ## Running modes
 
 Pick the first mode the harness supports. `setup/harnesses/README.md` says which mode each

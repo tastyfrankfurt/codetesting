@@ -1,0 +1,35 @@
+{
+ "target": "sweep-app",
+ "languages": [
+   "python"
+ ],
+ "entry_points": [
+   {"id": "ep-1", "file": "handlers.py", "line": 10, "function": "convert", "kind": "http-route"},
+   {"id": "ep-2", "file": "handlers.py", "line": 17, "function": "status", "kind": "http-route"}
+ ],
+ "sources": [
+   {"id": "src-1", "kind": "http-input", "file": "handlers.py", "line": 11, "function": "convert", "expr": "fmt = request.args.get(\"fmt\", \"png\")", "cwe_hints": []},
+   {"id": "src-2", "kind": "http-input", "file": "handlers.py", "line": 12, "function": "convert", "expr": "name = request.args.get(\"name\", \"\")", "cwe_hints": []}
+ ],
+ "sinks": [],
+ "sanitisers": [],
+ "flows": [],
+ "external_calls": [],
+ "unreached": [],
+ "notes": [
+   "SEED: every node is a regex candidate. Confirm, fix kind or delete each one.",
+   "SEED: flows are empty. Trace them per skills/dataflow-mapper/rules/tracing.md.",
+   "SEED: unreached is by-name only. Check reflection, callbacks, exports, config."
+ ],
+ "index": {
+   "functions": [
+     {"name": "convert", "line": 10, "end": 13, "file": "handlers.py"},
+     {"name": "status", "line": 17, "end": 18, "file": "handlers.py"},
+     {"name": "queue_convert", "line": 8, "end": 12, "file": "jobs.py"},
+     {"name": "start", "line": 15, "end": 17, "file": "jobs.py"},
+     {"name": "status", "line": 20, "end": 21, "file": "jobs.py"}
+   ],
+   "url_literals": [],
+   "skipped": []
+ }
+}
