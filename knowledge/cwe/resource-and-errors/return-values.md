@@ -47,3 +47,8 @@ Calls whose failure must change what happens next.
 - `printf`, `puts` to stdout and `close` on a read-only file rarely matter: `info`.
 - `(void)call()` with a comment saying why is an explicit decision. Read the reason.
 - Functions documented never to fail on the given arguments are not 252.
+- Report a 252 only when the ignored failure leads to a named wrong state (a buffer used
+  unread, a lock not held, a file not written). An unchecked `write` to a client or
+  `pthread_create` in a demo is noise: leave it out rather than file it as `info`.
+- A wrong comparison (253) that lets a failure pass as success is at least `low`, never
+  `info`: it is a real defect even when the effect is small.

@@ -28,6 +28,7 @@
     {"kind": "download-exec", "re": "(?<![\\w.])(?:eval|Function)\\(\\s*(?:atob|Buffer\\.from|await\\s+fetch|\\(await)"},
     {"kind": "os-command", "re": "\\bchild_process\\.\\w+\\(|\\b(?:execSync|spawnSync|execFileSync|spawn|execFile)\\(|(?<![\\w.])exec\\(|\\bcp\\.exec\\("},
     {"kind": "sql-query", "re": "\\.(?:query|raw|\\$queryRawUnsafe|\\$executeRawUnsafe|whereRaw)\\(|\\bSequelize\\.literal\\("},
+    {"kind": "sql-query", "re": "\\$where\\b|\\.(?:find|findOne|findOneAndUpdate|updateOne|updateMany|update|deleteOne|deleteMany|remove|aggregate|countDocuments)\\(\\s*\\{"},
     {"kind": "code-eval", "re": "(?<![\\w.])eval\\(|\\bnew\\s+Function\\(|\\bvm\\.run\\w*\\(|\\bset(?:Timeout|Interval)\\(\\s*['\"`]|\\brequire\\(\\s*[^'\"`)\\s]"},
     {"kind": "http-response", "re": "\\.(?:innerHTML|outerHTML)\\s*\\+?=|\\bdocument\\.write(?:ln)?\\(|\\bdangerouslySetInnerHTML\\b|\\bres\\.(?:send|write|end|redirect|set|setHeader)\\(|\\binsertAdjacentHTML\\("},
     {"kind": "file-path", "re": "\\bfs\\.(?:promises\\.)?\\w+\\(|\\bres\\.(?:sendFile|download)\\(|\\bcreateWriteStream\\("},
@@ -36,8 +37,9 @@
     {"kind": "deserialise", "re": "\\bunserialize\\(|\\byaml\\.load\\(|\\bv8\\.deserialize\\("},
     {"kind": "log-write", "re": "\\blogger\\.(?:info|warn|error|debug|log)\\("},
     {"kind": "reflection", "re": "\\[\\s*(?:req|key|name|prop)\\w*\\s*\\]\\s*\\("},
-    {"kind": "http-request", "re": "(?<![\\w.])fetch\\(|\\baxios(?:\\.\\w+)?\\(|\\bgot(?:\\.\\w+)?\\(|\\bhttps?\\.(?:request|get)\\(|\\bnew\\s+WebSocket\\(|\\bXMLHttpRequest\\b|\\bsendBeacon\\(|\\bnew\\s+EventSource\\("},
+    {"kind": "http-request", "re": "(?<![\\w.])fetch\\(|\\baxios(?:\\.\\w+)?\\(|\\b(?:needle|superagent|request)\\.(?:get|post|put|delete|patch|head|request)\\(|\\bundici\\.request\\(|\\bgot(?:\\.\\w+)?\\(|\\bhttps?\\.(?:request|get)\\(|\\bnew\\s+WebSocket\\(|\\bXMLHttpRequest\\b|\\bsendBeacon\\(|\\bnew\\s+EventSource\\("},
     {"kind": "socket-connect", "re": "\\bnet\\.(?:connect|createConnection)\\(|\\bdns\\.(?:lookup|resolve\\w*)\\(|\\btls\\.connect\\(|\\bdgram\\.createSocket\\("},
+    {"kind": "regex-test", "re": "\\.(?:test|exec)\\(\\s*[\\w.\\[\\]]+\\s*\\)|\\.(?:match|matchAll|search|replace)\\(\\s*/|\\bnew\\s+RegExp\\("},
     {"kind": "lock-or-thread", "re": "\\bnew\\s+(?:Worker|SharedArrayBuffer)\\(|\\bAtomics\\.\\w+\\(|\\bprocess\\.on\\(\\s*['\\\"]SIG\\w+"},
     {"kind": "credential-use", "re": "\\bjwt\\.(?:decode|verify)\\(|\\bjwtVerify\\(|\\bbcrypt\\.compare\\w*\\(|\\breq\\.session\\.\\w+\\s*=\\s*\\w"}
   ],

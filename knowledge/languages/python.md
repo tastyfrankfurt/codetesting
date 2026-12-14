@@ -26,6 +26,7 @@ sink kinds using Python documentation and common practice, so review before trus
 |--------|-----------|-----------------------------|
 | injection | `os-command` | `os.system(cmd)`, `os.popen`, `subprocess.*(cmd, shell=True)`, `subprocess.*("sh -c ...")`, `commands` legacy |
 | injection | `sql-query` | `cursor.execute(f"..." or "%s" % data or + data)`, Django `raw()`, `extra()`, SQLAlchemy `text(concat)` |
+| injection | `sql-query` (NoSQL) | pymongo `find`, `find_one`, `update_one` with a filter dict from `request.json`, `{"$where": data}` |
 | injection | code eval | `eval`, `exec`, `compile`, `__import__(data)`, `importlib.import_module(data)` |
 | injection | template | `jinja2.Template(data).render()`, `render_template_string(data)` (server-side template injection) |
 | injection | `log-write` | `logging.info(data)` with CR or LF |
@@ -34,6 +35,7 @@ sink kinds using Python documentation and common practice, so review before trus
 | crypto | `crypto-call` | `hashlib.md5` or `sha1` for passwords, `random` for tokens, `Crypto.Cipher.DES`, `AES.MODE_ECB` |
 | deserialization | `deserialise` | `pickle.loads`, `yaml.load` without `SafeLoader`, `jsonpickle.decode` |
 | memory (native) | `memory-copy` | `ctypes.memmove`, `ctypes.create_string_buffer` misuse, C extensions |
+| resource-and-errors | `regex-test` | `re.match`, `re.search`, `re.fullmatch` with nested quantifiers on request data; `re.compile(data)` |
 | concurrency | `lock-or-thread` | Module globals updated by threads or across `await`, `signal.signal` handlers doing real work, `threading.Thread(target=f())` |
 | auth-and-secrets | `credential-use` | `jwt.decode(..., options={"verify_signature": False})`, `get_unverified_claims`, `@csrf_exempt`, `app.secret_key = "dev"`, identity headers trusted from any caller |
 | external-calls | `http-request`, `socket-connect` | `requests.*`, `httpx.*`, `urllib.request.urlopen`, `http.client`, `socket.connect`, `aiohttp`, `smtplib`, `ftplib` |

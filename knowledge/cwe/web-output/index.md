@@ -9,7 +9,9 @@ Untrusted data written into a web response that a browser interprets: cross-site
 scripting in the page body, attributes, scripts and error pages (CWE-79, 80, 81, 83),
 open redirect (601), cookies sent without `Secure` or `HttpOnly` or kept too long with a
 secret in them (614, 1004, 539), and response headers that loosen browser protections
-(942 permissive CORS, 1021 framing). Header splitting (113) is owned by injection and
+(942 permissive CORS, 1021 framing), output encoding that does not fit its context (116),
+and missing framework protections such as security headers and middleware order (693).
+Header splitting (113) is owned by injection and
 referenced here. Record keys taken from the request (566, 639) belong to access-control.
 
 ## Sources
@@ -23,10 +25,11 @@ Juliet's good source is a fixed string such as `"foo"`; for 601 a fixed relative
 
 | Sub-file | CWEs | Sink kinds | Covers |
 |----------|------|------------|--------|
-| `xss.md` | 79, 80, 81, 83 | http-response, template-render | Output contexts, encoders, autoescape and its bypasses, DOM sinks |
+| `xss.md` | 79, 80, 81, 83, 116 | http-response, template-render | Output contexts, encoders, autoescape and its bypasses, DOM sinks |
 | `redirect.md` | 601 | http-response | Redirect targets chosen by input |
 | `cookies.md` | 614, 1004, 539 | http-response | Cookie flags, lifetime, secrets in persistent cookies |
 | `headers.md` | 942, 1021 | http-response | CORS, framing and content-type headers |
+| `hardening.md` | 693 | none (app setup sweep) | Header middleware, framework banner, middleware order, cookie name, debug mode. Load for every web app |
 | `../injection/format-and-splitting.md` | 113 | http-response | CR and LF in headers and cookies. Owned by injection |
 
 ## Rules across sub-files

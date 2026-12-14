@@ -44,7 +44,8 @@ Without Python, do steps 1 and 6 by hand from the map and the rules files.
    `python3 skills/hunter-kit/scripts/xref.py <target> <function>` to find callers of a
    sink's function. Report a missed flow with your own `flow_path`, and note it so the
    map can be fixed. Do not sweep the whole target: that is the mapper's job.
-6. **Write and check.** Write the file per `rules/candidate-file.md`, then run
+6. **Write and check.** Apply `rules/precision.md` (one finding per root cause, base
+   CWE, honest severity). Write the file per `rules/candidate-file.md`, then run
    `validate_candidates.py` as shown there. Fix every error before you finish.
 
 ## Knowledge to load
@@ -54,6 +55,7 @@ Without Python, do steps 1 and 6 by hand from the map and the rules files.
 | `knowledge/cwe/<family>/index.md` and the sub-files in `knowledge.load` | Full files | Step 2 |
 | `knowledge/juliet/good-bad-pairs.md` | Decision method, Rules | Step 2, family hunters |
 | `rules/pair-verdict.md` | Full file | Step 4, family hunters |
+| `rules/precision.md` | Full file | Step 4 and step 6 |
 | `rules/candidate-file.md` | Full file | Step 6 |
 | `knowledge/juliet/control-flow-patterns.md` | The guard's pattern | Only when a guard decides the verdict |
 

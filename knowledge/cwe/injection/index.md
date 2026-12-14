@@ -25,7 +25,7 @@ source.
 |----------|------|------------|--------|
 | `command-exec.md` | 78, 15, 114, 426, 427 | os-command, library-load | Shell and process execution, search paths, settings control |
 | `code-eval.md` | 94, 95, 1336 | code-eval, template-render | Eval of strings, templates built from data |
-| `queries.md` | 89, 90, 643 | sql-query, ldap-query, xpath-query | Query languages, second-order injection |
+| `queries.md` | 89, 90, 643, 943 | sql-query, ldap-query, xpath-query | Query languages including NoSQL, second-order injection |
 | `format-and-splitting.md` | 134, 113, 117 | format-string, log-write | Format strings, header and log splitting |
 | `reflection.md` | 470 | reflection | Classes, methods and symbols chosen by name. Shared with deserialization |
 

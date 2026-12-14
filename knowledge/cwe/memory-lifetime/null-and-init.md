@@ -34,3 +34,7 @@ Part of `index.md`. CWE-476 and 690 NULL dereference, 457, 665 and 824 uninitial
 - A function documented and implemented to never return NULL needs no check, but verify
   the implementation, not the comment.
 - `new` in standard C++ throws instead of returning NULL (unless `nothrow`).
+- A wrapper that calls `exit` or `abort` when the allocation fails makes every caller
+  safe. Read the wrapper before reporting its callers (CASTLE 476 clean cases).
+- Report an unchecked allocation then dereference as CWE-476, the Top 25 base, and name
+  the 690 chain in `cwe_name`. Scorers and tools match 476 far more often than 690.

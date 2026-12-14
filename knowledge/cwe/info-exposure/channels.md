@@ -1,8 +1,8 @@
 # Information Exposure: Channels
 
 Part of `index.md`. CWE-200 exposure to an unauthorised actor, 359 private personal
-information, 598 secrets in GET query strings, and 615 sensitive comments in shipped
-code. Covers the routes by which data leaves that are not errors, logs or memory.
+information, 538 sensitive files in a folder the server publishes, 598 secrets in GET
+query strings, and 615 sensitive comments in shipped code. Covers the routes by which data leaves that are not errors, logs or memory.
 
 ## Sinks
 
@@ -38,6 +38,9 @@ code. Covers the routes by which data leaves that are not errors, logs or memory
 4. **Client bundle secret.** API keys or service credentials compiled into front-end
    code or mobile apps. Coordinate with crypto-and-secrets, which owns the literal.
 5. **Uninitialised bytes out.** C structs with padding or unset fields sent over a socket.
+6. **Public folder holds private files.** A static-file root (`express.static`, Flask
+   `static_folder`, `wwwroot`, `public/`) that also contains config, keys, backups or
+   uploads. Read the folder's contents, not just the route (538).
 
 ## Safe Shapes
 

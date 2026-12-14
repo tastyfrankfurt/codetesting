@@ -15,6 +15,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import findings_common as fc  # noqa: E402
+import page_output  # noqa: E402
 import to_markdown  # noqa: E402
 import to_sarif  # noqa: E402
 import validate_sarif  # noqa: E402
@@ -57,6 +58,14 @@ def main():
         if json.loads(sarif_text) != sarif:
             failures += 1
             print(f"FAIL  {scenario.name}: compact JSON does not round-trip")
+        parts = page_output.page_markdown(md.splitlines(), "r.md", 60)
+        joined = [ln for i, p in enumerate(parts) for ln in (p if i == 0 else p[2:])]
+        if joined != md.splitlines() or max(len(p) for p in parts) > 60:
+            failures += 1
+            print(f"FAIL  {scenario.name}: paged Markdown loses lines or overruns")
+        if json.loads(page_output.compact(sarif)) != sarif:
+            failures += 1
+            print(f"FAIL  {scenario.name}: paged SARIF does not round-trip")
         print(f"{'FAIL' if failures else 'OK'}    {scenario.name}")
     return 1 if failures else 0
 

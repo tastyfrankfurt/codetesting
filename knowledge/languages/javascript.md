@@ -27,16 +27,17 @@ browser documentation, so review before trusting.
 |--------|-----------|-----------------------------|
 | injection | `os-command` | `child_process.exec(cmd)`, `execSync`, `spawn(cmd, {shell: true})`, `execFile` with a shell program |
 | injection | `sql-query` | `db.query("..." + data)`, template literals into `query`, Sequelize `literal`, Knex `raw`, Prisma `$queryRawUnsafe` |
+| injection | `sql-query` (NoSQL) | `find`, `findOne`, `update*`, `delete*` with a filter object taken whole from `req.body` (operator injection: `{"$ne": ""}`), `$where` strings built from input |
 | injection | code eval | `eval`, `new Function(data)`, `vm.runInContext`, `setTimeout(string)`, `require(data)` |
-| injection | NoSQL | MongoDB filters built from `req.body` objects (`$where`, `$ne` operators) |
 | web-output | `http-response` | `res.send(html + data)`, `innerHTML`, `outerHTML`, `document.write`, `dangerouslySetInnerHTML`, `res.redirect(data)`, jQuery `$(data)` |
 | injection | prototype pollution | recursive merge or `obj[key] = value` with `key` from input (`__proto__`, `constructor`) |
 | path-and-files | `file-path` | `fs.*(path)`, `res.sendFile(path)`, `path.join(base, data)` without a check, archive extract |
 | crypto | `crypto-call` | `crypto.createHash("md5")` for passwords, `createCipheriv("des-...")`, `aes-*-ecb`, `Math.random` for tokens |
 | deserialization | `deserialise` | `node-serialize.unserialize`, `js-yaml` `load` with unsafe schema (old versions) |
+| resource-and-errors | `regex-test` | `/(a+)+$/.test(input)`, `str.match(re)`, `new RegExp(input)`; nested or overlapping quantifiers backtrack exponentially on the single-threaded event loop |
 | concurrency | `lock-or-thread` | Module state changed across `await` in handlers, `SharedArrayBuffer` without `Atomics`, read-then-write on stored rows |
 | auth-and-secrets | `credential-use` | `jwt.decode` (no verify), `jwt.verify` without `algorithms`, `req.session.user = ...` without `regenerate`, `express-session` secret literals |
-| external-calls | `http-request`, `socket-connect` | `fetch`, `http.request`, `https.request`, `axios`, `got`, `node-fetch`, `net.connect`, `dns.lookup`, WebSocket clients |
+| external-calls | `http-request`, `socket-connect` | `fetch`, `http.request`, `https.request`, `axios`, `got`, `node-fetch`, `needle`, `request`, `superagent`, `net.connect`, `dns.lookup`, WebSocket clients |
 
 ## Sanitisers
 

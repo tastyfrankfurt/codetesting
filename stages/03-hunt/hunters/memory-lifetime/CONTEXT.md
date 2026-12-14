@@ -1,6 +1,6 @@
 # Hunter: Memory Lifetime
 
-Using memory outside its valid life: leaks (CWE-401, 772 note), double free (415), use after free (416), uninitialised use (457, 665, 824), NULL dereference (476, 690), bad frees and mismatched release (590, 761, 762), type confusion (843) and returning stack addresses (562, 587, 588). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
+Using memory outside its valid life: leaks (CWE-401, 772 note), double free (415), use after free (416), uninitialised use (457, 665, 824), NULL dereference (476, 690), bad frees and mismatched release (590, 761, 762), type confusion and bad casts (843, 704), untrusted pointers (822, 823), expired pointers (825) and returning stack addresses (562, 587, 588). Follows `skills/hunter-kit/SKILL.md`; this file adds the family checks.
 
 Paths are relative to the repository root. The CWE grouping awaits human review.
 
@@ -23,6 +23,8 @@ Paths are relative to the repository root. The CWE grouping awaits human review.
 - **Mismatch.** `new[]` then `delete`, `malloc` then `delete`, `new` then `free`, `free` on stack or static memory, `free` of an advanced pointer.
 - **NULL.** `malloc`, `realloc`, `fopen`, `getenv` results used before a check on some path.
 - **Uninitialised.** A variable set on one branch and read after the join.
+- **Casts and made-up pointers.** A pointer cast to an unrelated pointee type, or a pointer built from an input integer, is 843 or 822 even when the symptom is an uninitialised read or a crash.
+- **Swap helpers and freeing macros.** Trace which block each name holds after every `f(&a, &b)` and expand every macro before ruling on a free or a use.
 - **Managed languages.** Report only raw escapes: `unsafe`, JNI, `ctypes`, `Marshal`, `get()` or `release()` on smart pointers.
 
 ## Pair check in this family

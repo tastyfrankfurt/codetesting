@@ -35,6 +35,13 @@ ordering are lost, because the same review step finds it.
    exhaustion; note it for resource-and-errors (`exhaustion.md`).
 4. **Lost failure.** Background work that enforces a security step (audit write,
    revocation) runs fire-and-forget; a failure is never seen.
+5. **Loop variable by address (CASTLE 362).** `pthread_create(&t[i], 0, fn, &i)` in a
+   loop: every thread reads `i` while the loop changes it, so two threads can see the
+   same value. Pass the value (`(void *)(intptr_t)i`) or a per-thread copy.
+6. **Lock result ignored.** `pthread_mutex_trylock`, `timedlock`, or a lock on an
+   error-checking or robust mutex can fail; code that ignores the result runs the
+   critical section unprotected. Plain `pthread_mutex_lock` on a default mutex rarely
+   fails: `low` unless the mutex type or a trylock makes failure normal.
 
 ## Safe Shapes
 

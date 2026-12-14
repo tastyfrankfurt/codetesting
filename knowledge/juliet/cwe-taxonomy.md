@@ -22,22 +22,22 @@ adding a family. The grouping is a proposal awaiting human review (Research Chec
 
 | Family folder (`knowledge/cwe/`) | Hunter | CWEs (C/C++ and Java unless marked) |
 |--------------------------------|--------|-------------------------------------|
-| `injection/` | injection | 78, 89 (J), 90, 643 (J), 134, 113 (J), 117 (J), 470 (J), 15, 114, 426, 427 |
-| `web-output/` | web-output | 79, 80, 81 (J), 83 (J), 601 (J), 614 (J), 539 (J), 1004, 942, 1021 |
-| `path-and-files/` | path-and-files | 22, 23, 36, 377, 378 (J), 379, 59, 367 |
-| `memory-buffers/` | memory-buffers | 121, 122, 123, 124, 126, 127, 129 (J), 680, 785, 805, 806, 193 (J), 135, 170, 464 |
-| `memory-lifetime/` | memory-lifetime | 401, 415, 416, 457, 476, 590, 690, 761, 762, 665, 824, 843, 562, 587, 588 |
+| `injection/` | injection | 78, 89 (J), 90, 643 (J), 134, 113 (J), 117 (J), 470 (J), 15, 114, 426, 427, 94, 95, 943, 1336 |
+| `web-output/` | web-output | 79, 80, 81 (J), 83 (J), 601 (J), 614 (J), 539 (J), 1004, 942, 1021, 116, 693 |
+| `path-and-files/` | path-and-files | 22, 23, 36, 377, 378 (J), 379, 59, 367, 73 |
+| `memory-buffers/` | memory-buffers | 121, 122, 123, 124, 126, 127, 129 (J), 680, 785, 805, 806, 193 (J), 135, 170, 464, 120, 787, 125, 131, 242 |
+| `memory-lifetime/` | memory-lifetime | 401, 415, 416, 457, 476, 590, 690, 761, 762, 763, 665, 824, 825, 843, 704, 562, 587, 588, 758, 822, 823 |
 | `numeric/` | numeric | 190, 191, 194, 195, 196, 197, 369, 681, 839 |
-| `crypto-and-secrets/` | crypto-and-secrets | 256, 259, 261 (J), 315 (J), 319, 321, 798, 325, 327, 328, 329 (J), 336, 338, 759, 760, 780, 523 (J) |
-| `info-exposure/` | info-exposure | 200, 359, 209 (J), 210, 550, 14, 226, 244, 591, 532, 533, 534, 535, 526, 598 (J), 615 (J) |
+| `crypto-and-secrets/` | crypto-and-secrets | 256, 259, 261 (J), 315 (J), 319, 321, 798, 325, 327, 328, 329 (J), 336, 338, 759, 760, 780, 523 (J), 208, 311, 312, 916, 522, 330 |
+| `info-exposure/` | info-exposure | 200, 359, 209 (J), 210, 550, 14, 226, 244, 591, 532, 533, 534, 535, 526, 598 (J), 615 (J), 538 |
 | `resource-and-errors/` | resource-and-errors | 252, 253, 390, 391, 396, 397, 248 (J), 755, 617, 400, 770, 789, 606, 674, 834, 835, 1333, 404, 459, 772, 775, 667, 764, 765, 832, 833 (J) |
 | `concurrency/` | concurrency | 362, 366, 364, 479, 663, 828, 543 (J), 567 (J), 609 (J), 572 (J), 383 (J), 820, 821, 367 |
 | `access-control/` | access-control | 284, 285, 306, 862, 863, 639, 566 (J), 250, 266, 269, 271, 272, 273, 732 |
 | `auth-and-secrets/` | auth-and-secrets | 287, 288, 290, 307, 308, 521, 1391, 204, 620, 640, 384, 613, 352, 347, 345, 294, 346, 303 |
 | `deserialization/` | deserialization | 502, 499 (J), 498 (J), 470 (J) when driven by data, 915, 1321, 611, 776 |
-| `dead-code/` | dead-code (existing hunter) | 561, 563, 570, 571, 398, 478, 481, 482, 483, 484, 480, 467, 468, 469 |
+| `dead-code/` | dead-code (existing hunter) | 561, 563, 570, 571, 398, 478, 481, 482, 483, 484, 480, 467, 468, 469, 489, 628, 683, 685, 686, 687, 688 |
 | `malicious-code/` | malicious-code (existing hunter) | 506, 510, 511, 912, 507 |
-| `external-calls/` | external-calls (existing hunter) | 319, 494, 829, 918, 941, plus any outbound call |
+| `external-calls/` | external-calls (existing hunter) | 319, 494, 829, 918, 941, 295, 1104, 1327, plus any outbound call |
 
 (J) marks Java-only Juliet coverage. Lists also hold CWEs beyond Juliet that share the
 same sinks (for example 59, 502, 918). Each family file's "Juliet Cases Studied" section
@@ -71,6 +71,20 @@ authorisation flaw that only happens to use SQL, and access-control owns `object
 The third pass moved 366 and 364 from resource-and-errors to concurrency, and 620 from
 access-control to auth-and-secrets. CWE-367 sits in two rows: path-and-files owns the
 file knowledge, concurrency reviews it as a race.
+
+The fourth pass (after the NodeGoat blind run, `evaluation/nodegoat/score.md`) placed the
+CWEs the planner had been routing by guesswork: 94, 95, 943 (NoSQL) and 1336 into
+injection; 116 and 693 (missing protection such as security headers) into web-output; 73
+into path-and-files; 120 and 787 into memory-buffers; 208, 311, 312 (cleartext storage of
+sensitive data) and 916 into crypto-and-secrets; 538 into info-exposure; 489 into
+dead-code; 295 and 1104 (unmaintained or vulnerable third-party code) into external-calls.
+
+The fifth pass (after the CASTLE blind run, `evaluation/castle/score.md`) placed the C
+CWEs the mapper hinted but no family owned: 125 (out-of-bounds read, Top 25), 131 and 242
+into memory-buffers; 704, 758, 763, 822, 823 and 825 (casts, undefined behaviour,
+untrusted or expired pointers) into memory-lifetime; 522 and 330 into crypto-and-secrets;
+628 and its children 683 to 688 (wrong arguments to a call) into dead-code, which owns
+logic errors; 1327 (listening on all interfaces) into external-calls.
 
 ## Choosing hunters from the map
 

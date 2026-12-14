@@ -27,6 +27,7 @@ Safe Rust removes most of the memory families. They come back inside `unsafe` an
 |--------|-----------|-----------------------------|
 | injection | `os-command` | `Command::new("sh").arg("-c").arg(data)`, `Command::new(data)`, `cmd /C` on Windows, args passed to a program that re-parses them |
 | injection | `sql-query` | `sqlx::query(&format!(...))`, `query(&(s + data))`, diesel `sql_query(format!(...))` |
+| injection | `sql-query` (NoSQL) | mongodb `find(doc! {...})` with a document built from input, `"$where"` strings |
 | injection | `log-write` | `log` or `tracing` macros with untrusted text containing CR or LF |
 | web-output | `http-response` | `Html(format!(...data...))`, raw HTML strings in responses, `Redirect::to(data)` |
 | path-and-files | `file-path` | `File::open(base.join(data))`, `fs::remove_file`, `fs::write`, `tower_http::services::ServeDir` misconfigured, archive extraction with `tar` or `zip` |
@@ -36,6 +37,7 @@ Safe Rust removes most of the memory families. They come back inside `unsafe` an
 | resource-and-errors | panic | `unwrap()`, `expect()`, indexing `v[i]`, `slice[a..b]`, integer division by zero on input. Denial of service when reachable from input |
 | crypto | `crypto-call` | `md5`, `sha1` crates for passwords, `des` or `rc4` crates, ECB block modes, non-crypto RNG for tokens |
 | deserialization | `deserialise` | Large or deeply nested input to `serde` without limits, `bincode` with no size limit |
+| resource-and-errors | `regex-test` | `regex` crate is linear time; `fancy_regex` backtracks and can be ReDoS on input |
 | concurrency | `lock-or-thread` | `static mut` in `unsafe`, logic races between two `Mutex` sections, raw `libc::signal` handlers that allocate |
 | auth-and-secrets | `credential-use` | `dangerous_insecure_decode`, `insecure_disable_signature_validation`, `Validation` with `validate_exp = false`, session stores with a literal key |
 | external-calls | `http-request`, `socket-connect` | `reqwest::get`, `reqwest::Client::*`, `hyper::Client` or `hyper_util` client `request`, `ureq`, `TcpStream::connect`, `tokio::net::TcpStream::connect`, `ToSocketAddrs` DNS |

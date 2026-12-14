@@ -21,16 +21,20 @@
   "sinks": [
     {"kind": "download-exec", "re": "\\bURLDownloadToFile\\w*\\("},
     {"kind": "os-command", "re": "(?<![\\w.>])(?:system|popen|_popen|_wsystem|execl|execlp|execle|execv|execvp|execve|_spawnl\\w*|_wspawn\\w*|WinExec)\\s*\\(|\\bCreateProcess\\w*\\(|\\bShellExecute\\w*\\("},
-    {"kind": "format-string", "re": "\\b(?:printf|fprintf|sprintf|snprintf|vprintf|vfprintf|vsprintf|vsnprintf|syslog|wprintf|fwprintf|swprintf)\\s*\\("},
+    {"kind": "format-string", "re": "\\b(?:printf|vprintf|wprintf)\\s*\\(\\s*(?![\\s\"])|\\b(?:fprintf|sprintf|vfprintf|vsprintf|fwprintf|syslog|dprintf)\\s*\\([^,;]+,\\s*(?![\\s\"])|\\b(?:snprintf|vsnprintf|swprintf)\\s*\\([^,;]+,[^,;]+,\\s*(?![\\s\"])"},
     {"kind": "library-load", "re": "\\b(?:dlopen|LoadLibrary\\w*|putenv|setenv|SetDllDirectory\\w*)\\s*\\("},
     {"kind": "memory-copy", "re": "\\b(?:memcpy|memmove|strcpy|strcat|strncpy|strncat|wcscpy|wcscat|wcsncpy|wcsncat|gets|CopyMemory|lstrcpy\\w*)\\s*\\(|\\bstd::copy\\("},
     {"kind": "allocation", "re": "\\b(?:malloc|calloc|realloc|alloca|_alloca)\\s*\\(|\\bnew\\s+\\w+\\s*\\["},
     {"kind": "free-or-release", "re": "\\b(?:free|fclose|CloseHandle|munmap)\\s*\\(|\\bdelete\\s*(?:\\[\\s*\\])?\\s*\\w"},
     {"kind": "file-path", "re": "(?<![\\w.>])(?:fopen|_wfopen|open|_open|remove|rename|unlink|tmpnam|mktemp|access|chmod)\\s*\\(|\\bCreateFile\\w*\\("},
+    {"kind": "sql-query", "re": "\"\\$where\"|\\bmongoc_collection_(?:find\\w*|update\\w*|delete\\w*|aggregate)\\(|\\bbson_new_from_json\\(|\\bsqlite3_(?:exec|prepare\\w*)\\(|\\bmysql_(?:real_)?query\\(|\\bPQexec\\w*\\("},
     {"kind": "crypto-call", "re": "\\bCALG_(?:MD5|SHA1|DES|RC4|RC2)\\b|\\bEVP_(?:des|rc4|md5|sha1)\\w*|_ecb\\b|\\bMD5_Init\\b"},
     {"kind": "http-request", "re": "\\bcurl_easy_(?:setopt|perform)\\(|\\bWinHttp\\w+\\(|\\bInternetOpenUrl\\w*\\(|\\bHttpSendRequest\\w*\\("},
     {"kind": "socket-connect", "re": "(?<![\\w.>])(?:connect|WSAConnect|sendto)\\s*\\(|\\b(?:getaddrinfo|gethostbyname)\\s*\\("},
+    {"kind": "regex-test", "re": "\\bregcomp\\(|\\bregexec\\(|\\bstd::regex(?:_match|_search)?\\b|\\bpcre2?_(?:compile|exec|match)\\w*\\("},
     {"kind": "lock-or-thread", "re": "\\b(?:pthread_(?:create|mutex_lock|mutex_unlock|detach|join)|signal|sigaction|EnterCriticalSection|CreateThread|_beginthreadex)\\s*\\(|\\bstd::(?:thread|jthread|mutex|async)\\b"},
+    {"kind": "pointer-cast", "re": "\\breinterpret_cast\\s*<|\\(\\s*(?:const\\s+)?(?:unsigned\\s+|signed\\s+)?(?:short|int|long|float|double|u?int(?:16|32|64)_t|struct\\s+(?!sockaddr)\\w+)\\s*\\*+\\s*\\)\\s*(?!(?:malloc|calloc|realloc|alloca)\\s*\\()[&A-Za-z_(]"},
+    {"kind": "assertion", "re": "\\bassert\\s*\\("},
     {"kind": "credential-use", "re": "\\bjwt_decode\\s*\\(|\\bpam_authenticate\\s*\\(|\\bLogonUser\\w*\\s*\\(|(?i:\\b(?:password|secret|apikey)\\s*=\\s*\\\"[^\\\"]{4,}\\\")"}
   ],
   "sanitisers": [

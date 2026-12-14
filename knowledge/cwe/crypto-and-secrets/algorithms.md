@@ -1,7 +1,9 @@
 # Crypto and Secrets: Algorithms
 
 Part of `index.md`. CWE-327 broken algorithm, 328 weak hash, 325 missing step, 329
-predictable IV, 759 and 760 missing or fixed salt, 780 RSA without OAEP.
+predictable IV, 759 and 760 missing or fixed salt, 780 RSA without OAEP, 916 password hash
+with too little work (one fast round, low bcrypt cost), 208 secret compared with `==`
+instead of a constant-time compare.
 
 ## Sinks
 

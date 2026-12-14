@@ -23,6 +23,7 @@
   "sinks": [
     {"kind": "os-command", "re": "\\bCommand::new\\("},
     {"kind": "sql-query", "re": "\\b(?:sqlx::)?query(?:_as|_scalar)?\\(\\s*&|\\bsql_query\\(|\\.execute\\(\\s*&?format!"},
+    {"kind": "sql-query", "re": "\"\\$where\"|\\.(?:find|find_one|update_one|delete_one)\\(\\s*doc!"},
     {"kind": "log-write", "re": "\\b(?:info|warn|error|debug|trace)!\\("},
     {"kind": "http-response", "re": "\\bHtml\\(\\s*format!|\\bRedirect::(?:to|temporary|permanent)\\(|\\bHttpResponse::\\w+\\(\\)\\.body\\(\\s*format!"},
     {"kind": "file-path", "re": "\\bFile::(?:open|create)\\(|\\bfs::(?:remove_file|remove_dir_all|write|copy|rename|create_dir_all|read_to_string)\\(|\\.unpack\\(|\\bServeDir::new\\("},
@@ -33,6 +34,7 @@
     {"kind": "deserialise", "re": "\\bbincode::deserialize\\(|\\bserde_yaml::from_\\w+\\("},
     {"kind": "http-request", "re": "\\breqwest::(?:get|Client|blocking)\\b|\\bureq::(?:get|post|request|agent)\\b|\\bhyper::Client\\b|\\bClient::builder\\(\\)"},
     {"kind": "socket-connect", "re": "\\bTcpStream::connect\\(|\\bUdpSocket::bind\\(|\\.to_socket_addrs\\(|\\blookup_host\\("},
+    {"kind": "regex-test", "re": "\\b(?:fancy_regex::)?Regex::new\\(|\\bRegexBuilder::new\\("},
     {"kind": "lock-or-thread", "re": "\\bstatic\\s+mut\\b|\\bthread::spawn\\(|\\b(?:Mutex|RwLock)::new\\(|\\bAtomic\\w+::new\\(|\\bsignal_hook::|\\blibc::signal\\("},
     {"kind": "credential-use", "re": "\\bdangerous_insecure_decode\\w*(?:::<[^>]*>)?\\(|\\binsecure_disable_signature_validation\\(|\\bdecode::<|\\bValidation::new\\(|\\bbcrypt::verify\\(|\\.verify_password\\("}
   ],

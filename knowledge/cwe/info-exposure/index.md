@@ -17,7 +17,8 @@ this family reports where a secret is exposed to a reader, not that it exists.
 Here the sensitive value is the source and the reader is the sink. Sensitive sources:
 passwords and password hashes, tokens and session ids, private keys, payment card and
 bank data, government ids, health and personal data, internal hostnames, file paths,
-SQL text, stack traces and library versions. `secrets.md` (referenced below) says what
+SQL text, stack traces and library versions. The mapper tags personal and financial
+fields as `sensitive-field` sources; start from those. `secrets.md` (referenced below) says what
 counts as a secret. Juliet's bad source is usually a password read from the console or
 a properties file; its good source is a non-sensitive literal.
 
@@ -28,7 +29,7 @@ a properties file; its good source is a non-sensitive literal.
 | `errors.md` | 209, 210, 550, 81 | http-response | Exception text, stack traces and debug pages sent to clients |
 | `logs.md` | 532, 533, 534, 535, 526 | log-write | Secrets and personal data in logs, debug output and shell errors |
 | `memory.md` | 14, 226, 244, 591 | free-or-release, allocation | Secrets left in memory, cleared buffers the compiler removes, swappable pages |
-| `channels.md` | 200, 359, 598, 615 | http-response, http-request | Query strings, responses carrying extra fields, comments, client bundles |
+| `channels.md` | 200, 359, 538, 598, 615 | http-response, http-request | Query strings, responses carrying extra fields, comments, client bundles, files in public folders |
 | `../crypto-and-secrets/secrets.md` | 256, 259, 798 | credential-use | What counts as a secret, and storage of secrets. Owned by crypto-and-secrets |
 | `../injection/format-and-splitting.md` | 117 | log-write | Forged log lines. Owned by injection |
 

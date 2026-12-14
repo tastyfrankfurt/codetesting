@@ -1,8 +1,7 @@
 """Shared helpers for the data-flow mapper scripts.
 
 Reads target files as text only. Nothing here imports, compiles or runs target code.
-Python targets are parsed with `ast.parse`, which builds a tree and executes nothing.
-Standard library only, Python 3.8 or later.
+Python targets are parsed with `ast.parse`, which executes nothing. Standard library, 3.8+.
 """
 import ast
 import json
@@ -30,7 +29,7 @@ def load_signatures():
     """Return {language: signature dict} with compiled regexes."""
     sigs = {}
     for path in sorted(SIG_DIR.glob("*.json")):
-        if path.stem == "cwe-hints":
+        if path.stem in ("cwe-hints", "sensitive-fields"):
             continue
         data = json.loads(path.read_text(encoding="utf-8"))
         for section in SECTIONS:
@@ -40,6 +39,12 @@ def load_signatures():
         data["comment"] = tuple(data.get("comment", []))
         sigs[data["language"]] = data
     return sigs
+
+
+def load_sensitive():
+    """The language-neutral sensitive-field signature: {kind, rx}."""
+    data = json.loads((SIG_DIR / "sensitive-fields.json").read_text(encoding="utf-8"))
+    return {"kind": data["kind"], "rx": re.compile(data["re"])}
 
 
 def load_cwe_hints():

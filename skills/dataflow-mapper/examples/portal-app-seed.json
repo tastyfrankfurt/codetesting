@@ -42,7 +42,7 @@
    {"id": "src-17", "kind": "db-read", "file": "store.py", "line": 35, "function": "report", "expr": "return db().execute(\"SELECT owner, COUNT(*) FROM orders GROUP BY owner\").fetchall()", "cwe_hints": []}
  ],
  "sinks": [
-   {"id": "snk-1", "kind": "credential-use", "file": "app.py", "line": 16, "function": "<module>", "expr": "app.secret_key = \"dev\"", "cwe_hints": ["CWE-259", "CWE-798"]},
+   {"id": "snk-1", "kind": "credential-use", "file": "app.py", "line": 16, "function": "<module>", "expr": "app.secret_key = \"dev\"", "cwe_hints": ["CWE-259", "CWE-798", "CWE-347", "CWE-1391"]},
    {"id": "snk-2", "kind": "http-response", "file": "app.py", "line": 24, "function": "search", "expr": "return make_response(\"<h1>Results for \" + q + \"</h1>\")", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
    {"id": "snk-3", "kind": "http-response", "file": "app.py", "line": 30, "function": "search_safe", "expr": "return make_response(\"<h1>Results for \" + str(escape(q)) + \"</h1>\")", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
    {"id": "snk-4", "kind": "http-response", "file": "app.py", "line": 35, "function": "go", "expr": "return redirect(request.args.get(\"next\", \"/\"))", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
@@ -55,13 +55,13 @@
    {"id": "snk-11", "kind": "http-response", "file": "app.py", "line": 118, "function": "export", "expr": "return make_response(bytes(buf))", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
    {"id": "snk-12", "kind": "allocation", "file": "app.py", "line": 125, "function": "export_safe", "expr": "buf = bytearray(rows * 1024)", "cwe_hints": ["CWE-789", "CWE-190"]},
    {"id": "snk-13", "kind": "http-response", "file": "app.py", "line": 126, "function": "export_safe", "expr": "return make_response(bytes(buf))", "cwe_hints": ["CWE-79", "CWE-601", "CWE-113", "CWE-209"]},
-   {"id": "snk-14", "kind": "lock-or-thread", "file": "coupons.py", "line": 5, "function": "<module>", "expr": "LOCK = threading.Lock()", "cwe_hints": ["CWE-667", "CWE-833", "CWE-362"]},
-   {"id": "snk-15", "kind": "sql-query", "file": "store.py", "line": 10, "function": "find_user", "expr": "cur = db().execute(\"SELECT id, salt, hash FROM users WHERE name = ?\", (name,))", "cwe_hints": ["CWE-89", "CWE-639"]},
-   {"id": "snk-16", "kind": "sql-query", "file": "store.py", "line": 16, "function": "is_admin", "expr": "return db().execute(\"SELECT 1 FROM admins WHERE uid = ?\", (uid,)).fetchone() is not None", "cwe_hints": ["CWE-89", "CWE-639"]},
-   {"id": "snk-17", "kind": "sql-query", "file": "store.py", "line": 20, "function": "get_order", "expr": "return db().execute(\"SELECT * FROM orders WHERE id = ?\", (order_id,)).fetchone()", "cwe_hints": ["CWE-89", "CWE-639"]},
-   {"id": "snk-18", "kind": "sql-query", "file": "store.py", "line": 25, "function": "get_order_for", "expr": "return db().execute(sql, (order_id, uid)).fetchone()", "cwe_hints": ["CWE-89", "CWE-639"]},
-   {"id": "snk-19", "kind": "sql-query", "file": "store.py", "line": 30, "function": "purge_orders", "expr": "conn.execute(\"DELETE FROM orders\")", "cwe_hints": ["CWE-89", "CWE-639"]},
-   {"id": "snk-20", "kind": "sql-query", "file": "store.py", "line": 35, "function": "report", "expr": "return db().execute(\"SELECT owner, COUNT(*) FROM orders GROUP BY owner\").fetchall()", "cwe_hints": ["CWE-89", "CWE-639"]}
+   {"id": "snk-14", "kind": "lock-or-thread", "file": "coupons.py", "line": 5, "function": "<module>", "expr": "LOCK = threading.Lock()", "cwe_hints": ["CWE-667", "CWE-833", "CWE-362", "CWE-364"]},
+   {"id": "snk-15", "kind": "sql-query", "file": "store.py", "line": 10, "function": "find_user", "expr": "cur = db().execute(\"SELECT id, salt, hash FROM users WHERE name = ?\", (name,))", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
+   {"id": "snk-16", "kind": "sql-query", "file": "store.py", "line": 16, "function": "is_admin", "expr": "return db().execute(\"SELECT 1 FROM admins WHERE uid = ?\", (uid,)).fetchone() is not None", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
+   {"id": "snk-17", "kind": "sql-query", "file": "store.py", "line": 20, "function": "get_order", "expr": "return db().execute(\"SELECT * FROM orders WHERE id = ?\", (order_id,)).fetchone()", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
+   {"id": "snk-18", "kind": "sql-query", "file": "store.py", "line": 25, "function": "get_order_for", "expr": "return db().execute(sql, (order_id, uid)).fetchone()", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
+   {"id": "snk-19", "kind": "sql-query", "file": "store.py", "line": 30, "function": "purge_orders", "expr": "conn.execute(\"DELETE FROM orders\")", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]},
+   {"id": "snk-20", "kind": "sql-query", "file": "store.py", "line": 35, "function": "report", "expr": "return db().execute(\"SELECT owner, COUNT(*) FROM orders GROUP BY owner\").fetchall()", "cwe_hints": ["CWE-89", "CWE-943", "CWE-639"]}
  ],
  "sanitisers": [
    {"id": "san-1", "kind": "encode", "file": "app.py", "line": 30, "function": "search_safe", "expr": "return make_response(\"<h1>Results for \" + str(escape(q)) + \"</h1>\")", "cwe_hints": []},

@@ -17,12 +17,9 @@ ALWAYS = ("dead-code", "malicious-code", "external-calls")
 ENTRY_FAMILIES = ("access-control", "auth-and-secrets")
 REACHABLE_ENTRY_KINDS = ("http-route", "serverless", "event")
 # CWEs the mapper hints that the taxonomy table does not list yet. Each goes to the
-# closest family by sink kind (taxonomy "Choosing hunters", rule 4). Research should
-# move these into the table; until then every plan names them in its notes.
-UNPLACED = {"CWE-94": "injection", "CWE-95": "injection", "CWE-1336": "injection",
-            "CWE-73": "path-and-files",
-            "CWE-120": "memory-buffers", "CWE-787": "memory-buffers",
-            "CWE-489": "dead-code", "CWE-295": "external-calls"}
+# closest family by sink kind (taxonomy "Choosing hunters", rule 4). Empty since the
+# fourth taxonomy pass placed them all; add a CWE here only until research places it.
+UNPLACED = {}
 ROW = re.compile(r"^\|\s*`(?P<file>[\w-]+)(?:/|\.md)`\s*\|\s*(?P<hunter>[\w-]+)[^|]*\|(?P<cwes>[^|]+)\|")
 KIND_ROW = re.compile(r"^\|\s*(?P<kinds>`[^|]+)\|[^|]*\|\s*(?P<fams>[^|]+)\|\s*$")
 

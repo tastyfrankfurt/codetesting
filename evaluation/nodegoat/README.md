@@ -1,0 +1,16 @@
+# NodeGoat blind run
+
+Research input for the workspace: what a blind run on a known app found and missed, and
+which knowledge and skill changes the misses led to.
+
+| File | What it is |
+|------|------------|
+| `score.md` | Matches, misses, extras, false positives, and the fixes applied for each miss |
+| `answer-key.md` | Hidden files and the 21 documented vulnerabilities, written before the run |
+| `prepare.sh` | Rebuilds the blind copy `targets/retireeasy` from the pinned NodeGoat commit |
+
+The run's report, SARIF and stage outputs are not kept. To repeat the run, execute
+`prepare.sh` and follow Stages 01 to 05 on `targets/retireeasy`, then score the new
+findings against `answer-key.md` and compare with `score.md`. The target is called
+RetireEasy because the blind copy was renamed; its file paths and line numbers match
+upstream NodeGoat at the pinned commit.

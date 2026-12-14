@@ -18,6 +18,7 @@ codetesting/
 |-- research/            (how knowledge/ is built from studying the Juliet suite)
 |-- targets/             (code under review goes here, never committed)
 |-- tools/               (structure checker, adapter generator)
+|-- evaluation/          (blind runs on known-vulnerable apps, answer keys, scores)
 |-- .agents/ .claude/ .codex/ .gemini/ .github/  (generated harness adapters, never edit)
 `-- stages/
     |-- 01-intake/       (inventory the target: languages, files, entry points)

@@ -23,6 +23,7 @@
   "sinks": [
     {"kind": "os-command", "re": "\\bProcess\\.Start\\(|\\bnew\\s+ProcessStartInfo\\b|\\bUseShellExecute\\s*=\\s*true"},
     {"kind": "sql-query", "re": "\\bnew\\s+(?:Sql|OleDb|Odbc|Npgsql|MySql|Sqlite)Command\\(|\\.CommandText\\s*=|\\b(?:FromSqlRaw|ExecuteSqlRaw\\w*|SqlQueryRaw)\\("},
+    {"kind": "sql-query", "re": "\"\\$where\"|\\bBsonDocument\\.Parse\\(|\\.Find\\(\\s*[\"$]|\\bBuilders<\\w+>\\.Filter\\.Where\\("},
     {"kind": "ldap-query", "re": "\\bDirectorySearcher\\b|\\.Filter\\s*="},
     {"kind": "xpath-query", "re": "\\.(?:SelectNodes|SelectSingleNode|Evaluate)\\(|\\bXPathNavigator\\b.*\\.Select\\("},
     {"kind": "download-exec", "re": "\\bAssembly\\.Load\\w*\\(\\s*\\w*\\.?(?:DownloadData|GetByteArrayAsync)"},
@@ -36,6 +37,7 @@
     {"kind": "memory-copy", "re": "\\bunsafe\\s*\\{|\\bstackalloc\\b|\\bMarshal\\.Copy\\(|\\[DllImport\\("},
     {"kind": "http-request", "re": "\\bnew\\s+HttpClient\\(|\\.(?:GetAsync|PostAsync|PutAsync|DeleteAsync|SendAsync|GetStringAsync|GetByteArrayAsync|GetStreamAsync)\\(|\\bnew\\s+WebClient\\(|\\bWebRequest\\.Create\\w*\\(|\\.Download(?:String|Data|File)\\w*\\("},
     {"kind": "socket-connect", "re": "\\bnew\\s+TcpClient\\(|\\.Connect(?:Async)?\\(|\\bDns\\.(?:GetHostEntry|GetHostAddresses|Resolve)\\w*\\(|\\bnew\\s+Socket\\("},
+    {"kind": "regex-test", "re": "\\bRegex\\.(?:IsMatch|Match|Matches|Replace|Split)\\(|\\bnew\\s+Regex\\("},
     {"kind": "lock-or-thread", "re": "\\block\\s*\\(|\\bMonitor\\.(?:Enter|Exit)\\(|\\bnew\\s+(?:Thread|Mutex|SemaphoreSlim)\\(|\\bTask\\.Run\\(|\\basync\\s+void\\b|\\bInterlocked\\.\\w+\\(|\\bPosixSignalRegistration\\.Create\\("},
     {"kind": "credential-use", "re": "\\.ReadJwtToken\\(|\\.ValidateToken\\(|\\bnew\\s+TokenValidationParameters\\b|\\.PasswordSignInAsync\\(|\\.VerifyHashedPassword\\("}
   ],
