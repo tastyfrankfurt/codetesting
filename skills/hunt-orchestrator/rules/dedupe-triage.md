@@ -17,9 +17,31 @@ it reads the code again instead of trusting a hunter's reasoning.
 | Inventory item (`cwe` empty, `info`) and a risk finding on the same call | Keep both. The inventory row is `confirmed` with no `fix`, and goes to the report's inventory section whatever the minimum severity |
 | One root cause seen by two always-run hunters (a dormant debug route as CWE-489 and CWE-912) | One finding, both ids in `merged_from`. Keep the CWE of the hunter whose evidence is stronger and say why in `verifier_notes` |
 
+When rows seem to clash on one line with two CWEs, ask one question: would a single fix
+close both? If yes, it is one root cause: merge (last row, or the CWE-319 row when the
+CWE is shared). If each needs its own fix, they are two weaknesses: keep separate and
+rate together (related-groups row). Root cause is decided at the root-cause location from
+`knowledge/aixcc/candidate-validation.md`, not by the line the hunters cited.
+
+## Order of work
+
+When there are more groups than you can read deeply, score first, then read
+(`knowledge/aixcc/candidate-validation.md`):
+
+1. **Score.** For each group, answer one question from the candidate text and the sink
+   line only: is this likely a real flaw reachable from an entry point? Give an honest
+   guess, not a cautious one. Where the harness allows, ask it k times (3 or 5) with
+   fresh context and use the share of "likely" as the score.
+2. **Read.** Verify groups in score order, high and critical severity first. Every group
+   still gets a status: the score orders the work and never rejects on its own. A group
+   you ran out of budget for is `needs-human` with "not deep-read" in `verifier_notes`.
+
 ## Verifying each finding
 
-1. Re-read the sink line and every `flow_path` or map path hop yourself.
+1. Re-read the sink line and every `flow_path` or map path hop yourself. Prune
+   functions on the path that never touch the value, then write the key conditions for
+   each hop (the branch, case or return value that must hold) into `trigger_conditions`.
+   A condition that can never hold makes it `good1`.
 2. Re-run the pair check from `skills/hunter-kit/rules/pair-verdict.md`. A goodG2B or
    goodB2G the hunter missed is a rejection. For dead-code, malicious-code and
    external-calls, re-check the reachability or intent evidence instead.
@@ -27,20 +49,23 @@ it reads the code again instead of trusting a hunter's reasoning.
 
 | Status | When |
 |--------|------|
-| `confirmed` | You re-read every hop, the bad shape holds, no suitable guard |
-| `likely` | Bad shape holds with one assumption you state (route reachable without login) |
+| `confirmed` | You re-read every hop, the bad shape holds, no suitable guard, and you can state a witness in `trigger_conditions` or `verifier_notes`: attacker values and the path with lines. For non-taint, dead-code, malicious-code and external-calls findings the witness is the reachability or intent evidence |
+| `likely` | Bad shape holds with one assumption you state (route reachable without login), or no witness yet |
 | `needs-human` | A fact you cannot see decides it: deployment config, an out-of-scope caller, intent |
 | `rejected` | A good twin, an unreachable sink, a false positive trap, or not a weakness |
 
 4. Re-check `severity` and `confidence` against the scales, and against related groups.
 5. Write `fix` for confirmed and likely findings: one or two sentences naming the
-   strongest sanitiser from the family file, applied at the sink or the source.
+   strongest sanitiser from the family file, applied at the root-cause location, on
+   every path to the sink. Never a catch-all. Checklist: `knowledge/aixcc/patching.md`.
 6. Write `verifier_notes`: what you re-read, and for rejections the shape or trap.
 
 ## Settling a dispute
 
 Load the family's `knowledge/cwe/<family>/index.md` and the sub-file for the finding's
-CWE (False Positive Traps) only when a verdict is unclear. For a new family with no
+CWE (False Positive Traps) only when a verdict is unclear. Traps that cut across
+families (project idioms, configuration is not input, wrappers, added validation) are in
+`knowledge/aixcc/false-positives.md`. For a new family with no
 knowledge folder yet, use the hunter's interim table and prefer `needs-human` over
 `confirmed`.
 

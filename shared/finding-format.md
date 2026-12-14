@@ -31,6 +31,7 @@ Any finding may also carry these. Older findings without them stay valid.
 | `cwe_name` | `"OS Command Injection"` | Rule and taxon names in SARIF, readable CWE labels |
 | `end_line` | `44` | SARIF `region.endLine` when the issue spans lines |
 | `flow_path` | `[{"file": "a.py", "line": 3, "note": "request.args"}, ...]` | Inline source-to-sink path, used instead of looking up `flow` in the map |
+| `trigger_conditions` | `[{"file": "auth.py", "line": 40, "condition": "search returns a row whose cn equals the input"}]` | Key conditions that must hold on the path from entry point to sink (Stage 04), and the witness for `confirmed` |
 
 Use `""` or leave `cwe` out when no CWE fits (for example an external-call inventory entry).
 A file of findings is either a JSON list or `{"target": "<target-slug>", "findings": [...]}`.

@@ -46,6 +46,17 @@ When a step is unclear, write the minimal twin in your head, the way Juliet does
 - A "constant" read from a file, env var, property, database or request.
 - A comment or a function name that claims safety (`safe_`, `sanitize`). Read the body.
 
+## Evidence the check accepts
+
+- A caller, callee, guard or definition counts only when a tool found it in the code
+  (`xref.py`, grep, the map). Models invent callees from memory; recall is a place to
+  look, not evidence. See `knowledge/aixcc/context-gathering.md`.
+- A use-after-free, double-free or uninitialised-use claim names at least one full path
+  through source lines where it happens. "It could be freed elsewhere" is not a finding.
+- Report the root-cause location: the caller that passes bad data, or the function that
+  should have sanitised, not a thin wrapper or the line where the effect shows. The table
+  is in `knowledge/aixcc/candidate-validation.md`.
+
 ## Writing it down
 
 Every reported finding's `reasoning` ends with one line in this form:
