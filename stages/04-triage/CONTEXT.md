@@ -25,6 +25,15 @@ Run in a fresh context: triage is a second reader, not the hunter checking itsel
 4. Write a one-line fix for each confirmed or likely finding, and `verifier_notes` for all.
 5. Keep rejected findings with a reason. List recurring false-positive patterns for `knowledge/`.
 6. Run `check_triage.py` and fix every error. Save to `output/`.
+7. Optional, web targets: write fuzz harnesses for the top-ranked routes with
+   `skills/fuzz-harness/SKILL.md`. Running them is the one step that runs target code:
+   only after the checkpoint below, only in its sandbox. Then apply its verdicts and redo step 6.
+
+## Checkpoints
+
+| After Step | Agent Presents | Human Decides |
+|------------|---------------|---------------|
+| 7, before any run | Fuzz plan: routes, payload sets, request budget, sandbox | Run it in the sandbox, or keep the harnesses unrun |
 
 ## Audit
 
@@ -41,3 +50,4 @@ Run in a fresh context: triage is a second reader, not the hunter checking itsel
 | Triage seed | `output/<target-slug>-triage-seed.json` | JSON from `dedupe.py` |
 | Verified findings | `output/<target-slug>-findings.json` | Verified shape from `shared/finding-format.md` |
 | Triage notes | `output/<target-slug>-triage.md` | Markdown: merges, rejections, false-positive patterns |
+| Fuzz plan, harnesses, results | `output/fuzz/` | `skills/fuzz-harness/SKILL.md` Output table |

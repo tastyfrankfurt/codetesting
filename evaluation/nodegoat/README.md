@@ -7,6 +7,7 @@ which knowledge and skill changes the misses led to.
 |------|------------|
 | `score.md` | Matches, misses, extras, false positives, and the fixes applied for each miss |
 | `answer-key.md` | Hidden files and the 21 documented vulnerabilities, written before the run |
+| `entry-ranking.md` | Static entry-point ranking and fuzz plan from `skills/entry-ranker` and `skills/fuzz-harness` |
 | `prepare.sh` | Rebuilds the blind copy `targets/retireeasy` from the pinned NodeGoat commit |
 
 The run's report, SARIF and stage outputs are not kept. To repeat the run, execute

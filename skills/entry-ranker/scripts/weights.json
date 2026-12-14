@@ -1,0 +1,26 @@
+{
+  "_doc": "Scoring weights for rank_entries.py. Explained in rules/scoring.md. Edit here, not in code.",
+  "sink_kind": {
+    "code-eval": 5, "os-command": 5, "download-exec": 5, "deserialise": 4, "sql-query": 4,
+    "ldap-query": 4, "xpath-query": 4, "reflection": 3, "file-path": 3, "http-request": 3,
+    "socket-connect": 3, "template-render": 2, "regex-test": 2, "library-load": 3,
+    "memory-copy": 4, "format-string": 4, "allocation": 2, "arithmetic": 1,
+    "credential-use": 2, "http-response": 1, "redirect": 2, "nosql-query": 4, "log-write": 1, "crypto-call": 1
+  },
+  "sink_cap": 14,
+  "callee_factor": 0.75,
+  "input_per_param": 1,
+  "input_cap": 5,
+  "state_changing": 1,
+  "exposure": {"public": 1.5, "unknown": 1.2, "user": 1.0, "admin": 0.6},
+  "usage": {
+    "frontend_ref": 1.5,
+    "shared_layout_ref": 3,
+    "log_hit": 3,
+    "documented": 1
+  },
+  "frontend_extensions": [".html", ".htm", ".ejs", ".hbs", ".handlebars", ".pug", ".jade",
+                          ".njk", ".jinja", ".j2", ".twig", ".erb", ".cshtml", ".razor", ".jsp",
+                          ".vue", ".svelte", ".jsx", ".tsx", ".js", ".ts"],
+  "shared_layout_names": ["layout", "base", "nav", "navbar", "header", "footer", "menu", "sidebar", "_app"]
+}
