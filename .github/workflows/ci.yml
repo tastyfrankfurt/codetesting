@@ -1,0 +1,82 @@
+# Continuous integration for the workspace.
+# Runs the structure checker and every committed test script.
+# Keep this file at 150 lines or fewer (tools/check_structure.py enforces it).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  structure:
+    name: Structure check
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # This repository uses SHA-256 object IDs, which actions/checkout cannot
+      # fetch, so check out the triggering ref with plain git instead.
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # 150-line rule, CONTEXT.md limit, SKILL.md front matter, em dashes,
+      # placeholders (warnings) and stale harness adapters.
+      - name: Run tools/check_structure.py
+        run: python3 tools/check_structure.py
+
+  tests:
+    name: Skill tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # This repository uses SHA-256 object IDs, which actions/checkout cannot
+      # fetch, so check out the triggering ref with plain git instead.
+      - name: Check out (SHA-256 repository)
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init -q --object-format=sha256 .
+          auth=$(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)
+          git -c http.extraheader="AUTHORIZATION: basic $auth" fetch -q --depth 1 \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_REF"
+          git checkout -q FETCH_HEAD
+          git log --oneline -1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install jsonschema for the official SARIF schema check
+        run: python3 -m pip install --quiet jsonschema
+      - name: Fetch the official SARIF 2.1.0 schema
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/sarif-schema-2.1.0.json" \
+            https://raw.githubusercontent.com/oasis-tcs/sarif-spec/main/sarif-2.1/schema/sarif-schema-2.1.0.json
+          echo "SARIF_SCHEMA=$RUNNER_TEMP/sarif-schema-2.1.0.json" >> "$GITHUB_ENV"
+      # Golden runs on the sample apps and SARIF validation. Every committed
+      # skills/*/scripts/test_*.py is picked up, so new suites run automatically.
+      - name: Run every skill test script
+        run: |
+          status=0
+          for t in $(git ls-files 'skills/*/scripts/test_*.py'); do
+            echo "::group::$t"
+            python3 "$t" || { echo "::error file=$t::$t failed"; status=1; }
+            echo "::endgroup::"
+          done
+          exit $status
