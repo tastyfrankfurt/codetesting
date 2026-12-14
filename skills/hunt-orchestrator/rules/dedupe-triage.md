@@ -60,6 +60,11 @@ When there are more groups than you can read deeply, score first, then read
    every path to the sink. Never a catch-all. Checklist: `knowledge/aixcc/patching.md`.
 6. Write `verifier_notes`: what you re-read, and for rejections the shape or trap.
 
+A group whose only members come from the sweep (`sweep-chunk-NN`) had no family pair
+check yet. Load the index and False Positive Traps of the family its `family` field names
+before step 2, and raise confidence only on your own reading. Copy each `mapper:` note
+into the triage notes for the next Stage 02 run.
+
 ## Settling a dispute
 
 Load the family's `knowledge/cwe/<family>/index.md` and the sub-file for the finding's

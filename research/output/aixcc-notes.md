@@ -54,7 +54,7 @@ exists because classic static analysis alone was unusable.
 | Narrow agents per job | Yes, all teams | Stages, one hunter per family | Matches |
 | Per-type knowledge in the judge's prompt | BCDA sanitiser-specific prompts | `knowledge/cwe/` per family | Matches |
 | Forward search from entry points | MLLA | Map from sources to sinks | Matches, same blind spot |
-| Map-independent sweep | Theori function and chunk sweeps | None | Gap: P1 |
+| Map-independent sweep | Theori function and chunk sweeps | `skills/code-sweep/` | Built (P1) |
 | Diff review | Theori diff agent, FuzzingBrain delta strategies | None | Gap: P2 |
 | Judge external SARIF | Every team | Report-writer emits SARIF, cannot read it | Gap: P3 |
 | Cheap score then deep read | Theori | Triage reads every group equally | Applied in this PR |
@@ -71,7 +71,7 @@ Applied in this PR: two-phase triage order, `trigger_conditions`, witness for
 
 | Id | Proposal | Size |
 |----|----------|------|
-| P1 | Sweep skill: a map-independent pass. `group_files.py` chunks related files by shared rare identifiers (Theori's method); a hunter-style agent per chunk lists actions, sinks, vulns and invariants; output is a normal candidates file with confidence `low`, so triage filters it | Medium |
+| P1 | Built as `skills/code-sweep/`. Sweep skill: a map-independent pass. `group_files.py` chunks related files by shared rare identifiers (Theori's method); a hunter-style agent per chunk lists actions, sinks, vulns and invariants; output is a normal candidates file with confidence `low`, so triage filters it | Medium |
 | P2 | Delta mode: intake takes a diff, mapper and `select_flows.py` cut to flows touching changed lines, triage rejects pre-existing flaws (`knowledge/aixcc/delta-scan.md`) | Medium |
 | P3 | `sarif_to_candidates.py` in report-writer: import another tool's SARIF as candidates, after a sanity check that each file and line exists | Small |
 | P4 | Second opinion for high and critical findings: a backward (sink to entry) read by a different model or prompt, majority with triage | Small, rule only |

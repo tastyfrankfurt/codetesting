@@ -24,6 +24,7 @@ harness can find it (`.agents/skills/` and `.claude/skills/` get a thin pointer 
 | `dataflow-mapper/` | Build the shared data-flow map (Stage 02) | Ready |
 | `hunter-kit/` | Shared hunter method: worklist, good/bad pair check, candidate file, validator (Stage 03) | Ready |
 | `hunt-orchestrator/` | Plan hunters, fan out, collect, dedupe, check triage (Stages 03 and 04) | Ready |
+| `code-sweep/` | Map-independent sweep over chunks of related files, so map gaps still reach triage (Stage 03) | Ready |
 | `external-call-finder/` | Find code that reaches the internet (Stage 03) | Ready |
 | `malicious-signals/` | Decode obfuscated strings and list intent signals (Stage 03) | Ready |
 | `report-writer/` | Markdown report and SARIF 2.1.0 from verified findings (Stage 05) | Ready |

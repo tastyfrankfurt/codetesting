@@ -53,6 +53,10 @@ triage can read it as a findings file, and adds two lists triage needs.
 | numeric | `num` | dead-code | `dead` |
 | external-calls | `ext` | malicious-code | `mal` |
 | concurrency | `conc` | auth-and-secrets | `auth` |
+| sweep-chunk-NN | `swp-NN` | | |
+
+Sweep findings also carry `family` (the owning hunter) and a `Sweep check:` line instead of
+`Pair check:`; see `skills/code-sweep/rules/chunk-review.md`.
 
 ## Suppressed entries
 

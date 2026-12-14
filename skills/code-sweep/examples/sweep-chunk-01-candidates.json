@@ -1,0 +1,24 @@
+{
+ "hunter": "sweep-chunk-01",
+ "target": "sweep-app",
+ "findings": [
+  {"id": "swp-01-001", "hunter": "sweep-chunk-01", "family": "injection", "cwe": "CWE-78",
+   "cwe_name": "OS Command Injection",
+   "title": "File name from the query string reaches a shell through an aliased Popen",
+   "file": "jobs.py", "line": 16,
+   "flow_path": [
+    {"file": "handlers.py", "line": 12, "note": "name = request.args.get('name')"},
+    {"file": "handlers.py", "line": 13, "note": "passed to jobs.queue_convert"},
+    {"file": "jobs.py", "line": 11, "note": "line = 'convert /srv/in/' + name + ..."},
+    {"file": "jobs.py", "line": 12, "note": "start(line)"},
+    {"file": "jobs.py", "line": 16, "note": "LAUNCH(line, shell=True), LAUNCH = subprocess.Popen at jobs.py:4"}],
+   "evidence": "proc = LAUNCH(line, shell=True) where LAUNCH = subprocess.Popen and line holds the request's name",
+   "severity": "critical", "confidence": "medium",
+   "reasoning": "The /convert route takes name from the query string and concatenates it into a command line that start() runs through a shell, so ';' or '$(...)' in name runs commands. fmt is checked against FORMATS at jobs.py:9 but name is not checked anywhere. Callers found with xref.py: queue_convert is called only at handlers.py:13, start at jobs.py:12 and jobs.py:21. Sweep check: map missed the sink at jobs.py:16 (Popen is called through the alias LAUNCH, so no sink signature matched). Owner injection. Reached from handlers.py:10 (/convert, no login check)."}
+ ],
+ "suppressed": [
+  {"ref": "jobs.py:21", "file": "jobs.py", "line": 21, "shape": "goodG2B",
+   "reason": "status() passes the constant 'uptime' to the same shell sink; no attacker input"}
+ ],
+ "notes": ["mapper: jobs.py:4 binds subprocess.Popen to LAUNCH; calls through LAUNCH at jobs.py:16 are os-command sinks the seed missed"]
+}

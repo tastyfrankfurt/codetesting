@@ -5,17 +5,15 @@ Usage:
   python3 skills/hunter-kit/scripts/validate_candidates.py <candidates.json>
       [--map <dataflow.json>] [--target <target-root>]
 
-Checks the shape in `skills/hunter-kit/rules/candidate-file.md`: required fields, scale
-values, unique ids, optional report fields (cwe_name, end_line, flow_path), flow ids that
-exist in the map, files and lines that exist in the target, the `Pair check:` line every
-CWE family finding must carry, and the confidence cap for families with no knowledge file.
-Exit 0 when there are no errors. Never runs target code.
-"""
+Checks `skills/hunter-kit/rules/candidate-file.md`: required fields, scales, unique ids,
+report fields, map ids, target files and lines, the `Pair check:` line of family findings,
+confidence caps, sweep findings (`sweep_rules.py`). Exit 0 on no errors. Never runs target code."""
 import argparse, json, sys  # noqa: E401
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import families as fam  # noqa: E402
+from sweep_rules import sweep_errors  # noqa: E402
 
 REQUIRED = ("id", "hunter", "title", "file", "line", "evidence", "severity", "confidence", "reasoning")
 SEVERITIES = {"critical", "high", "medium", "low", "info"}
@@ -92,7 +90,9 @@ def validate(data, dmap=None, target=None):
         for step in path if steps_ok else []:
             check_location(f"{where} flow_path", step["file"], step["line"], target, cache, errors)
         cwe = item.get("cwe", "")
-        if own not in fam.ALWAYS:
+        if str(own).startswith("sweep"):
+            errors += sweep_errors(item, where, table)
+        elif own not in fam.ALWAYS:
             if not cwe:
                 errors.append(f"{where}: CWE family findings need a 'cwe'")
             elif own and own not in fam.families_for(cwe, None, table)[0]:

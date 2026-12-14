@@ -1,0 +1,32 @@
+{
+ "target": "sweep-app",
+ "budget": 2500,
+ "map": true,
+ "excluded": "none",
+ "skipped": [],
+ "chunks": [
+  {
+   "id": "chunk-01",
+   "language": "python",
+   "files": [
+    {
+     "file": "jobs.py",
+     "lines": 21,
+     "mapped_lines": []
+    },
+    {
+     "file": "handlers.py",
+     "lines": 18,
+     "mapped_lines": [
+      10,
+      11,
+      12,
+      17
+     ]
+    }
+   ],
+   "lines": 39,
+   "unmapped_lines": 21
+  }
+ ]
+}
