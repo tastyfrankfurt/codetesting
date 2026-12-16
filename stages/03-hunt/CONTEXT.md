@@ -29,7 +29,9 @@ grouping awaits human review. A new family starts from `hunters/_cwe-family-temp
 ## Process
 
 1. Run `plan_hunters.py` and list the hunters to run, with the reason for each. Then add
-   the map-independent sweep with `skills/code-sweep/SKILL.md` steps 1 and 2.
+   the map-independent sweep with `skills/code-sweep/SKILL.md` steps 1 and 2. For a web
+   target, rank its entry points with `skills/entry-ranker/SKILL.md` and note the top
+   routes in the plan so `access-control` and `auth-and-secrets` read them first.
 2. Brief each hunter per `subagent-protocol.md` and `skills/hunt-orchestrator/rules/fan-out.md`.
    Run them in parallel up to the limit, or in turn when the harness has no subagents.
 3. Run `collect.py`: each `output/<hunter>-candidates.json` must exist, parse and validate.
@@ -57,3 +59,4 @@ grouping awaits human review. A new family starts from `hunters/_cwe-family-temp
 | Hunt plan | `output/<target-slug>-hunt-plan.json` | JSON from `plan_hunters.py` |
 | Candidates | `output/<hunter>-candidates.json` | `skills/hunter-kit/rules/candidate-file.md` |
 | Run summary | `output/<target-slug>-hunt-summary.md` | Markdown from `collect.py` |
+| Entry ranking (web targets) | `output/<target-slug>-entry-ranking.json` and `.md` | `skills/entry-ranker/` |
