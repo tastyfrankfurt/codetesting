@@ -51,7 +51,8 @@ def evaluate(oracles, payload, sent, resp, base, canary=None, token="", delay_s=
             add(name, f"canary listener received {token}")
         elif name == "timing":
             if resp["elapsed"] >= base["elapsed"] + delay_s * TIMING_SLACK:
-                add(name, f"{resp['elapsed']:.2f}s against baseline {base['elapsed']:.2f}s")
+                hung = " (client timeout: real delay may be unbounded)" if resp["status"] == 0 else ""
+                add(name, f"{resp['elapsed']:.2f}s against baseline {base['elapsed']:.2f}s{hung}")
         elif name == "status5xx" and resp["status"] >= 500 and base["status"] < 500:
             add(name, f"status {resp['status']} against baseline {base['status']}")
         elif name == "error":
@@ -78,11 +79,23 @@ def flatten(pairs):
     return urllib.parse.urlencode(out)
 
 
-def verdict(hyp, hits):
-    """reproduced: a strong oracle fired for the hypothesis' sink kind. See rules/verdicts.md."""
+def verdict(hyp, hits, incomplete=False):
+    """reproduced: a strong oracle fired for the hypothesis' sink kind. not-run: the app hung
+    before this spec finished, so silence means nothing. See rules/verdicts.md."""
     same = [h for h in hits if hyp.get("kind") and h["set"] == hyp["kind"]]
     if any(o["strength"] == "strong" for h in same for o in h["oracles"]):
         return "reproduced"
     if same or (not hyp.get("kind") and hits):
         return "signal"
-    return "not-reproduced"
+    return "not-run" if incomplete else "not-reproduced"
+
+
+def render(payload, token, canary, delay):
+    """Concrete payload value: repeats expanded, {token}, {canary}, {delay} filled."""
+    if "repeat" in payload:
+        return payload["repeat"] * payload["n"] + payload.get("suffix", "")
+    value = payload["value"]
+    if isinstance(value, str):
+        value = value.replace("{token}", token).replace("{canary}", canary.url if canary else "http://127.0.0.1:9")
+        value = value.replace("{delay_ms}", str(delay * 1000)).replace("{delay}", str(delay))
+    return value

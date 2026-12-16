@@ -43,8 +43,25 @@ One false hypothesis came from name resolution: `getByUserId` is defined in seve
 so the plan also listed `app/data/allocations-dao.js:29`. `rules/review.md` covers that
 check.
 
-## Not yet done
+## Live run (2026-12-16)
 
-The fuzz plan has not been run against a live NodeGoat. The sandbox needs MongoDB and
-Node 12 containers on an internal network (`skills/fuzz-harness/rules/sandbox.md`).
-Running it needs the human's go-ahead, as every fuzz run does.
+Approved by the human, run on their Linux machine in a Docker `--internal` network
+(`mongo:4.4`, read-only `node:12-alpine`), seeded `user1` login, 308 requests. Every
+expected item reproduced with a strong oracle:
+
+| Item | Route and input | Oracle |
+|------|-----------------|--------|
+| K01 `eval` | `POST /contributions` preTax, afterTax, roth | marker: body was exactly `FZEVAL` |
+| K02 `$where` | `GET /allocations/:userId` threshold | timing: 10.0s against 0.04s baseline |
+| K18 open redirect | `GET /learn` url | location: `302` to `fuzz.invalid` |
+| K20 SSRF | `GET /research` url | canary: sandbox listener received the token |
+| K19 ReDoS | `POST /profile` bankRouting | timing, and the app hung until restarted |
+
+Weak signals only (no bypass): login and signup `nosql-query` size diffs, because the
+form parser does not nest bracket keys. No hits on `GET /`, `POST /benefits`, `GET /logout`.
+
+The run exposed three runner problems, fixed since: the ReDoS hang made every later spec
+look clean (timing payloads now run last, with a health probe and a `not-run` verdict),
+`roth` got a non-numeric base so its baseline threw (numeric siblings now keep unknown
+fields numeric), and a hang's elapsed time showed only the client timeout (now noted in
+the evidence).
