@@ -60,7 +60,7 @@ checkpoint, only against the app under test, only inside the sandbox in `rules/s
 | `scripts/guard_lib.py` | Destination check (loopback or allowed private host, every resolved address), budget, canary listener | Allow a public address |
 | `scripts/oracles.py` | Strong and weak oracles, verdicts, form encoding | Call a weak signal proof |
 | `scripts/payloads.json` | Non-destructive payload sets per sink kind | Delete, write or run anything but `echo` and `sleep` |
-| `scripts/test_fuzz.py` | Checks against its own 127.0.0.1 test app | Touch a target |
+| `scripts/test_fuzz.py`, `scripts/test_fuzz_hang.py` | Checks against their own 127.0.0.1 test apps, including a hang | Touch a target |
 
 ## Pitfalls
 
@@ -68,4 +68,6 @@ checkpoint, only against the app under test, only inside the sandbox in `rules/s
   do not work around it with DNS or a tunnel.
 - Reading silence as safety. A missed oracle often means a wrong encoding or a login
   that failed (`login_status` in the results). Fix the spec before concluding anything.
+- Trusting results after a hang. If the summary says the app stopped answering, restart it
+  and re-run the `not-run` specs with `--only` before concluding anything.
 - Adding destructive payloads to "prove impact". A canary proves it.

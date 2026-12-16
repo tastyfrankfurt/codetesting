@@ -8,6 +8,16 @@ never clear one. Use this table when updating `stages/04-triage/output/<slug>-fi
 | `reproduced` | A strong oracle fired for a payload of the hypothesis' own sink kind | Add `fuzz_witness`; status may rise to `confirmed`; confidence `high` |
 | `signal` | Only weak oracles fired (5xx, error text, size change), or a strong one fired with no kind to match | Add `fuzz_witness` with `"strength": "weak"`; status unchanged; re-read the code |
 | `not-reproduced` | Nothing fired | Note it in `verifier_notes`; status unchanged |
+| `not-run` | The app stopped answering before this spec finished, so silence means nothing | Restart the app and re-run this spec with `--only` |
+
+## When the app hangs
+
+Payloads with a timing oracle (sleeps, ReDoS strings) run last, after every other payload
+on every spec. After each of them, and after any request that times out, the runner probes
+`health_path` (default `/`). If the app no longer answers, it stops, records the triggering
+request in `app_unresponsive`, and marks every unfinished spec `not-run`. A hang after a
+ReDoS payload is itself strong evidence (the elapsed time is only the client timeout); say so
+in the finding and note that a restart was needed.
 
 ## Strong and weak oracles
 

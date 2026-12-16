@@ -5,18 +5,16 @@ Opt-in only: a human approves the run at the Stage 04 checkpoint (rules/sandbox.
 Refuses any base URL that is not loopback or a private host passed with --allow-host,
 never follows redirects, ignores proxy settings and stops at the request budget.
 
-Usage:
-  python3 http_fuzz.py <fuzz-plan.json> --base-url http://127.0.0.1:4000
-      [--allow-host NAME] [--only ep-3 ep-7] [--canary-bind 127.0.0.1 --canary-advertise HOST]
-      -o <slug>-fuzz-results.json
+Usage: python3 http_fuzz.py <fuzz-plan.json> --base-url http://127.0.0.1:4000 [--allow-host NAME]
+      [--only ep-3 ep-7] [--canary-bind IP --canary-advertise IP] -o <slug>-fuzz-results.json
 """
 import argparse
+import http.client
 import http.cookiejar
 import json
 import os
 import re
 import secrets
-import socket
 import time
 import urllib.error
 import urllib.parse
@@ -40,7 +38,7 @@ class Runner:
         self.open = guard.opener(http.cookiejar.CookieJar()).open
         self.payloads = json.loads((HERE / "payloads.json").read_text(encoding="utf-8"))
 
-    def send(self, method, path, params, encoding, extra_headers=None):
+    def send(self, method, path, params, encoding):
         """One request. params: [(name, where, value)]. Returns status, headers, body, elapsed."""
         query, body = [], []
         for name, where, value in params:
@@ -57,7 +55,6 @@ class Runner:
             data, headers["Content-Type"] = json.dumps(dict(body)).encode(), "application/json"
         elif body:
             data, headers["Content-Type"] = oracles.flatten(body).encode(), "application/x-www-form-urlencoded"
-        headers.update(extra_headers or {})
         self.budget.spend()
         req = urllib.request.Request(url, data=data, headers=headers, method=method)
         start = time.monotonic()
@@ -66,7 +63,7 @@ class Runner:
             status, hdrs, raw = resp.status, resp.headers, resp.read(MAX_BODY)
         except urllib.error.HTTPError as err:
             status, hdrs, raw = err.code, err.headers, err.read(MAX_BODY)
-        except (socket.timeout, TimeoutError, urllib.error.URLError) as err:
+        except (OSError, http.client.HTTPException) as err:  # timeouts, resets, refused
             status, hdrs, raw = 0, {}, str(err).encode()
         return {"status": status, "headers": {k.lower(): v for k, v in dict(hdrs or {}).items()},
                 "body": raw.decode("utf-8", "replace"), "elapsed": time.monotonic() - start,
@@ -81,26 +78,26 @@ class Runner:
         resp = self.send(login.get("method", "POST"), login["path"], fields, login.get("encoding", "form"))
         return resp["status"]
 
-    def render(self, payload, token):
-        if "repeat" in payload:
-            return payload["repeat"] * payload["n"] + payload.get("suffix", "")
-        value = payload["value"]
-        if isinstance(value, str):
-            canary = self.canary.url if self.canary else "http://127.0.0.1:9"
-            value = value.replace("{token}", token).replace("{canary}", canary)
-            value = value.replace("{delay_ms}", str(self.delay * 1000)).replace("{delay}", str(self.delay))
-        return value
+    def healthy(self):
+        """Cheap probe between specs and after every slow payload: does the app still answer?"""
+        return self.send("GET", self.plan.get("health_path", "/"), [], "query")["status"] != 0
 
-    def fuzz_spec(self, spec):
+    def fuzz_spec(self, spec, slow, state):
+        """One phase of one spec: slow=True runs only timing payloads (sleeps, ReDoS), which can hang the app."""
+        if state.get("down"):
+            return state.setdefault("skipped", []).append(spec["entry_id"])
         params = [(p["name"], p["in"], p["base"]) for p in spec["params"]]
         method, path, enc = spec["method"], spec["path"], spec.get("encoding", "form")
-        base = self.send(method, path, params, enc)
-        hits = []
+        bases = state.setdefault("base", {})
+        base = bases[spec["entry_id"]] = bases.get(spec["entry_id"]) or self.send(method, path, params, enc)
+        hits = state.setdefault("hits", {}).setdefault(spec["entry_id"], [])
         for idx, (name, where, _) in enumerate(params):
             for set_name in spec["payload_sets"]:
                 for payload in self.payloads.get(set_name, []):
+                    if ("timing" in payload["oracle"]) != slow:
+                        continue  # slow payloads all run after every fast one, across all specs
                     token = "fz" + secrets.token_hex(4)
-                    value = self.render(payload, token)
+                    value = oracles.render(payload, token, self.canary, self.delay)
                     sent = params[:idx] + [(name, where, value)] + params[idx + 1:]
                     resp = self.send(method, path, sent, enc)
                     fired = oracles.evaluate(payload["oracle"], payload, value, resp, base,
@@ -109,9 +106,9 @@ class Runner:
                         hits.append({"param": name, "set": set_name, "oracles": fired,
                                      "payload": value if len(str(value)) < 300 else str(value)[:60] + "...",
                                      "request": resp["request"]})
-        return {"entry_id": spec["entry_id"], "method": method, "path": path,
-                "baseline": {"status": base["status"], "length": len(base["body"])}, "hits": hits,
-                "hypotheses": [dict(h, verdict=oracles.verdict(h, hits)) for h in spec.get("hypotheses", [])]}
+                    if (slow or resp["status"] == 0) and not self.healthy():
+                        state["down"] = {"entry_id": spec["entry_id"], "request": resp["request"]}
+                        return
 
 
 def main():
@@ -130,15 +127,22 @@ def main():
         run = Runner(plan, args.base_url, args.allow_host, canary)
         login_status = run.login()
         specs = [s for s in plan["specs"] if not args.only or s["entry_id"] in args.only]
-        results = [run.fuzz_spec(s) for s in specs]
+        state = {}
+        for slow in (False, True):
+            for spec in specs:
+                run.fuzz_spec(spec, slow, state)
+        results = [oracles.spec_result(s, state) for s in specs]
     finally:
         canary.close()
     out = {"target": plan.get("target", ""), "base_url": args.base_url, "login_status": login_status,
-           "requests": run.budget.used, "specs": results}
+           "requests": run.budget.used, "app_unresponsive": state.get("down"), "specs": results}
     Path(args.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     for res in results:
         verdicts = [h["verdict"] for h in res["hypotheses"]]
         print(f"{res['method']} {res['path']}: {len(res['hits'])} hits; hypotheses {verdicts}")
+    if state.get("down"):
+        print(f"APP STOPPED ANSWERING after a slow payload on {state['down']['entry_id']}; "
+              "restart it before trusting any further run")
     print(f"{run.budget.used} requests -> {args.out}")
 
 

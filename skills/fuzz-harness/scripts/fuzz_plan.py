@@ -70,6 +70,8 @@ def spec_for(row, nodes, candidates):
     path_params = {p["name"]: base_value(p["name"]) for p in row["params"] if p["in"] == "path"}
     params = [{"name": p["name"], "in": p["in"], "base": base_value(p["name"])}
               for p in row["params"] if p["in"] != "path"]
+    if sum(p["base"] == "1" for p in params) * 2 >= len(params):  # numeric form: unknowns stay numeric
+        params = [dict(p, base="1" if p["base"] == "fz" else p["base"]) for p in params]
     params += [{"name": n, "in": "path", "base": v} for n, v in path_params.items()]
     sets = [k for k in row["sink_kinds"]] + ["generic"]
     ext = Path(row["handler"].get("file", "")).suffix

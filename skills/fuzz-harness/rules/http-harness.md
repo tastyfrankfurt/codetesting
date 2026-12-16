@@ -10,6 +10,7 @@ match how the app really reads each request. Read the handler and the app's setu
 |-------|--------|
 | `base_url` | Left as a placeholder; the run passes `--base-url` |
 | `session.login` | `{"method": "POST", "path": "/login", "encoding": "form", "fields": {"userName": "$FUZZ_USER", "password": "$FUZZ_PASS"}}`. A value starting with `$` is read from that environment variable |
+| `health_path` | Optional. A cheap page that answers when the app is alive (default `/`) |
 | `limits` | Keep the defaults unless the human asks; `timing_delay_s` is the sleep the timing payloads ask for |
 
 ## Spec fields
@@ -27,7 +28,9 @@ match how the app really reads each request. Read the handler and the app's setu
 
 The baseline request uses every `base` value. If it fails validation (400, redirect to
 login, error page), every payload stops before the sink and nothing fires. Make the
-baseline succeed first: correct the types, add required fields, fix the login.
+baseline succeed first: correct the types, add required fields, fix the login. Fields that
+reach `eval` or arithmetic need numeric bases: `fuzz_plan.py` keeps unknown fields numeric
+when most siblings are, but check (NodeGoat's `roth` once got `"fz"` and the baseline threw).
 
 ## What the runner cannot do
 

@@ -113,7 +113,11 @@ def main():
                       spec("5", "GET", "/safe", "q", "query", "http-response")]}
     try:
         run = http_fuzz.Runner(plan, f"http://127.0.0.1:{server.server_address[1]}", [], canary)
-        results = {r["entry_id"]: r for r in (run.fuzz_spec(s) for s in plan["specs"])}
+        state = {}
+        for slow in (False, True):
+            for item in plan["specs"]:
+                run.fuzz_spec(item, slow, state)
+        results = {s["entry_id"]: http_fuzz.oracles.spec_result(s, state) for s in plan["specs"]}
     finally:
         canary.close()
         server.shutdown()
