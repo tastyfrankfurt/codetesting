@@ -2,8 +2,7 @@
 
 Part of `index.md`. CWE-693 protection mechanism failure: browser and framework
 protections a web app should switch on and did not. These are absences, not data flows,
-so no flow reaches them and a flow-only hunter misses them (the NodeGoat blind run found
-one header in five, `evaluation/nodegoat/score.md`). Run this checklist once per web app,
+so no flow reaches them and a flow-only hunter misses them. Run this checklist once per web app,
 on the file that builds the app (the one that registers middleware and routes).
 
 ## Checklist

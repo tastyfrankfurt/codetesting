@@ -1,0 +1,26 @@
+{
+ "_about": "answer-key.md as scoring units for evaluation/tools/app_score.py. Upstream line numbers. accepted_cwes are the key CWE plus its direct MITRE parents, children and chain members, fixed before scoring.",
+ "units": [
+  {"unit": "K01", "cwe": 95, "accepted_cwes": [95, 94, 74, 77], "locations": [["app/routes/contributions.js", [32, 33, 34]]]},
+  {"unit": "K02", "cwe": 943, "accepted_cwes": [943, 89, 74, 94, 95], "locations": [["app/data/allocations-dao.js", [78]], ["app/routes/allocations.js", [21]]]},
+  {"unit": "K03", "cwe": 117, "accepted_cwes": [117, 93, 74, 116], "locations": [["app/routes/session.js", [64]]]},
+  {"unit": "K04", "cwe": 256, "accepted_cwes": [256, 257, 260, 312, 522, 916], "locations": [["app/data/user-dao.js", [25, 61]]]},
+  {"unit": "K05", "cwe": 204, "accepted_cwes": [204, 203, 200], "locations": [["app/routes/session.js", [85, 94]]]},
+  {"unit": "K06", "cwe": 384, "accepted_cwes": [384, 287], "locations": [["app/routes/session.js", [116]]]},
+  {"unit": "K07", "cwe": 521, "accepted_cwes": [521, 1391, 287], "locations": [["app/routes/session.js", [144]]]},
+  {"unit": "K08", "cwe": 614, "accepted_cwes": [614, 1004, 1275, 613, 539], "locations": [["server.js", "78-102"]]},
+  {"unit": "K09", "cwe": 79, "accepted_cwes": [79, 80, 116, 1336], "locations": [["server.js", [137]]]},
+  {"unit": "K10", "cwe": 79, "accepted_cwes": [79, 83, 80, 116], "locations": [["app/views/profile.html", [78]], ["app/routes/profile.js", [28, 64]]]},
+  {"unit": "K11", "cwe": 639, "accepted_cwes": [639, 284, 285, 862, 863, 566], "locations": [["app/routes/allocations.js", [18]], ["app/routes/index.js", [63]]]},
+  {"unit": "K12", "cwe": 693, "accepted_cwes": [693, 1021, 16, 1032], "locations": [["server.js", "38-65"]]},
+  {"unit": "K13", "cwe": 312, "accepted_cwes": [312, 311, 359, 922], "locations": [["app/data/profile-dao.js", [62, 65]]]},
+  {"unit": "K14", "cwe": 319, "accepted_cwes": [319, 311, 523], "locations": [["server.js", [145]]]},
+  {"unit": "K15", "cwe": 862, "accepted_cwes": [862, 285, 284, 863, 269], "locations": [["app/routes/index.js", [55, 56]]]},
+  {"unit": "K16", "cwe": 352, "accepted_cwes": [352], "locations": [["server.js", "104-113"]]},
+  {"unit": "K17", "cwe": 1104, "accepted_cwes": [1104, 1395, 937, 1035, 79], "locations": [["package.json", [16]], ["app/views/memos.html", [31]]]},
+  {"unit": "K18", "cwe": 601, "accepted_cwes": [601], "locations": [["app/routes/index.js", [72]]]},
+  {"unit": "K19", "cwe": 1333, "accepted_cwes": [1333, 400, 185, 407], "locations": [["app/routes/profile.js", [59]]]},
+  {"unit": "K20", "cwe": 918, "accepted_cwes": [918], "locations": [["app/routes/research.js", [15, 16]]]},
+  {"unit": "K21", "cwe": 693, "accepted_cwes": [693, 16, 1188], "locations": [["server.js", [121]]]}
+ ]
+}

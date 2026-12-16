@@ -12,6 +12,7 @@ it reads the code again instead of trusting a hunter's reasoning.
 |-----------|--------|
 | Same file, line and CWE from two hunters | One finding. Keep the primary's id, list every id in `merged_from` |
 | Same root cause at two sinks (one bad helper called twice) | Keep two findings, each with its own fix, unless one fix in the helper closes both. Then merge and name the helper |
+| One global setting exposes many sinks (template autoescape off, a check disabled app-wide) | One finding at the setting's line, listing every sink in `evidence`. Keep a sink as its own finding only when fixing the setting would not close it (a raw `href`, a markdown renderer). Per-sink copies cost a reviewer time and hide the root |
 | Related groups (overlapping lines, different CWE) | Keep separate, but rate together: an injection sink inside dead code is not reachable today, so it drops to `low` or becomes `needs-human`, and the dead-code finding rises |
 | CWE claimed by two families (CWE-319 by crypto and external-calls) | The hunter that owns the sink kind keeps it, per the taxonomy. Merge the other into it |
 | Inventory item (`cwe` empty, `info`) and a risk finding on the same call | Keep both. The inventory row is `confirmed` with no `fix`, and goes to the report's inventory section whatever the minimum severity |

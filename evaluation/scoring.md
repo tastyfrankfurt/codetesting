@@ -66,7 +66,8 @@ duplicate and near miss. Real extras and label disputes are reported, not tuned 
 Report CASTLE score, maximum, normalised score (score over maximum), the report-nothing
 floor, TP, TN, FP, FN, precision `TP / (TP + FP)`, recall `TP / (TP + FN)` and F1.
 `evaluation/tools/castle_score.py` prints all of them for a per-unit key in the CASTLE
-shape; app-sized keys can use the same script once written as units.
+shape. `evaluation/tools/app_score.py` does the same for app-sized keys such as
+`nodegoat/key.json`.
 
 ## Rules for a fair run
 

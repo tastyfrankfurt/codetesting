@@ -72,7 +72,7 @@ The third pass moved 366 and 364 from resource-and-errors to concurrency, and 62
 access-control to auth-and-secrets. CWE-367 sits in two rows: path-and-files owns the
 file knowledge, concurrency reviews it as a race.
 
-The fourth pass (after the NodeGoat blind run, `evaluation/nodegoat/score.md`) placed the
+The fourth pass (after the first blind app evaluation, see `evaluation/`) placed the
 CWEs the planner had been routing by guesswork: 94, 95, 943 (NoSQL) and 1336 into
 injection; 116 and 693 (missing protection such as security headers) into web-output; 73
 into path-and-files; 120 and 787 into memory-buffers; 208, 311, 312 (cleartext storage of
