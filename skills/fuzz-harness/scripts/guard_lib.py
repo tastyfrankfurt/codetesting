@@ -55,14 +55,21 @@ def opener(cookie_jar):
 
 
 class Budget:
-    """Hard cap on requests and a fixed delay between them, so a run cannot flood the app."""
+    """Hard cap on requests and wall-clock time, with a fixed delay between requests, so a
+    run cannot flood the app or fuzz for hours."""
 
-    def __init__(self, max_requests, delay_s):
+    def __init__(self, max_requests, delay_s, time_budget_s=0):
         self.left, self.delay, self.used = max_requests, delay_s, 0
+        self.time_budget, self.start = time_budget_s, time.monotonic()
+
+    def out_of_time(self):
+        return self.time_budget and time.monotonic() - self.start >= self.time_budget
 
     def spend(self):
         if self.left <= 0:
             raise Refused("request budget spent; raise limits.max_requests to continue")
+        if self.out_of_time():
+            raise Refused("time budget spent; raise limits.time_budget_s to continue")
         self.left -= 1
         self.used += 1
         time.sleep(self.delay)

@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import guard_lib as guard  # noqa: E402
 import http_fuzz  # noqa: E402
+import report_lib  # noqa: E402
 
 FAILS = []
 
@@ -117,7 +118,7 @@ def main():
         for slow in (False, True):
             for item in plan["specs"]:
                 run.fuzz_spec(item, slow, state)
-        results = {s["entry_id"]: http_fuzz.oracles.spec_result(s, state) for s in plan["specs"]}
+        results = {s["entry_id"]: report_lib.spec_result(s, state) for s in plan["specs"]}
     finally:
         canary.close()
         server.shutdown()

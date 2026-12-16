@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fuzz_plan  # noqa: E402
 import http_fuzz  # noqa: E402
-import oracles  # noqa: E402
+import report_lib  # noqa: E402
 from test_fuzz import check, spec, FAILS  # noqa: E402
 
 HUNG = threading.Event()
@@ -54,7 +54,7 @@ def hang_checks():
     for slow in (False, True):
         for item in plan["specs"]:
             run.fuzz_spec(item, slow, state)
-    got = {s["entry_id"]: oracles.spec_result(s, state) for s in plan["specs"]}
+    got = {s["entry_id"]: report_lib.spec_result(s, state) for s in plan["specs"]}
     HUNG.clear()
     server.shutdown()
     verdicts = {k: r["hypotheses"][0]["verdict"] for k, r in got.items()}

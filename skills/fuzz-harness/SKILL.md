@@ -41,7 +41,12 @@ checkpoint, only against the app under test, only inside the sandbox in `rules/s
    `python3 skills/fuzz-harness/scripts/http_fuzz.py stages/04-triage/output/fuzz/<slug>-fuzz-plan.json --base-url http://<sandbox-app>:<port> --allow-host <sandbox-app> -o stages/04-triage/output/fuzz/<slug>-fuzz-results.json`
 6. **Verdicts.** Load `rules/verdicts.md`. Update findings: a `reproduced` hypothesis
    adds `fuzz_witness` and can raise status to `confirmed`; `not-reproduced` never
-   rejects on its own. Re-run `check_triage.py`.
+   rejects on its own. Each run also lists `discoveries`: anomalies no finding explains.
+   Re-run `check_triage.py`.
+7. **Discovery (optional, finds unknown bugs).** To hunt beyond the known findings, load
+   `rules/discovery.md` and plan with `--discover` instead of `--top`. It fuzzes more
+   routes in rank order, picks payloads by each input's type, and stops on the request
+   and time budget. Review every `discovery` as a new candidate for Stage 03/04.
 
 ## Output
 
@@ -55,12 +60,13 @@ checkpoint, only against the app under test, only inside the sandbox in `rules/s
 
 | Script | Does | Never does |
 |--------|------|------------|
-| `scripts/fuzz_plan.py` | Specs from ranking, map and findings | Contact anything |
-| `scripts/http_fuzz.py` | Sends the planned requests, applies oracles, records reproducers | Follow redirects, use a proxy, pass the budget |
-| `scripts/guard_lib.py` | Destination check (loopback or allowed private host, every resolved address), budget, canary listener | Allow a public address |
+| `scripts/fuzz_plan.py` | Specs from ranking, map and findings; `--discover` for the open-ended hunt | Contact anything |
+| `scripts/http_fuzz.py` | Sends the planned requests, applies oracles, records reproducers; honours request, time and quiet-route budgets | Follow redirects, use a proxy, pass a budget |
+| `scripts/guard_lib.py` | Destination check (loopback or allowed private host, every resolved address), request and time budget, canary listener | Allow a public address |
 | `scripts/oracles.py` | Strong and weak oracles, verdicts, form encoding | Call a weak signal proof |
+| `scripts/report_lib.py` | Per-spec results, discoveries (unexplained anomalies), run summary | Judge a discovery for you |
 | `scripts/payloads.json` | Non-destructive payload sets per sink kind | Delete, write or run anything but `echo` and `sleep` |
-| `scripts/test_fuzz.py`, `scripts/test_fuzz_hang.py` | Checks against their own 127.0.0.1 test apps, including a hang | Touch a target |
+| `scripts/test_fuzz.py`, `test_fuzz_hang.py`, `test_discover.py` | Checks against their own 127.0.0.1 test apps | Touch a target |
 
 ## Pitfalls
 

@@ -99,14 +99,3 @@ def render(payload, token, canary, delay):
         value = value.replace("{token}", token).replace("{canary}", canary.url if canary else "http://127.0.0.1:9")
         value = value.replace("{delay_ms}", str(delay * 1000)).replace("{delay}", str(delay))
     return value
-
-
-def spec_result(spec, state):
-    """Result record for one spec after both phases."""
-    eid, hits = spec["entry_id"], state.get("hits", {}).get(spec["entry_id"], [])
-    base = state.get("base", {}).get(eid, {"status": 0, "body": ""})
-    cut = eid in state.get("skipped", [])
-    return {"entry_id": eid, "method": spec["method"], "path": spec["path"], "hits": hits,
-            "baseline": {"status": base["status"], "length": len(base["body"])},
-            "incomplete": "app unresponsive before this spec finished" if cut else "",
-            "hypotheses": [dict(h, verdict=verdict(h, hits, cut)) for h in spec.get("hypotheses", [])]}
